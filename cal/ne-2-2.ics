@@ -1,0 +1,114 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Bulletin to Calendar//Prototype//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:St. Raphael\, Springfield (Bulletin to Calendar)
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:NE-2-eve10-20261223@bulletin-to-calendar
+DTSTAMP:20261212T200631Z
+SUMMARY:Christmas Church Decorating at St. Raphael
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+LOCATION:St. Raphael\, 225 E High St\, Springfield\, OH 45505
+DESCRIPTION:After the 12:10 p.m. Mass\; helpers from any parish welcome.\
+ nNo time printed.\nSource: St. Rose family bulletin\, Dec 13\, 2026\, pa
+ ge 5. https://files.ecatholic.com/37798/bulletins/20261213.pdf\nUnoffici
+ al. Check the bulletin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:NE-2-dea11-20261220@bulletin-to-calendar
+DTSTAMP:20261212T200631Z
+SUMMARY:SVdP Giving Tree Donations Due
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+LOCATION:St. Rose Family of Parishes
+DESCRIPTION:Diapers\, wipes and full-size sanitary products\; return item
+ s under the tree.\nNo time printed.\nSource: St. Rose family bulletin\, 
+ Dec 13\, 2026\, page 5. https://files.ecatholic.com/37798/bulletins/2026
+ 1213.pdf\nUnofficial. Check the bulletin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:NE-2-con16-20261215@bulletin-to-calendar
+DTSTAMP:20261212T200631Z
+SUMMARY:Confession at St. Raphael
+DTSTART;TZID=America/New_York:20261215T170000
+DTEND;TZID=America/New_York:20261215T174500
+RRULE:FREQ=WEEKLY;BYDAY=TU;UNTIL=20270207T045959Z
+LOCATION:St. Raphael\, 225 E High St\, Springfield\, OH 45505
+DESCRIPTION:Through Dec 31\; new weekday schedule from Jan 1 on page 4.\n
+ Source: St. Rose family bulletin\, Dec 13\, 2026\, page 2. https://files
+ .ecatholic.com/37798/bulletins/20261213.pdf\nUnofficial. Check the bulle
+ tin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:NE-2-con17-20261216@bulletin-to-calendar
+DTSTAMP:20261212T200631Z
+SUMMARY:Confession at St. Raphael
+DTSTART;TZID=America/New_York:20261216T113000
+DTEND;TZID=America/New_York:20261216T120000
+RRULE:FREQ=WEEKLY;BYDAY=WE,TH;UNTIL=20270207T045959Z
+LOCATION:St. Raphael\, 225 E High St\, Springfield\, OH 45505
+DESCRIPTION:Through Dec 31\; new weekday schedule from Jan 1 on page 4.\n
+ Source: St. Rose family bulletin\, Dec 13\, 2026\, page 2. https://files
+ .ecatholic.com/37798/bulletins/20261213.pdf\nUnofficial. Check the bulle
+ tin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:NE-2-ado19-20261215@bulletin-to-calendar
+DTSTAMP:20261212T200631Z
+SUMMARY:Eucharistic Adoration at St. Raphael
+DTSTART;TZID=America/New_York:20261215T160000
+DTEND;TZID=America/New_York:20261215T180000
+RRULE:FREQ=WEEKLY;BYDAY=TU;UNTIL=20270207T045959Z
+LOCATION:St. Raphael\, 225 E High St\, Springfield\, OH 45505
+DESCRIPTION:Through Dec 31\; new weekday schedule from Jan 1 on page 4.\n
+ Source: St. Rose family bulletin\, Dec 13\, 2026\, page 2. https://files
+ .ecatholic.com/37798/bulletins/20261213.pdf\nUnofficial. Check the bulle
+ tin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:NE-2-con25-20261217@bulletin-to-calendar
+DTSTAMP:20261212T200631Z
+SUMMARY:Confession at St. Raphael
+DTSTART;TZID=America/New_York:20261217T113000
+DTEND;TZID=America/New_York:20261217T120000
+RRULE:FREQ=WEEKLY;BYDAY=TH,FR;UNTIL=20270207T045959Z
+LOCATION:St. Raphael\, 225 E High St\, Springfield\, OH 45505
+DESCRIPTION:New schedule from Jan 1\; before the 12:10 p.m. Mass.\nEnd ti
+ me not printed\, so it is set to 30 minutes.\nSource: St. Rose family bu
+ lletin\, Dec 13\, 2026\, page 4. https://files.ecatholic.com/37798/bulle
+ tins/20261213.pdf\nUnofficial. Check the bulletin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:NE-2-ado28-20270101@bulletin-to-calendar
+DTSTAMP:20261212T200631Z
+SUMMARY:Eucharistic Adoration at St. Raphael
+DTSTART;TZID=America/New_York:20270101T110000
+DTEND;TZID=America/New_York:20270101T120000
+RRULE:FREQ=MONTHLY;BYDAY=1FR;UNTIL=20270207T045959Z
+LOCATION:St. Raphael\, 225 E High St\, Springfield\, OH 45505
+DESCRIPTION:First Friday\; new schedule from Jan 1.\nSource: St. Rose fam
+ ily bulletin\, Dec 13\, 2026\, page 4. https://files.ecatholic.com/37798
+ /bulletins/20261213.pdf\nUnofficial. Check the bulletin before you go.
+END:VEVENT
+END:VCALENDAR

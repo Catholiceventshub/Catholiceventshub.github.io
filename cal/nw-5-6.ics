@@ -1,0 +1,62 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Bulletin to Calendar//Prototype//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Immaculate Conception\, Bradford (Bulletin to Calendar)
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:NW-5-you38-20261216@bulletin-to-calendar
+DTSTAMP:20261212T200631Z
+SUMMARY:High School Youth Ministry
+DTSTART;TZID=America/New_York:20261216T201500
+DTEND;TZID=America/New_York:20261216T210000
+LOCATION:NWV Family of Parishes
+DESCRIPTION:Source: NWV family bulletin\, Dec 13\, 2026\, page 4. https:/
+ /files.cdn-files-a.com/uploads/10753125/normal_6b1967db351d2.pdf\nUnoffi
+ cial. Check the bulletin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:NW-5-fel41-20270103@bulletin-to-calendar
+DTSTAMP:20261212T200631Z
+SUMMARY:St. Anne Ladies Sodality Christmas Party
+DTSTART;TZID=America/New_York:20270103T123000
+DTEND;TZID=America/New_York:20270103T133000
+LOCATION:Frenchtown Hall
+DESCRIPTION:Bring a covered dish\; RSVP by Dec. 31 to Dena Wuebker.\nEnd 
+ time not printed\, so it is set to 1 hour.\nSource: NWV family bulletin\
+ , Dec 13\, 2026\, page 5. https://files.cdn-files-a.com/uploads/10753125
+ /normal_6b1967db351d2.pdf\nUnofficial. Check the bulletin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:NW-5-fel43-20270130@bulletin-to-calendar
+DTSTAMP:20261212T200631Z
+SUMMARY:St. Nicholas Parish Appreciation Dinner and Dance
+DTSTART;TZID=America/New_York:20270130T170000
+DTEND;TZID=America/New_York:20270130T180000
+LOCATION:Osgood Community Veterans Center
+DESCRIPTION:Social hour 5 p.m.\, dinner 6 p.m.\; raffle prize donations w
+ elcome.\nEnd time not printed\, so it is set to 1 hour.\nSource: NWV fam
+ ily bulletin\, Dec 13\, 2026\, page 6. https://files.cdn-files-a.com/upl
+ oads/10753125/normal_6b1967db351d2.pdf\nUnofficial. Check the bulletin b
+ efore you go.
+END:VEVENT
+END:VCALENDAR

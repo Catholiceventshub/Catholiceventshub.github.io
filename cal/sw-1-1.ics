@@ -1,0 +1,162 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Bulletin to Calendar//Prototype//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:St. Jude\, Bridgetown (Bulletin to Calendar)
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:SW-1-lit8-20261224@bulletin-to-calendar
+DTSTAMP:20261212T200631Z
+SUMMARY:Christmas Eve Mass at St. Jude
+DTSTART;TZID=America/New_York:20261224T150000
+DTEND;TZID=America/New_York:20261224T160000
+LOCATION:St. Jude\, 5924 Bridgetown Rd\, Cincinnati\, OH 45248
+DESCRIPTION:Free copy of The Practice of the Presence of God for attendee
+ s.\nEnd time not printed\, so it is set to 1 hour.\nSource: Divine Mercy
+  family bulletin\, Dec 13\, 2026\, page 3. https://bulletins.discovermas
+ s.com/download.php?bulletin=pehODI8TdGOnCxJ6ysttcLMTE8TQQQtHWXWiFHVHnVrJ
+ WtMWG8SjziN%2Fe2TsC7NugMX0gzKKC2Y9RkQeo2i8NS%2ByOCd4e9jnMtnZBkndlJ8%3D\n
+ Unofficial. Check the bulletin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:SW-1-lit10-20261224@bulletin-to-calendar
+DTSTAMP:20261212T200631Z
+SUMMARY:Christmas Eve Mass at St. Jude
+DTSTART;TZID=America/New_York:20261224T170000
+DTEND;TZID=America/New_York:20261224T180000
+LOCATION:St. Jude\, 5924 Bridgetown Rd\, Cincinnati\, OH 45248
+DESCRIPTION:Free copy of The Practice of the Presence of God for attendee
+ s.\nEnd time not printed\, so it is set to 1 hour.\nSource: Divine Mercy
+  family bulletin\, Dec 13\, 2026\, page 3. https://bulletins.discovermas
+ s.com/download.php?bulletin=pehODI8TdGOnCxJ6ysttcLMTE8TQQQtHWXWiFHVHnVrJ
+ WtMWG8SjziN%2Fe2TsC7NugMX0gzKKC2Y9RkQeo2i8NS%2ByOCd4e9jnMtnZBkndlJ8%3D\n
+ Unofficial. Check the bulletin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:SW-1-lit12-20261225@bulletin-to-calendar
+DTSTAMP:20261212T200631Z
+SUMMARY:Christmas Day Mass at St. Jude
+DTSTART;TZID=America/New_York:20261225T090000
+DTEND;TZID=America/New_York:20261225T100000
+LOCATION:St. Jude\, 5924 Bridgetown Rd\, Cincinnati\, OH 45248
+DESCRIPTION:Free copy of The Practice of the Presence of God for attendee
+ s.\nEnd time not printed\, so it is set to 1 hour.\nSource: Divine Mercy
+  family bulletin\, Dec 13\, 2026\, page 3. https://bulletins.discovermas
+ s.com/download.php?bulletin=pehODI8TdGOnCxJ6ysttcLMTE8TQQQtHWXWiFHVHnVrJ
+ WtMWG8SjziN%2Fe2TsC7NugMX0gzKKC2Y9RkQeo2i8NS%2ByOCd4e9jnMtnZBkndlJ8%3D\n
+ Unofficial. Check the bulletin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:SW-1-lit16-20261217@bulletin-to-calendar
+DTSTAMP:20261212T200631Z
+SUMMARY:Advent Evening Mass at St. Jude
+DTSTART;TZID=America/New_York:20261217T183000
+DTEND;TZID=America/New_York:20261217T193000
+LOCATION:St. Jude\, 5924 Bridgetown Rd\, Cincinnati\, OH 45248
+DESCRIPTION:End time not printed\, so it is set to 1 hour.\nSource: Divin
+ e Mercy family bulletin\, Dec 13\, 2026\, page 5. https://bulletins.disc
+ overmass.com/download.php?bulletin=pehODI8TdGOnCxJ6ysttcLMTE8TQQQtHWXWiF
+ HVHnVrJWtMWG8SjziN%2Fe2TsC7NugMX0gzKKC2Y9RkQeo2i8NS%2ByOCd4e9jnMtnZBkndl
+ J8%3D\nUnofficial. Check the bulletin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:SW-1-eve25-20261216@bulletin-to-calendar
+DTSTAMP:20261212T200631Z
+SUMMARY:Rosary at St. Jude
+DTSTART;TZID=America/New_York:20261216T080000
+DTEND;TZID=America/New_York:20261216T090000
+LOCATION:St. Jude\, 5924 Bridgetown Rd\, Cincinnati\, OH 45248
+DESCRIPTION:End time not printed\, so it is set to 1 hour.\nSource: Divin
+ e Mercy family bulletin\, Dec 13\, 2026\, page 4. https://bulletins.disc
+ overmass.com/download.php?bulletin=pehODI8TdGOnCxJ6ysttcLMTE8TQQQtHWXWiF
+ HVHnVrJWtMWG8SjziN%2Fe2TsC7NugMX0gzKKC2Y9RkQeo2i8NS%2ByOCd4e9jnMtnZBkndl
+ J8%3D\nUnofficial. Check the bulletin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:SW-1-eve27-20261216@bulletin-to-calendar
+DTSTAMP:20261212T200631Z
+SUMMARY:Seven Sorrows Rosary at St. Jude
+DTSTART;TZID=America/New_York:20261216T091500
+DTEND;TZID=America/New_York:20261216T101500
+LOCATION:St. Jude\, 5924 Bridgetown Rd\, Cincinnati\, OH 45248
+DESCRIPTION:End time not printed\, so it is set to 1 hour.\nSource: Divin
+ e Mercy family bulletin\, Dec 13\, 2026\, page 4. https://bulletins.disc
+ overmass.com/download.php?bulletin=pehODI8TdGOnCxJ6ysttcLMTE8TQQQtHWXWiF
+ HVHnVrJWtMWG8SjziN%2Fe2TsC7NugMX0gzKKC2Y9RkQeo2i8NS%2ByOCd4e9jnMtnZBkndl
+ J8%3D\nUnofficial. Check the bulletin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:SW-1-fel37-20261218@bulletin-to-calendar
+DTSTAMP:20261212T200631Z
+SUMMARY:Bingo at St. Jude
+DTSTART;TZID=America/New_York:20261218T190000
+DTEND;TZID=America/New_York:20261218T200000
+LOCATION:St. Jude\, 5924 Bridgetown Rd\, Cincinnati\, OH 45248
+DESCRIPTION:End time not printed\, so it is set to 1 hour.\nSource: Divin
+ e Mercy family bulletin\, Dec 13\, 2026\, page 4. https://bulletins.disc
+ overmass.com/download.php?bulletin=pehODI8TdGOnCxJ6ysttcLMTE8TQQQtHWXWiF
+ HVHnVrJWtMWG8SjziN%2Fe2TsC7NugMX0gzKKC2Y9RkQeo2i8NS%2ByOCd4e9jnMtnZBkndl
+ J8%3D\nUnofficial. Check the bulletin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:SW-1-dea41-20270110@bulletin-to-calendar
+DTSTAMP:20261212T200631Z
+SUMMARY:Gift for Baby Jesus Collection Ends at St. Jude
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+LOCATION:Church Vestibule\, St. Jude\, 5924 Bridgetown Rd\, Cincinnati\, 
+ OH 45248
+DESCRIPTION:Baby items for Pregnancy Center West.\nNo time printed.\nSour
+ ce: Divine Mercy family bulletin\, Dec 13\, 2026\, page 6. https://bulle
+ tins.discovermass.com/download.php?bulletin=pehODI8TdGOnCxJ6ysttcLMTE8TQ
+ QQtHWXWiFHVHnVrJWtMWG8SjziN%2Fe2TsC7NugMX0gzKKC2Y9RkQeo2i8NS%2ByOCd4e9jn
+ MtnZBkndlJ8%3D\nUnofficial. Check the bulletin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:SW-1-con3-20261212@bulletin-to-calendar
+DTSTAMP:20261212T200631Z
+SUMMARY:Confession at St. Jude
+DTSTART;TZID=America/New_York:20261212T160000
+DTEND;TZID=America/New_York:20261212T163000
+RRULE:FREQ=WEEKLY;BYDAY=SA;UNTIL=20270207T045959Z
+LOCATION:St. Jude\, 5924 Bridgetown Rd\, Cincinnati\, OH 45248
+DESCRIPTION:Source: Divine Mercy family bulletin\, Dec 13\, 2026\, page 2
+ . https://bulletins.discovermass.com/download.php?bulletin=pehODI8TdGOnC
+ xJ6ysttcLMTE8TQQQtHWXWiFHVHnVrJWtMWG8SjziN%2Fe2TsC7NugMX0gzKKC2Y9RkQeo2i
+ 8NS%2ByOCd4e9jnMtnZBkndlJ8%3D\nUnofficial. Check the bulletin before you
+  go.
+END:VEVENT
+BEGIN:VEVENT
+UID:SW-1-ado4-20261216@bulletin-to-calendar
+DTSTAMP:20261212T200631Z
+SUMMARY:Eucharistic Adoration at St. Jude
+DTSTART;TZID=America/New_York:20261216T091500
+DTEND;TZID=America/New_York:20261216T110000
+RRULE:FREQ=WEEKLY;BYDAY=WE;UNTIL=20270207T045959Z
+LOCATION:St. Jude\, 5924 Bridgetown Rd\, Cincinnati\, OH 45248
+DESCRIPTION:Source: Divine Mercy family bulletin\, Dec 13\, 2026\, page 2
+ . https://bulletins.discovermass.com/download.php?bulletin=pehODI8TdGOnC
+ xJ6ysttcLMTE8TQQQtHWXWiFHVHnVrJWtMWG8SjziN%2Fe2TsC7NugMX0gzKKC2Y9RkQeo2i
+ 8NS%2ByOCd4e9jnMtnZBkndlJ8%3D\nUnofficial. Check the bulletin before you
+  go.
+END:VEVENT
+END:VCALENDAR
