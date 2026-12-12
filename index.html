@@ -267,7 +267,7 @@ const UNTIL = pd(UNTIL_ISO);
 const TODAY = (() => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); })();
 const ON_PAGES = /github\.io$/.test(location.host) && typeof window.claude === 'undefined';
 const PREVIEW = /\/preview\//.test(location.pathname) || !ON_PAGES;
-const FORM_URL = 'https://bulletin-to-calendar.netlify.app/';
+const FORMS = {"kind": "formsubmit", "url": "https://formsubmit.co/bb80c59747e281f4331ac133f16420b4"};   // from data/site.json: where the three forms send (Netlify Forms, or FormSubmit by email)
 const FEEDS = ON_PAGES ? location.host + '/' : SITE;
 
 /* ---------- saved choices (this browser only) ---------- */
@@ -523,13 +523,30 @@ function openSub(f) {
   });
 }
 
-/* ---------- forms: the same three Netlify forms the site has always used ---------- */
+/* ---------- forms: the three forms send to Netlify Forms or to FormSubmit (free, by email), per data/site.json ---------- */
 const encF = d => new URLSearchParams(d).toString();
 async function postForm(form, withFile) {
   if (PREVIEW) return 'preview';
   const fd = new FormData(form);
   try {
-    const r = await fetch(FORM_URL, withFile ? { method: 'POST', mode: 'no-cors', body: fd } : { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: encF(fd) });
+    if (FORMS.kind === 'formsubmit') {
+      if (fd.get('bot-field')) return 'ok';   // a bot filled the hidden field: pretend it sent
+      const name = fd.get('form-name');
+      fd.delete('form-name'); fd.delete('bot-field');
+      if (!withFile) fd.delete('bulletin');
+      fd.append('_subject', 'Catholic Events Hub: ' + ({ 'event-report': 'Problem Report', 'parish-review': 'Parish Review', 'bulletin-upload': 'Bulletin Upload' }[name] || name));
+      fd.append('form', name); fd.append('_captcha', 'false'); fd.append('_template', 'table');
+      if (withFile && fd.get('bulletin') && fd.get('bulletin').size) {
+        // files go to the standard endpoint as a normal multipart post; its reply can't be read cross-site
+        const r = await fetch(FORMS.url, { method: 'POST', mode: 'no-cors', body: fd });
+        return r.type === 'opaque' || r.ok ? 'ok' : 'fail';
+      }
+      fd.delete('bulletin');
+      const r = await fetch(FORMS.url.replace('formsubmit.co/', 'formsubmit.co/ajax/'), { method: 'POST', headers: { Accept: 'application/json' }, body: fd });
+      const j = await r.json().catch(() => ({}));
+      return r.ok && String(j.success) === 'true' ? 'ok' : 'fail';
+    }
+    const r = await fetch(FORMS.url, withFile ? { method: 'POST', mode: 'no-cors', body: fd } : { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: encF(fd) });
     return r.ok || r.type === 'opaque' ? 'ok' : 'fail';
   } catch (e) { return 'fail'; }
 }
