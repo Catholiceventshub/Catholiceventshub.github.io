@@ -1,0 +1,521 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Bulletin to Calendar//Prototype//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:St. Gaspar (Bulletin to Calendar)
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:NE-6-con3-20261215@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:Reconciliation at St. Rita
+DTSTART;TZID=America/New_York:20261215T093000
+DTEND;TZID=America/New_York:20261215T100000
+LOCATION:St. Rita\, 5401 N Main St\, Dayton\, OH 45415
+DESCRIPTION:Source: St. Gaspar family bulletin\, Dec 13\, 2026\, page 3. 
+ https://bulletins.discovermass.com/download.php?bulletin=Sqkk%2BnpZfnGCF
+ qhP%2FZqSiJtpgWWV1DhjhfsJoQD8G7j82Ff7kQYiyD37PzXplq9tW4NuSwhYeNTyvsj%2Fu
+ Xqkkkw5XHjLmhtMZ7VirnsvpEc%3D\nUnofficial. Check the bulletin before you
+  go.
+END:VEVENT
+BEGIN:VEVENT
+UID:NE-6-eve4-20261215@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:Christmas Choir Rehearsal at Precious Blood
+DTSTART;TZID=America/New_York:20261215T183000
+DTEND;TZID=America/New_York:20261215T200000
+LOCATION:Precious Blood\, 4961 Salem Ave\, Dayton\, OH 45416
+DESCRIPTION:Source: St. Gaspar family bulletin\, Dec 13\, 2026\, page 3. 
+ https://bulletins.discovermass.com/download.php?bulletin=Sqkk%2BnpZfnGCF
+ qhP%2FZqSiJtpgWWV1DhjhfsJoQD8G7j82Ff7kQYiyD37PzXplq9tW4NuSwhYeNTyvsj%2Fu
+ Xqkkkw5XHjLmhtMZ7VirnsvpEc%3D\nUnofficial. Check the bulletin before you
+  go.
+END:VEVENT
+BEGIN:VEVENT
+UID:NE-6-lit5-20261216@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:Advent Vespers at St. Paul
+DTSTART;TZID=America/New_York:20261216T180000
+DTEND;TZID=America/New_York:20261216T193000
+LOCATION:St. Paul\, 1000 Wenger Rd\, Englewood\, OH 45322
+DESCRIPTION:Source: St. Gaspar family bulletin\, Dec 13\, 2026\, page 3. 
+ https://bulletins.discovermass.com/download.php?bulletin=Sqkk%2BnpZfnGCF
+ qhP%2FZqSiJtpgWWV1DhjhfsJoQD8G7j82Ff7kQYiyD37PzXplq9tW4NuSwhYeNTyvsj%2Fu
+ Xqkkkw5XHjLmhtMZ7VirnsvpEc%3D\nUnofficial. Check the bulletin before you
+  go.
+END:VEVENT
+BEGIN:VEVENT
+UID:NE-6-eve6-20261216@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:OCIA at St. Paul
+DTSTART;TZID=America/New_York:20261216T190000
+DTEND;TZID=America/New_York:20261216T203000
+LOCATION:Rosary Hall\, St. Paul\, 1000 Wenger Rd\, Englewood\, OH 45322
+DESCRIPTION:For adults wishing to enter the Catholic Church.\nSource: St.
+  Gaspar family bulletin\, Dec 13\, 2026\, page 3. https://bulletins.disc
+ overmass.com/download.php?bulletin=Sqkk%2BnpZfnGCFqhP%2FZqSiJtpgWWV1Dhjh
+ fsJoQD8G7j82Ff7kQYiyD37PzXplq9tW4NuSwhYeNTyvsj%2FuXqkkkw5XHjLmhtMZ7Virns
+ vpEc%3D\nUnofficial. Check the bulletin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:NE-6-eve7-20261216@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:Mother Brunner Christmas Program at Precious Blood
+DTSTART;TZID=America/New_York:20261216T183000
+DTEND;TZID=America/New_York:20261216T200000
+LOCATION:Precious Blood\, 4961 Salem Ave\, Dayton\, OH 45416
+DESCRIPTION:Source: St. Gaspar family bulletin\, Dec 13\, 2026\, page 3. 
+ https://bulletins.discovermass.com/download.php?bulletin=Sqkk%2BnpZfnGCF
+ qhP%2FZqSiJtpgWWV1DhjhfsJoQD8G7j82Ff7kQYiyD37PzXplq9tW4NuSwhYeNTyvsj%2Fu
+ Xqkkkw5XHjLmhtMZ7VirnsvpEc%3D\nUnofficial. Check the bulletin before you
+  go.
+END:VEVENT
+BEGIN:VEVENT
+UID:NE-6-dea9-20261216@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:Christmas Basket Donations Due at St. Paul
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+LOCATION:St. Paul\, 1000 Wenger Rd\, Englewood\, OH 45322
+DESCRIPTION:Gift cards of $20 or $25\, or cash\, in an envelope marked SV
+ DP.\nNo time printed.\nSource: St. Gaspar family bulletin\, Dec 13\, 202
+ 6\, page 6. https://bulletins.discovermass.com/download.php?bulletin=Sqk
+ k%2BnpZfnGCFqhP%2FZqSiJtpgWWV1DhjhfsJoQD8G7j82Ff7kQYiyD37PzXplq9tW4NuSwh
+ YeNTyvsj%2FuXqkkkw5XHjLmhtMZ7VirnsvpEc%3D\nUnofficial. Check the bulleti
+ n before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:NE-6-dea10-20261217@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:Volleyball Registration Deadline
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+LOCATION:St. Gaspar Family of Parishes
+DESCRIPTION:Bulldog volleyball registration closes Wednesday.\nNo time pr
+ inted.\nSource: St. Gaspar family bulletin\, Dec 13\, 2026\, page 7. htt
+ ps://bulletins.discovermass.com/download.php?bulletin=Sqkk%2BnpZfnGCFqhP
+ %2FZqSiJtpgWWV1DhjhfsJoQD8G7j82Ff7kQYiyD37PzXplq9tW4NuSwhYeNTyvsj%2FuXqk
+ kkw5XHjLmhtMZ7VirnsvpEc%3D\nUnofficial. Check the bulletin before you go
+ .
+END:VEVENT
+BEGIN:VEVENT
+UID:NE-6-con11-20261217@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:Communal Reconciliation Service at St. Paul
+DTSTART;TZID=America/New_York:20261217T180000
+DTEND;TZID=America/New_York:20261217T193000
+LOCATION:St. Paul\, 1000 Wenger Rd\, Englewood\, OH 45322
+DESCRIPTION:Source: St. Gaspar family bulletin\, Dec 13\, 2026\, page 3. 
+ https://bulletins.discovermass.com/download.php?bulletin=Sqkk%2BnpZfnGCF
+ qhP%2FZqSiJtpgWWV1DhjhfsJoQD8G7j82Ff7kQYiyD37PzXplq9tW4NuSwhYeNTyvsj%2Fu
+ Xqkkkw5XHjLmhtMZ7VirnsvpEc%3D\nUnofficial. Check the bulletin before you
+  go.
+END:VEVENT
+BEGIN:VEVENT
+UID:NE-6-eve12-20261218@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:Friday Hour at Precious Blood
+DTSTART;TZID=America/New_York:20261218T093000
+DTEND;TZID=America/New_York:20261218T113000
+LOCATION:Precious Blood\, 4961 Salem Ave\, Dayton\, OH 45416
+DESCRIPTION:Source: St. Gaspar family bulletin\, Dec 13\, 2026\, page 3. 
+ https://bulletins.discovermass.com/download.php?bulletin=Sqkk%2BnpZfnGCF
+ qhP%2FZqSiJtpgWWV1DhjhfsJoQD8G7j82Ff7kQYiyD37PzXplq9tW4NuSwhYeNTyvsj%2Fu
+ Xqkkkw5XHjLmhtMZ7VirnsvpEc%3D\nUnofficial. Check the bulletin before you
+  go.
+END:VEVENT
+BEGIN:VEVENT
+UID:NE-6-lit13-20261218@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:Celebration of the Baptism of Mother Brunner Students at Precious
+  Blood
+DTSTART;TZID=America/New_York:20261218T083000
+DTEND;TZID=America/New_York:20261218T093000
+LOCATION:Precious Blood\, 4961 Salem Ave\, Dayton\, OH 45416
+DESCRIPTION:All parishioners invited to school Mass.\nEnd time not printe
+ d\, so it is set to 1 hour.\nSource: St. Gaspar family bulletin\, Dec 13
+ \, 2026\, page 10. https://bulletins.discovermass.com/download.php?bulle
+ tin=Sqkk%2BnpZfnGCFqhP%2FZqSiJtpgWWV1DhjhfsJoQD8G7j82Ff7kQYiyD37PzXplq9t
+ W4NuSwhYeNTyvsj%2FuXqkkkw5XHjLmhtMZ7VirnsvpEc%3D\nUnofficial. Check the 
+ bulletin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:NE-6-eve14-20261219@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:St. Vincent de Paul Christmas Basket Project at St. Paul
+DTSTART;TZID=America/New_York:20261219T080000
+DTEND;TZID=America/New_York:20261219T120000
+LOCATION:Pilliod Hall\, St. Paul\, 1000 Wenger Rd\, Englewood\, OH 45322
+DESCRIPTION:About 15 volunteers needed\; call Guy Fritchman.\nSource: St.
+  Gaspar family bulletin\, Dec 13\, 2026\, page 3. https://bulletins.disc
+ overmass.com/download.php?bulletin=Sqkk%2BnpZfnGCFqhP%2FZqSiJtpgWWV1Dhjh
+ fsJoQD8G7j82Ff7kQYiyD37PzXplq9tW4NuSwhYeNTyvsj%2FuXqkkkw5XHjLmhtMZ7Virns
+ vpEc%3D\nUnofficial. Check the bulletin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:NE-6-fel15-20261220@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:Donut Sunday at St. Rita
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+LOCATION:St. Rita\, 5401 N Main St\, Dayton\, OH 45415
+DESCRIPTION:After the 8:30 a.m. Mass.\nNo time printed.\nSource: St. Gasp
+ ar family bulletin\, Dec 13\, 2026\, page 3. https://bulletins.discoverm
+ ass.com/download.php?bulletin=Sqkk%2BnpZfnGCFqhP%2FZqSiJtpgWWV1DhjhfsJoQ
+ D8G7j82Ff7kQYiyD37PzXplq9tW4NuSwhYeNTyvsj%2FuXqkkkw5XHjLmhtMZ7VirnsvpEc%
+ 3D\nUnofficial. Check the bulletin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:NE-6-you16-20261220@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:High School Youth Ministry at St. Paul
+DTSTART;TZID=America/New_York:20261220T183000
+DTEND;TZID=America/New_York:20261220T200000
+LOCATION:Rosary Hall\, St. Paul\, 1000 Wenger Rd\, Englewood\, OH 45322
+DESCRIPTION:Source: St. Gaspar family bulletin\, Dec 13\, 2026\, page 3. 
+ https://bulletins.discovermass.com/download.php?bulletin=Sqkk%2BnpZfnGCF
+ qhP%2FZqSiJtpgWWV1DhjhfsJoQD8G7j82Ff7kQYiyD37PzXplq9tW4NuSwhYeNTyvsj%2Fu
+ Xqkkkw5XHjLmhtMZ7VirnsvpEc%3D\nUnofficial. Check the bulletin before you
+  go.
+END:VEVENT
+BEGIN:VEVENT
+UID:NE-6-dea17-20261220@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:Birthday Bag Donations Due at St. Paul
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+LOCATION:St. Paul\, 1000 Wenger Rd\, Englewood\, OH 45322
+DESCRIPTION:For the St. Vincent de Paul food pantry\; late donations acce
+ pted.\nNo time printed.\nSource: St. Gaspar family bulletin\, Dec 13\, 2
+ 026\, page 7. https://bulletins.discovermass.com/download.php?bulletin=S
+ qkk%2BnpZfnGCFqhP%2FZqSiJtpgWWV1DhjhfsJoQD8G7j82Ff7kQYiyD37PzXplq9tW4NuS
+ whYeNTyvsj%2FuXqkkkw5XHjLmhtMZ7VirnsvpEc%3D\nUnofficial. Check the bulle
+ tin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:NE-6-eve18-20261220@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:Help Decorate Our Church for Christmas at St. Rita
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+LOCATION:St. Rita\, 5401 N Main St\, Dayton\, OH 45415
+DESCRIPTION:Volunteers after the 8:30 a.m. Mass\; call parish office.\nNo
+  time printed.\nSource: St. Gaspar family bulletin\, Dec 13\, 2026\, pag
+ e 6. https://bulletins.discovermass.com/download.php?bulletin=Sqkk%2BnpZ
+ fnGCFqhP%2FZqSiJtpgWWV1DhjhfsJoQD8G7j82Ff7kQYiyD37PzXplq9tW4NuSwhYeNTyvs
+ j%2FuXqkkkw5XHjLmhtMZ7VirnsvpEc%3D\nUnofficial. Check the bulletin befor
+ e you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:NE-6-eve19-20261221@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:Help Decorate Our Church for Christmas at Precious Blood
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+LOCATION:Precious Blood\, 4961 Salem Ave\, Dayton\, OH 45416
+DESCRIPTION:Volunteers after the 8:30 a.m. Mass\; call parish office.\nNo
+  time printed.\nSource: St. Gaspar family bulletin\, Dec 13\, 2026\, pag
+ e 6. https://bulletins.discovermass.com/download.php?bulletin=Sqkk%2BnpZ
+ fnGCFqhP%2FZqSiJtpgWWV1DhjhfsJoQD8G7j82Ff7kQYiyD37PzXplq9tW4NuSwhYeNTyvs
+ j%2FuXqkkkw5XHjLmhtMZ7VirnsvpEc%3D\nUnofficial. Check the bulletin befor
+ e you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:NE-6-eve20-20261223@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:Help Decorate Our Church for Christmas at St. Paul
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+LOCATION:St. Paul\, 1000 Wenger Rd\, Englewood\, OH 45322
+DESCRIPTION:Volunteers after the 8:30 a.m. Mass\; call parish office.\nNo
+  time printed.\nSource: St. Gaspar family bulletin\, Dec 13\, 2026\, pag
+ e 6. https://bulletins.discovermass.com/download.php?bulletin=Sqkk%2BnpZ
+ fnGCFqhP%2FZqSiJtpgWWV1DhjhfsJoQD8G7j82Ff7kQYiyD37PzXplq9tW4NuSwhYeNTyvs
+ j%2FuXqkkkw5XHjLmhtMZ7VirnsvpEc%3D\nUnofficial. Check the bulletin befor
+ e you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:NE-6-lit21-20261224@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:Christmas Eve Mass at Precious Blood
+DTSTART;TZID=America/New_York:20261224T163000
+DTEND;TZID=America/New_York:20261224T173000
+LOCATION:Precious Blood\, 4961 Salem Ave\, Dayton\, OH 45416
+DESCRIPTION:End time not printed\, so it is set to 1 hour.\nSource: St. G
+ aspar family bulletin\, Dec 13\, 2026\, page 3. https://bulletins.discov
+ ermass.com/download.php?bulletin=Sqkk%2BnpZfnGCFqhP%2FZqSiJtpgWWV1Dhjhfs
+ JoQD8G7j82Ff7kQYiyD37PzXplq9tW4NuSwhYeNTyvsj%2FuXqkkkw5XHjLmhtMZ7Virnsvp
+ Ec%3D\nUnofficial. Check the bulletin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:NE-6-lit22-20261224@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:Christmas Eve Mass at St. Paul
+DTSTART;TZID=America/New_York:20261224T163000
+DTEND;TZID=America/New_York:20261224T173000
+LOCATION:St. Paul\, 1000 Wenger Rd\, Englewood\, OH 45322
+DESCRIPTION:End time not printed\, so it is set to 1 hour.\nSource: St. G
+ aspar family bulletin\, Dec 13\, 2026\, page 3. https://bulletins.discov
+ ermass.com/download.php?bulletin=Sqkk%2BnpZfnGCFqhP%2FZqSiJtpgWWV1Dhjhfs
+ JoQD8G7j82Ff7kQYiyD37PzXplq9tW4NuSwhYeNTyvsj%2FuXqkkkw5XHjLmhtMZ7Virnsvp
+ Ec%3D\nUnofficial. Check the bulletin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:NE-6-lit23-20261224@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:Christmas Eve Mass at St. Rita
+DTSTART;TZID=America/New_York:20261224T163000
+DTEND;TZID=America/New_York:20261224T173000
+LOCATION:St. Rita\, 5401 N Main St\, Dayton\, OH 45415
+DESCRIPTION:End time not printed\, so it is set to 1 hour.\nSource: St. G
+ aspar family bulletin\, Dec 13\, 2026\, page 3. https://bulletins.discov
+ ermass.com/download.php?bulletin=Sqkk%2BnpZfnGCFqhP%2FZqSiJtpgWWV1Dhjhfs
+ JoQD8G7j82Ff7kQYiyD37PzXplq9tW4NuSwhYeNTyvsj%2FuXqkkkw5XHjLmhtMZ7Virnsvp
+ Ec%3D\nUnofficial. Check the bulletin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:NE-6-lit24-20261225@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:Christmas Day Mass at Precious Blood
+DTSTART;TZID=America/New_York:20261225T083000
+DTEND;TZID=America/New_York:20261225T093000
+LOCATION:Precious Blood\, 4961 Salem Ave\, Dayton\, OH 45416
+DESCRIPTION:End time not printed\, so it is set to 1 hour.\nSource: St. G
+ aspar family bulletin\, Dec 13\, 2026\, page 3. https://bulletins.discov
+ ermass.com/download.php?bulletin=Sqkk%2BnpZfnGCFqhP%2FZqSiJtpgWWV1Dhjhfs
+ JoQD8G7j82Ff7kQYiyD37PzXplq9tW4NuSwhYeNTyvsj%2FuXqkkkw5XHjLmhtMZ7Virnsvp
+ Ec%3D\nUnofficial. Check the bulletin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:NE-6-lit25-20261225@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:Christmas Day Mass at St. Rita
+DTSTART;TZID=America/New_York:20261225T093000
+DTEND;TZID=America/New_York:20261225T103000
+LOCATION:St. Rita\, 5401 N Main St\, Dayton\, OH 45415
+DESCRIPTION:End time not printed\, so it is set to 1 hour.\nSource: St. G
+ aspar family bulletin\, Dec 13\, 2026\, page 3. https://bulletins.discov
+ ermass.com/download.php?bulletin=Sqkk%2BnpZfnGCFqhP%2FZqSiJtpgWWV1Dhjhfs
+ JoQD8G7j82Ff7kQYiyD37PzXplq9tW4NuSwhYeNTyvsj%2FuXqkkkw5XHjLmhtMZ7Virnsvp
+ Ec%3D\nUnofficial. Check the bulletin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:NE-6-lit26-20261225@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:Christmas Day Mass at St. Paul
+DTSTART;TZID=America/New_York:20261225T103000
+DTEND;TZID=America/New_York:20261225T113000
+LOCATION:St. Paul\, 1000 Wenger Rd\, Englewood\, OH 45322
+DESCRIPTION:End time not printed\, so it is set to 1 hour.\nSource: St. G
+ aspar family bulletin\, Dec 13\, 2026\, page 3. https://bulletins.discov
+ ermass.com/download.php?bulletin=Sqkk%2BnpZfnGCFqhP%2FZqSiJtpgWWV1Dhjhfs
+ JoQD8G7j82Ff7kQYiyD37PzXplq9tW4NuSwhYeNTyvsj%2FuXqkkkw5XHjLmhtMZ7Virnsvp
+ Ec%3D\nUnofficial. Check the bulletin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:NE-6-fel27-20261226@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:Fishers of Men at St. Paul
+DTSTART;TZID=America/New_York:20261226T083000
+DTEND;TZID=America/New_York:20261226T100000
+LOCATION:Rosary Hall\, St. Paul\, 1000 Wenger Rd\, Englewood\, OH 45322
+DESCRIPTION:Mass in the nave\, then study of Sunday readings.\nSource: St
+ . Gaspar family bulletin\, Dec 13\, 2026\, page 5. https://bulletins.dis
+ covermass.com/download.php?bulletin=Sqkk%2BnpZfnGCFqhP%2FZqSiJtpgWWV1Dhj
+ hfsJoQD8G7j82Ff7kQYiyD37PzXplq9tW4NuSwhYeNTyvsj%2FuXqkkkw5XHjLmhtMZ7Virn
+ svpEc%3D\nUnofficial. Check the bulletin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:NE-6-eve36-20270107@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:Bible Study of St. Paul: Philippians
+DTSTART;TZID=America/New_York:20270107T183000
+DTEND;TZID=America/New_York:20270107T193000
+LOCATION:St. Gaspar Family of Parishes
+DESCRIPTION:Free\; register through Flocknote or the St. Paul office.\nEn
+ d time not printed\, so it is set to 1 hour.\nSource: St. Gaspar family 
+ bulletin\, Dec 13\, 2026\, page 8. https://bulletins.discovermass.com/do
+ wnload.php?bulletin=Sqkk%2BnpZfnGCFqhP%2FZqSiJtpgWWV1DhjhfsJoQD8G7j82Ff7
+ kQYiyD37PzXplq9tW4NuSwhYeNTyvsj%2FuXqkkkw5XHjLmhtMZ7VirnsvpEc%3D\nUnoffi
+ cial. Check the bulletin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:NE-6-lit1-20261214@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:Miraculous Medal Novena at St. Rita
+DTSTART;TZID=America/New_York:20261214T113000
+DTEND;TZID=America/New_York:20261214T121500
+RRULE:FREQ=WEEKLY;BYDAY=MO;UNTIL=20270207T045959Z
+LOCATION:St. Rita\, 5401 N Main St\, Dayton\, OH 45415
+DESCRIPTION:Source: St. Gaspar family bulletin\, Dec 13\, 2026\, page 3. 
+ https://bulletins.discovermass.com/download.php?bulletin=Sqkk%2BnpZfnGCF
+ qhP%2FZqSiJtpgWWV1DhjhfsJoQD8G7j82Ff7kQYiyD37PzXplq9tW4NuSwhYeNTyvsj%2Fu
+ Xqkkkw5XHjLmhtMZ7VirnsvpEc%3D\nUnofficial. Check the bulletin before you
+  go.
+END:VEVENT
+BEGIN:VEVENT
+UID:NE-6-ado2-20261214@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:Benediction and Adoration at St. Rita
+DTSTART;TZID=America/New_York:20261214T113000
+DTEND;TZID=America/New_York:20261214T123000
+RRULE:FREQ=WEEKLY;BYDAY=MO;UNTIL=20270207T045959Z
+LOCATION:St. Rita\, 5401 N Main St\, Dayton\, OH 45415
+DESCRIPTION:Miraculous Medal devotion.\nSource: St. Gaspar family bulleti
+ n\, Dec 13\, 2026\, page 3. https://bulletins.discovermass.com/download.
+ php?bulletin=Sqkk%2BnpZfnGCFqhP%2FZqSiJtpgWWV1DhjhfsJoQD8G7j82Ff7kQYiyD3
+ 7PzXplq9tW4NuSwhYeNTyvsj%2FuXqkkkw5XHjLmhtMZ7VirnsvpEc%3D\nUnofficial. C
+ heck the bulletin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:NE-6-eve8-20261216@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:St. Vincent de Paul Monthly Meeting at St. Paul
+DTSTART;TZID=America/New_York:20261216T183000
+DTEND;TZID=America/New_York:20261216T200000
+RRULE:FREQ=MONTHLY;BYDAY=3WE;UNTIL=20270207T045959Z
+LOCATION:Pilliod Hall\, St. Paul\, 1000 Wenger Rd\, Englewood\, OH 45322
+DESCRIPTION:Just come to a meeting\; no reservations needed.\nSource: St.
+  Gaspar family bulletin\, Dec 13\, 2026\, page 4. https://bulletins.disc
+ overmass.com/download.php?bulletin=Sqkk%2BnpZfnGCFqhP%2FZqSiJtpgWWV1Dhjh
+ fsJoQD8G7j82Ff7kQYiyD37PzXplq9tW4NuSwhYeNTyvsj%2FuXqkkkw5XHjLmhtMZ7Virns
+ vpEc%3D\nUnofficial. Check the bulletin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:NE-6-you28-20261213@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:Children's Faith Formation at St. Paul
+DTSTART;TZID=America/New_York:20261213T090000
+DTEND;TZID=America/New_York:20261213T101500
+RRULE:FREQ=WEEKLY;BYDAY=SU;UNTIL=20270207T045959Z
+LOCATION:St. Paul\, 1000 Wenger Rd\, Englewood\, OH 45322
+DESCRIPTION:Never too late to sign up\; contact Erica Rudemiller.\nSource
+ : St. Gaspar family bulletin\, Dec 13\, 2026\, page 7. https://bulletins
+ .discovermass.com/download.php?bulletin=Sqkk%2BnpZfnGCFqhP%2FZqSiJtpgWWV
+ 1DhjhfsJoQD8G7j82Ff7kQYiyD37PzXplq9tW4NuSwhYeNTyvsj%2FuXqkkkw5XHjLmhtMZ7
+ VirnsvpEc%3D\nUnofficial. Check the bulletin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:NE-6-con29-20261213@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:Confession at St. Rita
+DTSTART;TZID=America/New_York:20261213T075500
+DTEND;TZID=America/New_York:20261213T082500
+RRULE:FREQ=WEEKLY;BYDAY=SU;UNTIL=20270207T045959Z
+LOCATION:St. Rita\, 5401 N Main St\, Dayton\, OH 45415
+DESCRIPTION:Before Mass.\nStart time worked out from the Mass time printe
+ d.\nEnd time not printed\, so it is set to 30 minutes.\nSource: St. Gasp
+ ar family bulletin\, Dec 13\, 2026\, page 3. https://bulletins.discoverm
+ ass.com/download.php?bulletin=Sqkk%2BnpZfnGCFqhP%2FZqSiJtpgWWV1DhjhfsJoQ
+ D8G7j82Ff7kQYiyD37PzXplq9tW4NuSwhYeNTyvsj%2FuXqkkkw5XHjLmhtMZ7VirnsvpEc%
+ 3D\nUnofficial. Check the bulletin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:NE-6-con30-20261213@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:Confession at Precious Blood
+DTSTART;TZID=America/New_York:20261213T080000
+DTEND;TZID=America/New_York:20261213T083000
+RRULE:FREQ=WEEKLY;BYDAY=SU;UNTIL=20270207T045959Z
+LOCATION:Precious Blood\, 4961 Salem Ave\, Dayton\, OH 45416
+DESCRIPTION:Before Mass.\nStart time worked out from the Mass time printe
+ d.\nEnd time not printed\, so it is set to 30 minutes.\nSource: St. Gasp
+ ar family bulletin\, Dec 13\, 2026\, page 3. https://bulletins.discoverm
+ ass.com/download.php?bulletin=Sqkk%2BnpZfnGCFqhP%2FZqSiJtpgWWV1DhjhfsJoQ
+ D8G7j82Ff7kQYiyD37PzXplq9tW4NuSwhYeNTyvsj%2FuXqkkkw5XHjLmhtMZ7VirnsvpEc%
+ 3D\nUnofficial. Check the bulletin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:NE-6-con31-20261213@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:Confession at St. Paul
+DTSTART;TZID=America/New_York:20261213T100000
+DTEND;TZID=America/New_York:20261213T103000
+RRULE:FREQ=WEEKLY;BYDAY=SU;UNTIL=20270207T045959Z
+LOCATION:St. Paul\, 1000 Wenger Rd\, Englewood\, OH 45322
+DESCRIPTION:Before Mass.\nStart time worked out from the Mass time printe
+ d.\nEnd time not printed\, so it is set to 30 minutes.\nSource: St. Gasp
+ ar family bulletin\, Dec 13\, 2026\, page 3. https://bulletins.discoverm
+ ass.com/download.php?bulletin=Sqkk%2BnpZfnGCFqhP%2FZqSiJtpgWWV1DhjhfsJoQ
+ D8G7j82Ff7kQYiyD37PzXplq9tW4NuSwhYeNTyvsj%2FuXqkkkw5XHjLmhtMZ7VirnsvpEc%
+ 3D\nUnofficial. Check the bulletin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:NE-6-con32-20261212@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:Confession at St. Rita
+DTSTART;TZID=America/New_York:20261212T153000
+DTEND;TZID=America/New_York:20261212T161500
+RRULE:FREQ=WEEKLY;BYDAY=SA;UNTIL=20270207T045959Z
+LOCATION:St. Rita\, 5401 N Main St\, Dayton\, OH 45415
+DESCRIPTION:Before the 4:30 p.m. Mass\; location rotates every 4 months.\
+ nStart time worked out from the Mass time printed.\nSource: St. Gaspar f
+ amily bulletin\, Dec 13\, 2026\, page 3. https://bulletins.discovermass.
+ com/download.php?bulletin=Sqkk%2BnpZfnGCFqhP%2FZqSiJtpgWWV1DhjhfsJoQD8G7
+ j82Ff7kQYiyD37PzXplq9tW4NuSwhYeNTyvsj%2FuXqkkkw5XHjLmhtMZ7VirnsvpEc%3D\n
+ Unofficial. Check the bulletin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:NE-6-ado33-20270107@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:Benediction and Adoration at St. Rita
+DTSTART;TZID=America/New_York:20270107T160000
+DTEND;TZID=America/New_York:20270107T173000
+RRULE:FREQ=MONTHLY;BYDAY=1TH;UNTIL=20270207T045959Z
+LOCATION:St. Rita\, 5401 N Main St\, Dayton\, OH 45415
+DESCRIPTION:Location rotates every 4 months.\nSource: St. Gaspar family b
+ ulletin\, Dec 13\, 2026\, page 3. https://bulletins.discovermass.com/dow
+ nload.php?bulletin=Sqkk%2BnpZfnGCFqhP%2FZqSiJtpgWWV1DhjhfsJoQD8G7j82Ff7k
+ QYiyD37PzXplq9tW4NuSwhYeNTyvsj%2FuXqkkkw5XHjLmhtMZ7VirnsvpEc%3D\nUnoffic
+ ial. Check the bulletin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:NE-6-ado34-20261212@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:Perpetual Adoration at St. Paul
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+RRULE:FREQ=WEEKLY;BYDAY=SU,MO,TU,WE,TH,FR,SA;UNTIL=20270206
+LOCATION:Blessed Sacrament Chapel\, St. Paul\, 1000 Wenger Rd\, Englewood
+ \, OH 45322
+DESCRIPTION:Open 24 hours\, 7 days a week\; to sign up call Mike Nieport.
+ \nNo time printed.\nSource: St. Gaspar family bulletin\, Dec 13\, 2026\,
+  page 2. https://bulletins.discovermass.com/download.php?bulletin=Sqkk%2
+ BnpZfnGCFqhP%2FZqSiJtpgWWV1DhjhfsJoQD8G7j82Ff7kQYiyD37PzXplq9tW4NuSwhYeN
+ Tyvsj%2FuXqkkkw5XHjLmhtMZ7VirnsvpEc%3D\nUnofficial. Check the bulletin b
+ efore you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:NE-6-eve35-20270113@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:Knights of Columbus Council Meeting at St. Paul
+DTSTART;TZID=America/New_York:20270113T180000
+DTEND;TZID=America/New_York:20270113T190000
+RRULE:FREQ=MONTHLY;BYDAY=2WE;UNTIL=20270207T045959Z
+LOCATION:St. Paul\, 1000 Wenger Rd\, Englewood\, OH 45322
+DESCRIPTION:Council 3754\; contact Gary Rammel.\nEnd time not printed\, s
+ o it is set to 1 hour.\nSource: St. Gaspar family bulletin\, Dec 13\, 20
+ 26\, page 4. https://bulletins.discovermass.com/download.php?bulletin=Sq
+ kk%2BnpZfnGCFqhP%2FZqSiJtpgWWV1DhjhfsJoQD8G7j82Ff7kQYiyD37PzXplq9tW4NuSw
+ hYeNTyvsj%2FuXqkkkw5XHjLmhtMZ7VirnsvpEc%3D\nUnofficial. Check the bullet
+ in before you go.
+END:VEVENT
+END:VCALENDAR

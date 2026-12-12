@@ -1,0 +1,119 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Bulletin to Calendar//Prototype//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Annunciation\, Cincinnati (Bulletin to Calendar)
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:S-10-fel1-20261213@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:Second of the Month Brunch at Annunciation
+DTSTART;TZID=America/New_York:20261213T100000
+DTEND;TZID=America/New_York:20261213T110000
+LOCATION:Klug Center\, Annunciation\, 3547 Clifton Ave\, Cincinnati\, OH 
+ 45220
+DESCRIPTION:After the 9 a.m. Mass\; bring a dish to share.\nStart time wo
+ rked out from the Mass time printed.\nEnd time not printed\, so it is se
+ t to 1 hour.\nSource: Uptown Catholic family bulletin\, Dec 13\, 2026\, 
+ page 4. https://files.ecatholic.com/29515/documents/2026/12/Uptown%20Cat
+ holic%2012-13%20.pdf\nUnofficial. Check the bulletin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:S-10-dea2-20261217@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:Food Pantry Giving Tree Gifts Due
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+LOCATION:Parish Office
+DESCRIPTION:Return gifts to the parish office by noon.\nNo time printed.\
+ nSource: Uptown Catholic family bulletin\, Dec 13\, 2026\, page 3. https
+ ://files.ecatholic.com/29515/documents/2026/12/Uptown%20Catholic%2012-13
+ %20.pdf\nUnofficial. Check the bulletin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:S-10-eve3-20261218@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:Food Pantry Christmas Setup
+DTSTART;TZID=America/New_York:20261218T190000
+DTEND;TZID=America/New_York:20261218T210000
+LOCATION:St. George Food Pantry
+DESCRIPTION:Christmas Elves volunteers needed\; register with the online 
+ sign-up.\nSource: Uptown Catholic family bulletin\, Dec 13\, 2026\, page
+  3. https://files.ecatholic.com/29515/documents/2026/12/Uptown%20Catholi
+ c%2012-13%20.pdf\nUnofficial. Check the bulletin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:S-10-eve4-20261219@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:Food Pantry Christmas Distribution
+DTSTART;TZID=America/New_York:20261219T093000
+DTEND;TZID=America/New_York:20261219T160000
+LOCATION:St. George Food Pantry
+DESCRIPTION:Volunteers needed\; questions to Brenda Beluan\, 513-300-6811
+ .\nSource: Uptown Catholic family bulletin\, Dec 13\, 2026\, page 3. htt
+ ps://files.ecatholic.com/29515/documents/2026/12/Uptown%20Catholic%2012-
+ 13%20.pdf\nUnofficial. Check the bulletin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:S-10-eve5-20270103@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:The Good Shepherd and the Child Book Study at Annunciation
+DTSTART;TZID=America/New_York:20270103T100000
+DTEND;TZID=America/New_York:20270103T110000
+LOCATION:Klug Center\, Annunciation\, 3547 Clifton Ave\, Cincinnati\, OH 
+ 45220
+DESCRIPTION:After the 9 a.m. Mass\; books and childcare provided\; sign u
+ p first.\nStart time worked out from the Mass time printed.\nEnd time no
+ t printed\, so it is set to 1 hour.\nSource: Uptown Catholic family bull
+ etin\, Dec 13\, 2026\, page 4. https://files.ecatholic.com/29515/documen
+ ts/2026/12/Uptown%20Catholic%2012-13%20.pdf\nUnofficial. Check the bulle
+ tin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:S-10-eve6-20270207@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:The Good Shepherd and the Child Book Study at Annunciation
+DTSTART;TZID=America/New_York:20270207T100000
+DTEND;TZID=America/New_York:20270207T110000
+LOCATION:Klug Center\, Annunciation\, 3547 Clifton Ave\, Cincinnati\, OH 
+ 45220
+DESCRIPTION:After the 9 a.m. Mass\; books and childcare provided\; sign u
+ p first.\nStart time worked out from the Mass time printed.\nEnd time no
+ t printed\, so it is set to 1 hour.\nSource: Uptown Catholic family bull
+ etin\, Dec 13\, 2026\, page 4. https://files.ecatholic.com/29515/documen
+ ts/2026/12/Uptown%20Catholic%2012-13%20.pdf\nUnofficial. Check the bulle
+ tin before you go.
+END:VEVENT
+BEGIN:VEVENT
+UID:S-10-con10-20261213@bulletin-to-calendar
+DTSTAMP:20261212T215513Z
+SUMMARY:Confession at Annunciation
+DTSTART;TZID=America/New_York:20261213T100000
+DTEND;TZID=America/New_York:20261213T103000
+RRULE:FREQ=WEEKLY;BYDAY=SU;UNTIL=20270207T045959Z
+LOCATION:Annunciation\, 3547 Clifton Ave\, Cincinnati\, OH 45220
+DESCRIPTION:End time not printed\, so it is set to 30 minutes.\nSource: U
+ ptown Catholic family bulletin\, Dec 13\, 2026\, page 1. https://files.e
+ catholic.com/29515/documents/2026/12/Uptown%20Catholic%2012-13%20.pdf\nU
+ nofficial. Check the bulletin before you go.
+END:VEVENT
+END:VCALENDAR
