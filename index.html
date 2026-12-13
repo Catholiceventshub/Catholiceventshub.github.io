@@ -84,7 +84,7 @@ main{padding:26px 0 60px}
 .chip[aria-pressed="true"]{border-color:var(--c,var(--ink));color:var(--ink);background:color-mix(in srgb,var(--c,var(--ink)) 9%,#fff)}
 .chip i{width:10px;height:10px;border-radius:50% 50% 2px 2px;background:var(--c);opacity:.35}
 .chip[aria-pressed="true"] i{opacity:1}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:24px;margin-top:22px;align-items:start}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(400px,46%);gap:24px;margin-top:22px;align-items:start}
 .lhead{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin-bottom:12px}
 .lhead h2{font-size:23px}
 .lhead h2 small{font:500 15px var(--body);color:var(--ink-2);margin-left:8px;letter-spacing:0}
@@ -117,6 +117,21 @@ main{padding:26px 0 60px}
 .focus button{width:32px;height:32px;border-radius:50%;border:0;background:#2A3760;color:#fff;cursor:pointer}
 .maphold{position:sticky;top:78px;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;--dotc:var(--c-event)}
 .mapbox{position:relative}
+.mapslot{height:clamp(420px,calc(100vh - 200px),780px)}
+.mapslot .h-map{height:100%;aspect-ratio:auto}
+.gmap{width:100%;height:100%;background:#E4E9F3}
+.gmap.drawing,.gmap.drawing *{touch-action:none!important}
+.mtools{position:absolute;top:10px;left:10px;display:flex;gap:8px;flex-wrap:wrap;z-index:2}
+.mtool{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:0 14px;min-height:40px;font-weight:700;font-size:14.5px;cursor:pointer;box-shadow:0 2px 6px rgba(15,26,56,.15);color:var(--ink)}
+.mtool.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.mfollow{position:absolute;left:10px;bottom:10px;z-index:2;display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:14px;font-weight:600;box-shadow:0 2px 6px rgba(15,26,56,.15);cursor:pointer}
+.mfollow input{width:18px;height:18px;margin:0}
+.mpop{display:flex;flex-direction:column;gap:2px;font:14px/1.35 var(--body);color:var(--ink)}
+.mpop strong{font:700 15.5px var(--display)}.mpop span{color:var(--ink-2)}
+.mpop .btn{margin-top:8px;min-height:38px}
+.maplibregl-popup-content{border-radius:12px;padding:12px 14px;box-shadow:0 8px 24px rgba(15,26,56,.2)}
+.maplibregl-ctrl-group{border-radius:12px!important}
+.maplibregl-ctrl-group button{width:40px!important;height:40px!important}
 .h-map{display:block;width:100%;aspect-ratio:1/1.08;background:#E4E9F3;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 .h-map:active{cursor:grabbing}
 .mzoom{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 6px rgba(15,26,56,.15);overflow:hidden}
@@ -224,6 +239,7 @@ footer p{max-width:62ch}
   .cols[data-view="list"] .maphold{display:none}
   .cols[data-view="map"] .listcol .cards{display:none}
   .h-map{aspect-ratio:1/1.12}
+  .mapslot{height:62vh;min-height:340px}
 }
 @media (max-width:720px){
   nav.main{display:none}
@@ -730,7 +746,7 @@ if (!S.follow) S.follow = [];
 S.follow = S.follow.filter(c => FAM[c]);
 if (!S.want) S.want = [];
 S.want = S.want.filter(c => H.CATS[c]);
-const V = { mv: null, day: H.iso(TODAY), span: 'day', sort: 'time', limit: 40, focus: '', view: 'list', preg: '', pq: '', all: false };
+const V = { area: null, follow: false, bounds: null, mv: null, day: H.iso(TODAY), span: 'day', sort: 'time', limit: 40, focus: '', view: 'list', preg: '', pq: '', all: false };
 const SHORT = 10;
 const allBtn = n => (n > SHORT && !V.all ? `<p style="margin-top:14px"><button type="button" class="btn ghost" data-act="all">${E(T('Show All', 'Mostrar Todos'))} ${n}</button></p>` : '');
 const KINDS = ['liturgy', 'event', 'youth', 'fellowship', 'deadline'];
@@ -742,6 +758,7 @@ const ICON = {
   mine: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg>',
   about: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.2"/></svg>',
   pin: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-11a6.5 6.5 0 10-13 0c0 5.4 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>',
+  draw: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 10.5-10.5a2.1 2.1 0 00-3-3L5 16l-1 4zM14 7l3 3"/></svg>',
   loc: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></svg>',
   plus: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
 };
@@ -751,6 +768,9 @@ const locShort = () => (S.loc ? S.loc.label.replace(/^\d{5}\s/, '') : '');
 const miCache = new Map();
 const miOf = it => { if (!S.loc) return null; const k = it.id + '|' + S.loc.lat + '|' + S.loc.lng; if (!miCache.has(k)) { const p = H.pos(it); miCache.set(k, p ? H.miles(S.loc.lat, S.loc.lng, p.lat, p.lng) : null); } return miCache.get(k); };
 const inReach = it => !S.rad || !S.loc || (miOf(it) != null && miOf(it) <= S.rad);
+/* a drawn area (lng/lat ring) and the visible map area, when the list follows the map */
+const inRing = (lng, lat, ring) => { let inside = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [xi, yi] = ring[i], [xj, yj] = ring[j]; if ((yi > lat) !== (yj > lat) && lng < (xj - xi) * (lat - yi) / (yj - yi) + xi) inside = !inside; } return inside; };
+const inArea = it => { if (!V.area && !(V.follow && V.bounds)) return true; const p = H.pos(it); if (!p) return false; if (V.area && !inRing(p.lng, p.lat, V.area)) return false; const b = V.follow && V.bounds; return !b || (p.lng >= b[0] && p.lat >= b[1] && p.lng <= b[2] && p.lat <= b[3]); };
 const want = it => (S.mode === 'events' ? S.cats.includes(it.c) : it.c === S.mode);
 
 function arch(it) {
@@ -797,11 +817,13 @@ const followBtn = code => `<button type="button" class="btn sm ${follows(code) ?
 const mapOpts = dots => ({ center: S.rad ? S.loc : null, mi: S.loc ? S.rad : 0, view: V.mv === 'all' ? H.MAP.FULL : V.mv, dots });
 function vEvents() {
   const d0 = TODAY, d13 = H.addDays(TODAY, 13);
-  const all = H.agenda(d0, d13, it => want(it) && inReach(it));
+  const all = H.agenda(d0, d13, it => want(it) && inReach(it) && inArea(it));
   const counts = {}; all.forEach(o => { counts[o.key] = (counts[o.key] || 0) + 1; });
   const sel = H.pd(V.day), end = V.span === 'week' ? H.addDays(sel, 6) : sel, endK = H.iso(end);
   let occs = all.filter(o => o.key >= V.day && o.key <= endK);
-  const dotSet = new Set(occs.map(o => o.it.ch).filter(Boolean));
+  const dotSet = new Set(occs.map(o => o.it.ch).filter(Boolean)), perCh = {};
+  occs.forEach(o => { if (o.it.ch) perCh[o.it.ch] = (perCh[o.it.ch] || 0) + 1; });
+  GM.next = { perCh, what: '' };
   if (V.focus) occs = occs.filter(o => o.it.ch === V.focus);
   if (V.sort === 'near' && V.span === 'day') occs.sort((a, b) => (miOf(a.it) ?? 999) - (miOf(b.it) ?? 999) || (a.it.s || '99').localeCompare(b.it.s || '99'));
   const total = occs.length, shown = occs.slice(0, V.limit);
@@ -810,7 +832,7 @@ function vEvents() {
   const dots = Object.values(CH).filter(c => c.lat).map(c => ({ id: c.id, lat: c.lat, lng: c.lng, cls: (dotSet.has(c.id) ? 'has ' : '') + (V.focus === c.id ? 'sel' : ''), big: V.focus === c.id, title: `${c.n}, ${c.town}` }));
   const fc = V.focus && CH[V.focus] ? `${CH[V.focus].n}, ${CH[V.focus].town}` : '';
   const nCh = Object.values(CH).filter(c => c.lat && (!S.rad || !S.loc || H.miles(S.loc.lat, S.loc.lng, c.lat, c.lng) <= S.rad)).length;
-  const what = { events: T('events', 'eventos'), mass: T('Masses', 'Misas'), confession: T('confession times', 'confesiones'), adoration: T('adoration times', 'adoraciones') }[S.mode];
+  const what = GM.next.what = { events: T('events', 'eventos'), mass: T('Masses', 'Misas'), confession: T('confession times', 'confesiones'), adoration: T('adoration times', 'adoraciones') }[S.mode];
   return `<section class="finder">
     <h1>${S.loc ? `${E(T('What\'s Happening Near', 'Qué Pasa Cerca de'))} <em>${E(locShort())}</em>` : E(T('What\'s Happening at the Parishes', 'Qué Pasa en las Parroquias'))}</h1>
     <p class="sub">${nCh} ${E(T('churches', 'iglesias'))} ${S.rad && S.loc ? E(T('within', 'a menos de')) + ' ' + S.rad + ' ' + E(T('miles', 'millas')) : E(T('in the Archdiocese of Cincinnati', 'en la Arquidiócesis de Cincinnati'))}.</p>
@@ -826,15 +848,15 @@ function vEvents() {
       <div style="display:flex;gap:8px;flex-wrap:wrap"><div class="seg" role="group"><button type="button" data-act="span" data-v="day" aria-pressed="${V.span === 'day'}">${E(T('One Day', 'Un Día'))}</button><button type="button" data-act="span" data-v="week" aria-pressed="${V.span === 'week'}">${E(T('7 Days', '7 Días'))}</button></div>
       ${V.span === 'day' && S.loc ? `<div class="seg sortseg" role="group"><button type="button" data-act="sort" data-v="time" aria-pressed="${V.sort === 'time'}">${E(T('By Time', 'Por Hora'))}</button><button type="button" data-act="sort" data-v="near" aria-pressed="${V.sort === 'near'}">${E(T('Nearest', 'Más Cerca'))}</button></div>` : ''}
       <div class="seg mtoggle" role="group"><button type="button" data-act="view" data-v="list" aria-pressed="${V.view === 'list'}">${E(T('List', 'Lista'))}</button><button type="button" data-act="view" data-v="map" aria-pressed="${V.view === 'map'}">${E(T('Map', 'Mapa'))}</button></div></div></div>
-    ${fc ? `<div class="focus"><span>${E(fc)}</span><button type="button" data-act="unfocus" aria-label="${E(T('Show every church again', 'Mostrar todas las iglesias'))}">✕</button></div>` : ''}
+    ${V.area ? `<div class="focus"><span>${E(T('Inside Your Drawn Area', 'Dentro de Su Área'))}</span><button type="button" data-act="unarea" aria-label="${E(T('Remove the drawn area', 'Quitar el área'))}">✕</button></div> ` : ''}${fc ? `<div class="focus"><span>${E(fc)}</span><button type="button" data-act="unfocus" aria-label="${E(T('Show every church again', 'Mostrar todas las iglesias'))}">✕</button></div>` : ''}
     <div class="cards">${shown.length ? cards(shown) : `<div class="empty">${E(T('Nothing listed for this day. Try a wider circle, another day, or more kinds of events.', 'No hay nada este día. Pruebe un círculo más amplio, otro día o más tipos de eventos.'))}</div>`}
     ${total > shown.length ? `<p style="margin-top:14px"><button type="button" class="btn ghost" data-act="more">${E(T('Show More', 'Mostrar Más'))} (${total - shown.length})</button></p>` : ''}</div>
   </div>
-  <aside class="maphold" style="--dotc:var(--c-${S.mode === 'events' ? 'event' : S.mode})"><div class="mapbox">${H.MAP.svg(mapOpts(dots))}
-    <div class="mzoom"><button type="button" data-act="zoom" data-v="in" aria-label="${E(T('Zoom In', 'Acercar'))}">+</button><button type="button" data-act="zoom" data-v="out" aria-label="${E(T('Zoom Out', 'Alejar'))}" ${H.MAP.isWhole(mapOpts()) ? 'disabled' : ''}>−</button></div>
-    ${H.MAP.isWhole(mapOpts()) ? '' : `<button type="button" class="mwhole" data-act="zoom" data-v="all">${E(T('Whole Area', 'Toda el Área'))}</button>`}</div>
+  <aside class="maphold" style="--dotc:var(--c-${S.mode === 'events' ? 'event' : S.mode})"><div class="mapbox"><div class="mapslot">${GM.failed ? H.MAP.svg(mapOpts(dots)) : ''}</div>
+    ${GM.failed ? `<div class="mzoom"><button type="button" data-act="zoom" data-v="in" aria-label="${E(T('Zoom In', 'Acercar'))}">+</button><button type="button" data-act="zoom" data-v="out" aria-label="${E(T('Zoom Out', 'Alejar'))}" ${H.MAP.isWhole(mapOpts()) ? 'disabled' : ''}>−</button></div>` : `<div class="mtools"><button type="button" class="mtool ${GM.drawing ? 'on' : ''}" data-act="draw" aria-pressed="${!!GM.drawing}">${ICON.draw}<span>${E(GM.drawing ? T('Drawing…', 'Dibujando…') : V.area ? T('Redraw', 'Redibujar') : T('Draw', 'Dibujar'))}</span></button>${V.area ? `<button type="button" class="mtool" data-act="unarea">${E(T('Remove Boundary', 'Quitar Límite'))}</button>` : ''}</div>
+    <label class="mfollow"><input type="checkbox" data-act="follow-map" ${V.follow ? 'checked' : ''}> ${E(T('List Follows the Map', 'La Lista Sigue el Mapa'))}</label>`}</div>
     <p class="mkey"><span><i class="k-has"></i>${E(T('Has', 'Con'))} ${E(what.replace(/(^|\s)\S/g, c => c.toUpperCase()))}</span><span><i class="k-none"></i>${E(T('None Listed', 'Sin Datos'))}</span></p>
-    <p>${E(T('Tap a dot for that church. Drag to move around. Tap an empty spot to search near it.', 'Toque un punto para ver esa iglesia. Arrastre para moverse. Toque un lugar vacío para buscar cerca.'))}</p></aside></div>`;
+    <p>${E(GM.failed ? T('Tap a dot for that church. Drag to move around. Tap an empty spot to search near it.', 'Toque un punto para ver esa iglesia. Arrastre para moverse. Toque un lugar vacío para buscar cerca.') : T('Tap a pin for that church. Draw to search just the area you circle.', 'Toque un marcador para ver esa iglesia. Dibuje para buscar solo el área que marque.'))}</p></aside></div>`;
 }
 
 /* ---------- Parishes ---------- */
@@ -950,6 +972,7 @@ function render(keep) {
   else if (key !== last && !keep) window.scrollTo(0, 0);
   last = key;
   setTimeout(markMore, 0);
+  if (r.v === 'events') mountMap();
   const on = document.querySelector('.dayb[aria-pressed="true"]'); if (on && on.parentNode.scrollWidth > on.parentNode.clientWidth) on.parentNode.scrollLeft = Math.max(0, on.offsetLeft - on.parentNode.offsetLeft - 70);
 }
 /* fade the right edge of a sideways row while more of it is hidden */
@@ -959,6 +982,126 @@ window.addEventListener('resize', () => markMore());
 window.addEventListener('hashchange', () => { const d = document.querySelector('dialog[open]'); if (d) d.close(); render(); });
 function setLoc(text) { const l = H.resolveLoc(text); if (l) { S.loc = l; V.mv = null; if (!S.rad) S.rad = 10; V.focus = ''; V.limit = 40; H.save(); render(true); } else H.toast(T('We couldn\'t find that place. Try a zip code.', 'No encontramos ese lugar. Pruebe un código postal.')); }
 function toggle(arr, v) { const i = arr.indexOf(v); if (i >= 0) arr.splice(i, 1); else arr.push(v); }
+
+/* ---------- the street map (MapLibre with free OpenFreeMap tiles, no key); the drawn map above is the fallback ---------- */
+const GM = { map: null, el: null, lib: null, failed: false, drawing: false, next: { perCh: {}, what: '' }, key: '', areaKey: '', fitted: false };
+const STYLE = 'https://tiles.openfreemap.org/styles/positron';
+const BLANK = { version: 8, sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#E4E9F3' } }] };
+function mapLib() {
+  if (GM.lib) return GM.lib;
+  GM.lib = new Promise((ok, no) => {
+    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '/vendor/maplibre-gl.css'; document.head.appendChild(css);
+    const js = document.createElement('script'); js.src = '/vendor/maplibre-gl.js'; js.onload = () => (window.maplibregl ? ok(window.maplibregl) : no()); js.onerror = no; document.head.appendChild(js);
+  });
+  return GM.lib;
+}
+const ringCircle = (lng, lat, mi) => Array.from({ length: 65 }, (_, i) => { const a = i / 64 * 2 * Math.PI; return [lng + mi / 69 / Math.cos(lat * Math.PI / 180) * Math.cos(a), lat + mi / 69 * Math.sin(a)]; });
+const fc = feats => ({ type: 'FeatureCollection', features: feats });
+const poly = ring => ({ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [ring] } });
+const ringBounds = ring => ring.reduce((b, [x, y]) => [Math.min(b[0], x), Math.min(b[1], y), Math.max(b[2], x), Math.max(b[3], y)], [180, 90, -180, -90]);
+const ALLB = (() => { const cs = Object.values(CH).filter(c => c.lat); return ringBounds(cs.map(c => [c.lng, c.lat])); })();
+function mapData() {
+  const pc = GM.next.perCh, foc = V.focus;
+  const ch = fc(Object.values(CH).filter(c => c.lat).map(c => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [c.lng, c.lat] }, properties: { id: c.id, n: c.n, town: c.town, cnt: pc[c.id] || 0, has: pc[c.id] ? 1 : 0, sel: foc === c.id ? 1 : 0, out: S.rad && S.loc && H.miles(S.loc.lat, S.loc.lng, c.lat, c.lng) > S.rad ? 1 : 0 } })));
+  const circle = fc(S.rad && S.loc ? [poly(ringCircle(S.loc.lng, S.loc.lat, S.rad))] : []);
+  const me = fc(S.loc ? [{ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [S.loc.lng, S.loc.lat] } }] : []);
+  return { ch, circle, me, area: fc(V.area ? [poly(V.area.concat([V.area[0]]))] : []) };
+}
+function addLayers() {
+  const m = GM.map, dotc = getComputedStyle(document.querySelector('.maphold') || document.body).getPropertyValue('--dotc').trim() || '#0B7A75';
+  if (m.getSource('ch')) return;
+  const d = mapData(), glyphs = !!m.getStyle().glyphs;
+  m.addSource('cty', { type: 'geojson', data: fc(H.DIR.counties.map(c => ({ type: 'Feature', properties: {}, geometry: { type: 'MultiPolygon', coordinates: c.rings.map(r => [r]) } }))) });
+  m.addLayer({ id: 'cty', type: 'line', source: 'cty', paint: { 'line-color': '#8C96B0', 'line-width': 1, 'line-opacity': 0.55 } });
+  ['circle', 'area', 'me', 'ch'].forEach(k => m.addSource(k, { type: 'geojson', data: d[k] }));
+  m.addSource('ink', { type: 'geojson', data: fc([]) });
+  m.addLayer({ id: 'circle-f', type: 'fill', source: 'circle', paint: { 'fill-color': '#2148C8', 'fill-opacity': 0.06 } });
+  m.addLayer({ id: 'circle-l', type: 'line', source: 'circle', paint: { 'line-color': '#2148C8', 'line-width': 2 } });
+  m.addLayer({ id: 'area-f', type: 'fill', source: 'area', paint: { 'fill-color': '#0F1A38', 'fill-opacity': 0.07 } });
+  m.addLayer({ id: 'area-l', type: 'line', source: 'area', paint: { 'line-color': '#0F1A38', 'line-width': 2.5, 'line-dasharray': [2, 1.2] } });
+  m.addLayer({ id: 'ink', type: 'line', source: 'ink', paint: { 'line-color': '#2148C8', 'line-width': 3 } });
+  m.addLayer({ id: 'ch-none', type: 'circle', source: 'ch', filter: ['==', ['get', 'has'], 0], paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, 2.5, 13, 5], 'circle-color': '#fff', 'circle-stroke-color': '#8E98B3', 'circle-stroke-width': 1.2, 'circle-opacity': ['case', ['==', ['get', 'out'], 1], 0.45, 1], 'circle-stroke-opacity': ['case', ['==', ['get', 'out'], 1], 0.45, 1] } });
+  m.addLayer({ id: 'ch-has', type: 'circle', source: 'ch', filter: ['==', ['get', 'has'], 1], paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, glyphs ? 8 : 5.5, 13, glyphs ? 13 : 9], 'circle-color': ['case', ['==', ['get', 'sel'], 1], '#F4B63F', dotc], 'circle-stroke-color': ['case', ['==', ['get', 'sel'], 1], '#0F1A38', '#fff'], 'circle-stroke-width': 2 } });
+  if (glyphs) m.addLayer({ id: 'ch-cnt', type: 'symbol', source: 'ch', filter: ['==', ['get', 'has'], 1], layout: { 'text-field': ['to-string', ['get', 'cnt']], 'text-size': ['interpolate', ['linear'], ['zoom'], 8, 10, 13, 13], 'text-font': ['Noto Sans Bold'], 'text-allow-overlap': true, 'text-ignore-placement': true }, paint: { 'text-color': ['case', ['==', ['get', 'sel'], 1], '#0F1A38', '#fff'] } });
+  m.addLayer({ id: 'me', type: 'circle', source: 'me', paint: { 'circle-radius': 6, 'circle-color': '#2148C8', 'circle-stroke-color': '#fff', 'circle-stroke-width': 2.5 } });
+  m.on('click', e => {
+    if (GM.drawing) return;
+    const q = [[e.point.x - 6, e.point.y - 6], [e.point.x + 6, e.point.y + 6]];
+    const f = m.queryRenderedFeatures(q, { layers: ['ch-has'] })[0] || m.queryRenderedFeatures(q, { layers: ['ch-none'] })[0];
+    if (f) pinPopup(f.properties, f.geometry.coordinates);
+  });
+  ['ch-has', 'ch-none'].forEach(l => {
+    m.on('mouseenter', l, () => { m.getCanvas().style.cursor = 'pointer'; });
+    m.on('mouseleave', l, () => { m.getCanvas().style.cursor = ''; });
+  });
+}
+function pinPopup(p, at) {
+  const lib = window.maplibregl, wide = matchMedia('(min-width:901px)').matches, what = GM.next.what;
+  if (GM.pop) GM.pop.remove();
+  const div = document.createElement('div'); div.className = 'mpop';
+  div.innerHTML = `<strong>${E(p.n)}</strong><span>${E(p.town)}</span><span>${p.cnt ? `${p.cnt} ${E(what)}` : E(T('Nothing listed for this day', 'Nada este día'))}</span>${p.cnt && !wide ? `<button type="button" class="btn sm">${E(T('See Them', 'Verlos'))}</button>` : ''}`;
+  const go = () => { V.focus = p.id; V.limit = 40; if (!wide) V.view = 'list'; render(true); };
+  const b = div.querySelector('button'); if (b) b.addEventListener('click', go);
+  GM.pop = new lib.Popup({ offset: 12, closeButton: false, maxWidth: '240px' }).setLngLat(at).setDOMContent(div).addTo(GM.map);
+  if (wide && p.cnt) go();
+}
+function syncMap() {
+  const m = GM.map; if (!m || !m.getSource('ch')) return;
+  const d = mapData(); ['ch', 'circle', 'me', 'area'].forEach(k => m.getSource(k).setData(d[k]));
+  const dotc = getComputedStyle(document.querySelector('.maphold')).getPropertyValue('--dotc').trim();
+  if (dotc) m.setPaintProperty('ch-has', 'circle-color', ['case', ['==', ['get', 'sel'], 1], '#F4B63F', dotc]);
+  /* move the camera only when the search place, distance or drawn area changes */
+  const key = S.loc && S.rad ? `${S.loc.lat},${S.loc.lng},${S.rad}` : '', ak = V.area ? JSON.stringify(V.area[0]) + V.area.length : '';
+  const pad = { top: 60, bottom: 30, left: 30, right: 30 };
+  if (ak && ak !== GM.areaKey) m.fitBounds(ringBounds(V.area), { padding: pad, duration: 500 });
+  else if (key !== GM.key && key) m.fitBounds(ringBounds(ringCircle(S.loc.lng, S.loc.lat, S.rad)), { padding: pad, duration: 500 });
+  else if (key !== GM.key || !GM.fitted) m.fitBounds(ALLB, { padding: pad, duration: GM.fitted ? 500 : 0 });
+  GM.key = key; GM.areaKey = ak; GM.fitted = true;
+}
+function mountMap() {
+  const slot = document.querySelector('.mapslot'); if (!slot || GM.failed) return;
+  if (getComputedStyle(slot.closest('.maphold')).display === 'none') return;
+  if (!GM.el) { GM.el = document.createElement('div'); GM.el.className = 'gmap'; }
+  slot.appendChild(GM.el);
+  if (GM.map) { GM.map.resize(); syncMap(); return; }
+  if (GM.starting) return; GM.starting = true;
+  mapLib().then(lib => {
+    const gl = document.createElement('canvas'); if (!(gl.getContext('webgl2') || gl.getContext('webgl'))) throw new Error('no webgl');
+    const m = GM.map = window.HUBMAP = new lib.Map({ container: GM.el, style: STYLE, bounds: ALLB, fitBoundsOptions: { padding: 30 }, attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, touchPitch: false, cooperativeGestures: false });
+    m.touchZoomRotate.disableRotation();
+    m.addControl(new lib.NavigationControl({ showCompass: false }), 'top-right');
+    let styled = false;
+    const blank = () => { if (!styled) { styled = true; m.setStyle(BLANK); } };
+    const giveUp = setTimeout(blank, 8000);
+    m.on('error', e => { if (!m.isStyleLoaded() && !styled) { clearTimeout(giveUp); blank(); } });
+    m.on('style.load', () => { styled = true; clearTimeout(giveUp); addLayers(); syncMap(); });
+    m.on('moveend', e => { if (!e.originalEvent || !V.follow) return; const b = m.getBounds(); V.bounds = [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()]; V.limit = 40; render(true); });
+    drawSetup(m);
+  }).catch(() => { GM.failed = true; render(true); });
+}
+/* draw a loop with a finger or the mouse; the list keeps only what is inside it */
+function drawSetup(m) {
+  const box = m.getCanvasContainer(); let pts = null;
+  const at = ev => { const r = box.getBoundingClientRect(); return m.unproject([ev.clientX - r.left, ev.clientY - r.top]); };
+  box.addEventListener('pointerdown', ev => { if (!GM.drawing) return; ev.preventDefault(); ev.stopPropagation(); box.setPointerCapture(ev.pointerId); const p = at(ev); pts = [[p.lng, p.lat]]; }, true);
+  box.addEventListener('pointermove', ev => { if (!pts) return; ev.preventDefault(); const p = at(ev); pts.push([p.lng, p.lat]); m.getSource('ink').setData(fc([{ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: pts } }])); }, true);
+  const done = () => {
+    if (!pts) return; const ring = pts; pts = null; m.getSource('ink').setData(fc([]));
+    GM.drawing = false; ['dragPan', 'scrollZoom', 'doubleClickZoom', 'touchZoomRotate', 'boxZoom'].forEach(h => m[h].enable()); m.getCanvas().style.cursor = ''; GM.el.classList.remove('drawing');
+    if (ring.length > 5) { const step = Math.max(1, Math.floor(ring.length / 120)); V.area = ring.filter((_, i) => i % step === 0); if (S.rad) { S.rad = 0; H.save(); } V.focus = ''; V.limit = 40; }
+    render(true);
+  };
+  box.addEventListener('pointerup', done, true); box.addEventListener('pointercancel', done, true);
+}
+function startDraw() {
+  const m = GM.map; if (!m) return;
+  GM.drawing = !GM.drawing;
+  ['dragPan', 'scrollZoom', 'doubleClickZoom', 'touchZoomRotate', 'boxZoom'].forEach(h => m[h][GM.drawing ? 'disable' : 'enable']());
+  m.getCanvas().style.cursor = GM.drawing ? 'crosshair' : '';
+  GM.el.classList.toggle('drawing', GM.drawing);
+  if (GM.pop) GM.pop.remove();
+  render(true);
+}
 
 /* drag the map to move around; the page redraws only when the drag ends */
 let drag = null, dragged = false;
@@ -1001,13 +1144,16 @@ document.addEventListener('click', ev => {
   else if (a === 'geo') navigator.geolocation.getCurrentPosition(p => { S.loc = { lat: p.coords.latitude, lng: p.coords.longitude, label: T('My Location', 'Mi Ubicación') }; if (!S.rad) S.rad = 10; V.mv = null; H.save(); render(true); }, () => H.toast(T('Location is off. Type a zip code instead.', 'La ubicación está apagada. Escriba un código postal.')), { timeout: 10000 });
   else if (a === 'follow') { toggle(S.follow, b.dataset.code); H.save(); render(true); H.toast(S.follow.includes(b.dataset.code) ? T('Following. See it under My Calendar.', 'Siguiendo. Véalo en Mi Calendario.') : T('No longer following.', 'Ya no la sigue.')); }
   else if (a === 'want') { toggle(S.want, v); H.save(); render(true); }
-  else if (a === 'rad') { S.rad = +v; V.mv = null; V.focus = ''; V.limit = 40; H.save(); render(true); }
+  else if (a === 'rad') { S.rad = +v; V.mv = null; V.area = null; V.focus = ''; V.limit = 40; H.save(); render(true); }
   else if (a === 'mode') { S.mode = v; V.focus = ''; V.limit = 40; H.save(); render(true); }
   else if (a === 'cat') { toggle(S.cats, v); V.limit = 40; H.save(); render(true); }
   else if (a === 'day') { V.day = v; V.limit = 40; render(true); }
   else if (a === 'span') { V.span = v; V.limit = 40; render(true); }
   else if (a === 'sort') { V.sort = v; render(true); }
   else if (a === 'view') { V.view = v; render(true); }
+  else if (a === 'draw') startDraw();
+  else if (a === 'follow-map') { V.follow = b.checked; V.bounds = null; if (V.follow && GM.map) { const g = GM.map.getBounds(); V.bounds = [g.getWest(), g.getSouth(), g.getEast(), g.getNorth()]; } V.limit = 40; render(true); }
+  else if (a === 'unarea') { V.area = null; render(true); }
   else if (a === 'zoom') { V.mv = v === 'all' ? 'all' : H.MAP.zoom(mapOpts(), v === 'in' ? 0.5 : 2) || (S.rad && S.loc && v === 'out' ? 'all' : null); render(true); }
   else if (a === 'more') { V.limit += 40; render(true); }
   else if (a === 'all') { V.all = true; render(true); }
