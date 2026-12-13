@@ -232,7 +232,12 @@ footer p{max-width:62ch}
   .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}
   .tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px 8px;color:var(--ink-2);text-decoration:none;font-size:12px;font-weight:600;min-height:58px}
   .tabbar a[aria-current="page"]{color:var(--blue)}
-  .steps{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:8px}
+  .steps li{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;padding:10px 12px}
+  .steps li::before{grid-row:1/span 2;width:30px;height:34px;border-radius:15px 15px 5px 5px;font-size:16px;margin:0}
+  .hero{padding:18px 16px}
+  .prose h2{font-size:20px;margin-top:20px}
+  .hero.prose h1{font-size:28px}
   .card{padding:12px;gap:12px}
   .arch{width:56px;min-height:64px}
   .arch b{font-size:16px}
@@ -242,6 +247,7 @@ footer p{max-width:62ch}
   .frow{margin-top:12px}
   .slide{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding-left:14px;padding-right:14px;max-width:none;flex:0 0 calc(100% + 28px)}
   .slide::-webkit-scrollbar{display:none}
+  .slide.more,.days.more{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 44px),transparent)}
   .slide>*{flex:none;white-space:nowrap}
   .seg.slide{background:none;padding-top:0;padding-bottom:0;gap:6px}
   .seg.slide button{background:var(--ground)}
@@ -834,7 +840,7 @@ function famStatus(f) {
 function famCards() {
   const q = H.norm(V.pq);
   return REGS.filter(r => !V.preg || V.preg === r).map(r => {
-    const fs = H.DIR.fams.filter(f => f.r === r && (!q || H.norm(f.name + ' ' + H.townsOf(f).join(' ') + ' ' + f.ch.map(c => c.n + ' ' + c.zip).join(' ')).includes(q)));
+    const fs = H.DIR.fams.filter(f => f.r === r && (!q || H.norm(f.name + ' ' + H.townsOf(f).join(' ') + ' ' + f.ch.map(c => c.n + ' ' + c.zip).join(' ')).includes(q))).sort((a, b) => (b.live ? 1 : 0) - (a.live ? 1 : 0));
     if (!fs.length) return '';
     return `<p class="rg">${E(regName(r))} · ${E(H.DIR.reg[r][2])}</p><div class="grid">${fs.map(f => `<a class="fam" href="${famHref(f)}"><h3>${E(f.name)}</h3><p>${E(H.townsOf(f).slice(0, 4).join(', '))} · ${f.ch.length} ${E(f.ch.length === 1 ? T('church', 'iglesia') : T('churches', 'iglesias'))}</p>${famStatus(f)}</a>`).join('')}</div>`;
   }).join('') || `<div class="empty" style="margin-top:14px">${E(T('No family, church or town matches.', 'Ninguna familia, iglesia o ciudad coincide.'))}</div>`;
@@ -843,7 +849,7 @@ function vParishes() {
   const live = H.DIR.fams.filter(f => f.live).length;
   return `<div class="phead"><div><h1>${E(T('Parishes and Bulletins', 'Parroquias y Boletines'))}</h1><p class="muted" style="margin-top:4px">${live} ${E(T('of', 'de'))} ${H.DIR.fams.length} ${E(T('families of parishes connected.', 'familias de parroquias conectadas.'))}</p></div></div>
     <div class="frow"><div class="locf" style="flex-basis:320px"><label for="pq" style="position:absolute;left:-9999px">${E(T('Search', 'Buscar'))}</label>${ICON.pin}<input id="pq" type="search" value="${E(V.pq)}" placeholder="${E(T('Church, town or zip code', 'Iglesia, ciudad o código postal'))}"></div>
-    <div class="seg" role="group"><button type="button" data-act="preg" data-v="" aria-pressed="${!V.preg}">${E(T('All', 'Todas'))}</button>${REGS.map(r => `<button type="button" data-act="preg" data-v="${r}" aria-pressed="${V.preg === r}">${E(regName(r))}</button>`).join('')}</div></div>
+    <div class="seg slide" role="group" aria-label="${E(T('Region', 'Región'))}"><button type="button" data-act="preg" data-v="" aria-pressed="${!V.preg}">${E(T('All', 'Todas'))}</button>${REGS.map(r => `<button type="button" data-act="preg" data-v="${r}" aria-pressed="${V.preg === r}">${E(regName(r))}</button>`).join('')}</div></div>
     <div id="fams">${famCards()}</div>`;
 }
 function massLines(f, c) {
@@ -937,8 +943,13 @@ function render(keep) {
   if (r.anchor) { const a = document.getElementById(r.anchor); if (a) a.scrollIntoView(); }
   else if (key !== last && !keep) window.scrollTo(0, 0);
   last = key;
+  setTimeout(markMore, 0);
   const on = document.querySelector('.dayb[aria-pressed="true"]'); if (on && on.parentNode.scrollWidth > on.parentNode.clientWidth) on.parentNode.scrollLeft = Math.max(0, on.offsetLeft - on.parentNode.offsetLeft - 70);
 }
+/* fade the right edge of a sideways row while more of it is hidden */
+function markMore(el) { (el ? [el] : document.querySelectorAll('.slide,.days')).forEach(r => r.classList.toggle('more', r.scrollLeft + r.clientWidth < r.scrollWidth - 4)); }
+document.addEventListener('scroll', ev => { const t = ev.target; if (t.classList && (t.classList.contains('slide') || t.classList.contains('days'))) markMore(t); }, true);
+window.addEventListener('resize', () => markMore());
 window.addEventListener('hashchange', () => { const d = document.querySelector('dialog[open]'); if (d) d.close(); render(); });
 function setLoc(text) { const l = H.resolveLoc(text); if (l) { S.loc = l; V.mv = null; if (!S.rad) S.rad = 10; V.focus = ''; V.limit = 40; H.save(); render(true); } else H.toast(T('We couldn\'t find that place. Try a zip code.', 'No encontramos ese lugar. Pruebe un código postal.')); }
 function toggle(arr, v) { const i = arr.indexOf(v); if (i >= 0) arr.splice(i, 1); else arr.push(v); }
