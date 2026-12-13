@@ -112,14 +112,31 @@ main{padding:26px 0 60px}
 .focus{display:inline-flex;align-items:center;gap:8px;background:var(--lead);color:#fff;border-radius:999px;padding:6px 6px 6px 14px;margin-bottom:12px;font-weight:600}
 .focus button{width:32px;height:32px;border-radius:50%;border:0;background:#2A3760;color:#fff;cursor:pointer}
 .maphold{position:sticky;top:78px;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;--dotc:var(--c-event)}
-.h-map{display:block;width:100%;aspect-ratio:1/1.08;background:#E4E9F3;cursor:crosshair}
+.mapbox{position:relative}
+.h-map{display:block;width:100%;aspect-ratio:1/1.08;background:#E4E9F3;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.h-map:active{cursor:grabbing}
+.mzoom{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 6px rgba(15,26,56,.15);overflow:hidden}
+.mzoom button{width:42px;height:42px;border:0;background:none;font:600 22px/1 var(--body);color:var(--ink);cursor:pointer}
+.mzoom button+button{border-top:1px solid var(--line)}
+.mzoom button:hover{background:var(--ground)}
+.mzoom button:disabled{color:#B4BCD0;cursor:default;background:none}
+.mwhole{position:absolute;left:10px;top:10px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:0 14px;min-height:38px;font-weight:600;font-size:14.5px;cursor:pointer;box-shadow:0 2px 6px rgba(15,26,56,.15)}
+.maphold p.mkey{display:flex;gap:6px 18px;flex-wrap:wrap;padding-bottom:0;border-top:1px solid var(--line);color:var(--ink)}
+.maphold p.mkey+p{border-top:0;padding-top:4px}
+.mkey span{display:inline-flex;align-items:center;gap:7px}
+.mkey i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.k-has{background:var(--dotc);box-shadow:0 0 0 1.5px #fff,0 0 0 2.5px var(--dotc)}
+.k-none{background:#fff;border:1.5px solid #9AA4BC}
 .maphold p{padding:10px 14px;font-size:14px;color:var(--ink-2);border-top:1px solid var(--line)}
 .m-cty{fill:#F9FAFC;stroke:#B9C2D6;stroke-width:1;vector-effect:non-scaling-stroke}
 .m-ring{fill:rgba(33,72,200,.07);stroke:var(--blue);stroke-width:2;vector-effect:non-scaling-stroke}
 .m-me{fill:var(--blue);stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke}
-.m-town{font-family:var(--body);font-weight:600;fill:#6C7691;pointer-events:none;paint-order:stroke;stroke:#F9FAFC;stroke-width:3px;stroke-linejoin:round}
+.m-labels{pointer-events:none}
+.m-town{font-family:var(--body);font-weight:600;fill:#4A5470;paint-order:stroke;stroke:rgba(249,250,252,.92);stroke-width:4px;stroke-linejoin:round}
+.m-town.big{font-weight:700;fill:var(--ink)}
 .m-dot{cursor:pointer;outline:none}.m-hit{fill:transparent}
-.m-pt{fill:#fff;stroke:#8E98B3;stroke-width:1.4;vector-effect:non-scaling-stroke}
+.m-pt{fill:#fff;stroke:#9AA4BC;stroke-width:1.2;vector-effect:non-scaling-stroke}
+.m-dot.out{opacity:.4}
 .m-dot.has .m-pt{fill:var(--dotc);stroke:#fff;stroke-width:1.6}
 .m-dot.sel .m-pt{fill:var(--amber);stroke:var(--lead);stroke-width:2.4}
 .m-dot:hover .m-pt,.m-dot:focus-visible .m-pt{stroke:var(--lead);stroke-width:2.6}
@@ -202,7 +219,7 @@ footer p{max-width:62ch}
   .mtoggle{display:flex}
   .cols[data-view="list"] .maphold{display:none}
   .cols[data-view="map"] .listcol .cards{display:none}
-  .h-map{aspect-ratio:1/.9}
+  .h-map{aspect-ratio:1/1.12}
 }
 @media (max-width:720px){
   nav.main{display:none}
@@ -639,21 +656,47 @@ const MAP = (() => {
   const K = Math.cos((y0 + y1) / 2 * Math.PI / 180), S = 400;
   const proj = (lat, lng) => [(lng - x0) * K * S, (y1 - lat) * S];
   const unproj = (x, y) => ({ lat: y1 - y / S, lng: x / (K * S) + x0 });
-  const W = (x1 - x0) * K * S, Hh = (y1 - y0) * S;
+  const W = (x1 - x0) * K * S, Hh = (y1 - y0) * S, MI = S / 69;
+  const FULL = { cx: W / 2, cy: Hh / 2, half: Math.max(W, Hh) / 2 + 10 };
   const paths = DIR.counties.map(c => `<path class="m-cty" d="${c.rings.map(r => 'M' + r.map(([x, y]) => proj(y, x).map(v => v.toFixed(1)).join(' ')).join('L') + 'Z').join('')}"><title>${esc(c.n)} County</title></path>`).join('');
+  /* town names: the big towns first, then every zip-code place, larger places (more zip codes) first */
+  const big = new Set(DIR.towns.map(t => norm(t[0])));
+  const grp = {};
+  Object.values(DIR.zip).forEach(v => { const k = norm(v[2]); (grp[k] = grp[k] || { n: v[2], la: 0, lo: 0, k: 0 }); grp[k].la += v[0]; grp[k].lo += v[1]; grp[k].k++; });
+  const PLACES = DIR.towns.map(t => ({ n: t[0], xy: proj(t[1], t[2]), w: 1000 }))
+    .concat(Object.entries(grp).filter(([k]) => !big.has(k)).map(([, g]) => ({ n: g.n, xy: proj(g.la / g.k, g.lo / g.k), w: g.k })).sort((p, q) => q.w - p.w));
+  /* the area shown: a saved view, else the distance circle, else the whole Archdiocese */
+  function viewOf(o) {
+    if (o.view) return o.view;
+    if (o.center && o.mi) { const [cx, cy] = proj(o.center.lat, o.center.lng); return { cx, cy, half: Math.max(o.mi, 3) * MI * 1.18 }; }
+    return FULL;
+  }
   function svg(o) {
     o = o || {};
-    let vb, size;
-    if (o.center && o.mi) { const [cx, cy] = proj(o.center.lat, o.center.lng), half = Math.max(o.mi, 4) / 69 * S * 1.28; vb = [cx - half, cy - half, half * 2, half * 2]; size = half * 2; }
-    else { const pad = 18; vb = [-pad, -pad, W + pad * 2, Hh + pad * 2]; size = Math.max(W, Hh) + pad * 2; }
-    const u = size / 100, zoomed = !!(o.center && o.mi);
-    const circ = zoomed ? (() => { const [cx, cy] = proj(o.center.lat, o.center.lng); return `<circle class="m-ring" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(o.mi / 69 * S).toFixed(1)}"/><circle class="m-me" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(u * 1.1).toFixed(2)}"/>`; })() : '';
-    const dots = (o.dots || []).map(d => { const [x, y] = proj(d.lat, d.lng); return `<g class="m-dot ${esc(d.cls || '')}" data-dot="${esc(d.id)}" tabindex="0" role="button" aria-label="${esc(d.title || '')}"><circle class="m-hit" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(u * 3.2).toFixed(2)}"/><circle class="m-pt" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(u * (d.big ? 1.9 : 1.15)).toFixed(2)}"/><title>${esc(d.title || '')}</title></g>`; }).join('');
-    const labels = DIR.towns.filter(() => !zoomed || o.mi >= 8).map(t => { const [x, y] = proj(t[1], t[2]); return `<text class="m-town" x="${x.toFixed(1)}" y="${(y - u * 2.2).toFixed(1)}" font-size="${(u * 3.1).toFixed(2)}" text-anchor="middle">${esc(t[0])}</text>`; }).join('');
-    return `<svg class="h-map ${zoomed ? 'zoomed' : ''}" viewBox="${vb.map(v => v.toFixed(1)).join(' ')}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(T('Map of the Archdiocese of Cincinnati', 'Mapa de la Arquidiócesis de Cincinnati'))}">${paths}${circ}${labels}${dots}</svg>`;
+    const v = viewOf(o), vb = [v.cx - v.half, v.cy - v.half, v.half * 2, v.half * 2], u = v.half / 50, whole = v.half >= FULL.half * 0.9;
+    let ring = '', cxy = null;
+    if (o.center && o.mi) { cxy = proj(o.center.lat, o.center.lng); ring = `<circle class="m-ring" cx="${cxy[0].toFixed(1)}" cy="${cxy[1].toFixed(1)}" r="${(o.mi * MI).toFixed(1)}"/>`; }
+    const me = cxy ? `<circle class="m-me" cx="${cxy[0].toFixed(1)}" cy="${cxy[1].toFixed(1)}" r="${(u * 1.3).toFixed(2)}"/>` : '';
+    const ext = v.half * 0.12, inView = (x, y, m) => x > vb[0] - m && x < vb[0] + vb[2] + m && y > vb[1] - m - ext && y < vb[1] + vb[3] + m + ext;
+    const ds = (o.dots || []).map(d => { const [x, y] = proj(d.lat, d.lng); const out = cxy && Math.hypot(x - cxy[0], y - cxy[1]) > o.mi * MI; return { d, x, y, out, rank: d.big ? 3 : / has/.test(' ' + d.cls) ? (out ? 1 : 2) : 0 }; })
+      .filter(q => inView(q.x, q.y, v.half * 0.3)).sort((p, q) => p.rank - q.rank);
+    const r0 = whole ? 0.75 : 1, dots = ds.map(({ d, x, y, out, rank }) => `<g class="m-dot ${esc(d.cls || '')}${out ? ' out' : ''}" data-dot="${esc(d.id)}" tabindex="0" role="button" aria-label="${esc(d.title || '')}"><circle class="m-hit" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(u * 2.6).toFixed(2)}"/><circle class="m-pt" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(u * (rank === 3 ? 2 : rank ? 1.35 * r0 + 0.2 : 0.8 * r0)).toFixed(2)}"/><title>${esc(d.title || '')}</title></g>`).join('');
+    /* place labels without overlaps, a few more as the map zooms in */
+    const fs = u * (whole ? 3.3 : 2.9), boxes = cxy ? [[cxy[0] - u * 2.5, cxy[1] - u * 2.5, cxy[0] + u * 2.5, cxy[1] + u * 2.5]] : [], labels = [], max = whole ? 12 : 26;
+    for (const p of PLACES) {
+      if (labels.length >= max || (whole && p.w !== 1000)) break;
+      const [x, y] = p.xy; if (!inView(x, y, -u * 3)) continue;
+      const w = p.n.length * fs * 0.56, bx = [x - w / 2 - u, y - fs * 1.05, x + w / 2 + u, y + fs * 0.35];
+      if (boxes.some(q => bx[0] < q[2] && bx[2] > q[0] && bx[1] < q[3] && bx[3] > q[1])) continue;
+      boxes.push(bx); labels.push(`<text class="m-town${p.w === 1000 ? ' big' : ''}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${fs.toFixed(2)}" text-anchor="middle">${esc(p.n)}</text>`);
+    }
+    return `<svg class="h-map" viewBox="${vb.map(n => n.toFixed(1)).join(' ')}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(T('Map of the Archdiocese of Cincinnati', 'Mapa de la Arquidiócesis de Cincinnati'))}">${paths}${ring}${dots}<g class="m-labels">${labels.join('')}</g>${me}</svg>`;
   }
   const pointAt = (svgEl, ev) => { const pt = svgEl.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; const m = svgEl.getScreenCTM(); if (!m) return null; const q = pt.matrixTransform(m.inverse()); return unproj(q.x, q.y); };
-  return { svg, pointAt };
+  /* zoom in or out around the middle of what is shown now; null means the whole map */
+  const zoom = (o, f) => { const v = viewOf(o), half = Math.min(Math.max(v.half * f, 1.6 * MI), FULL.half); return half >= FULL.half ? null : { cx: v.cx, cy: v.cy, half }; };
+  const isWhole = o => viewOf(o).half >= FULL.half * 0.9;
+  return { svg, pointAt, zoom, isWhole, FULL };
 })();
 
 window.HUB = { state, save, T, esc, pd, iso, addDays, TODAY, UNTIL, PREVIEW, FAM, CH, ALL, BYID, CATS, catName, townsOf, famTitle, whyText, DIR,
@@ -675,7 +718,7 @@ if (!S.follow) S.follow = [];
 S.follow = S.follow.filter(c => FAM[c]);
 if (!S.want) S.want = [];
 S.want = S.want.filter(c => H.CATS[c]);
-const V = { day: H.iso(TODAY), span: 'day', sort: 'time', limit: 40, focus: '', view: 'list', preg: '', pq: '', all: false };
+const V = { mv: null, day: H.iso(TODAY), span: 'day', sort: 'time', limit: 40, focus: '', view: 'list', preg: '', pq: '', all: false };
 const SHORT = 10;
 const allBtn = n => (n > SHORT && !V.all ? `<p style="margin-top:14px"><button type="button" class="btn ghost" data-act="all">${E(T('Show All', 'Mostrar Todos'))} ${n}</button></p>` : '');
 const KINDS = ['liturgy', 'event', 'youth', 'fellowship', 'deadline'];
@@ -739,6 +782,7 @@ const follows = code => S.follow.includes(code);
 const followBtn = code => `<button type="button" class="btn sm ${follows(code) ? 'on' : 'ghost'}" data-act="follow" data-code="${E(code)}" aria-pressed="${follows(code)}">${follows(code) ? E(T('Following', 'Siguiendo')) + ' ✓' : E(T('Follow', 'Seguir'))}</button>`;
 
 /* ---------- Events ---------- */
+const mapOpts = dots => ({ center: S.rad ? S.loc : null, mi: S.loc ? S.rad : 0, view: V.mv === 'all' ? H.MAP.FULL : V.mv, dots });
 function vEvents() {
   const d0 = TODAY, d13 = H.addDays(TODAY, 13);
   const all = H.agenda(d0, d13, it => want(it) && inReach(it));
@@ -774,7 +818,11 @@ function vEvents() {
     <div class="cards">${shown.length ? cards(shown) : `<div class="empty">${E(T('Nothing listed for this day. Try a wider circle, another day, or more kinds of events.', 'No hay nada este día. Pruebe un círculo más amplio, otro día o más tipos de eventos.'))}</div>`}
     ${total > shown.length ? `<p style="margin-top:14px"><button type="button" class="btn ghost" data-act="more">${E(T('Show More', 'Mostrar Más'))} (${total - shown.length})</button></p>` : ''}</div>
   </div>
-  <aside class="maphold" style="--dotc:var(--c-${S.mode === 'events' ? 'event' : S.mode})">${H.MAP.svg({ center: S.rad ? S.loc : null, mi: S.loc ? S.rad : 0, dots })}<p>${E(T('Tap a dot to see one church. Tap the map to move your circle.', 'Toque un punto para ver una iglesia. Toque el mapa para mover su círculo.'))}</p></aside></div>`;
+  <aside class="maphold" style="--dotc:var(--c-${S.mode === 'events' ? 'event' : S.mode})"><div class="mapbox">${H.MAP.svg(mapOpts(dots))}
+    <div class="mzoom"><button type="button" data-act="zoom" data-v="in" aria-label="${E(T('Zoom In', 'Acercar'))}">+</button><button type="button" data-act="zoom" data-v="out" aria-label="${E(T('Zoom Out', 'Alejar'))}" ${H.MAP.isWhole(mapOpts()) ? 'disabled' : ''}>−</button></div>
+    ${H.MAP.isWhole(mapOpts()) ? '' : `<button type="button" class="mwhole" data-act="zoom" data-v="all">${E(T('Whole Area', 'Toda el Área'))}</button>`}</div>
+    <p class="mkey"><span><i class="k-has"></i>${E(T('Has', 'Con'))} ${E(what.replace(/(^|\s)\S/g, c => c.toUpperCase()))}</span><span><i class="k-none"></i>${E(T('None Listed', 'Sin Datos'))}</span></p>
+    <p>${E(T('Tap a dot for that church. Drag to move around. Tap an empty spot to search near it.', 'Toque un punto para ver esa iglesia. Arrastre para moverse. Toque un lugar vacío para buscar cerca.'))}</p></aside></div>`;
 }
 
 /* ---------- Parishes ---------- */
@@ -892,14 +940,36 @@ function render(keep) {
   const on = document.querySelector('.dayb[aria-pressed="true"]'); if (on && on.parentNode.scrollWidth > on.parentNode.clientWidth) on.parentNode.scrollLeft = Math.max(0, on.offsetLeft - on.parentNode.offsetLeft - 70);
 }
 window.addEventListener('hashchange', () => { const d = document.querySelector('dialog[open]'); if (d) d.close(); render(); });
-function setLoc(text) { const l = H.resolveLoc(text); if (l) { S.loc = l; if (!S.rad) S.rad = 10; V.focus = ''; V.limit = 40; H.save(); render(true); } else H.toast(T('We couldn\'t find that place. Try a zip code.', 'No encontramos ese lugar. Pruebe un código postal.')); }
+function setLoc(text) { const l = H.resolveLoc(text); if (l) { S.loc = l; V.mv = null; if (!S.rad) S.rad = 10; V.focus = ''; V.limit = 40; H.save(); render(true); } else H.toast(T('We couldn\'t find that place. Try a zip code.', 'No encontramos ese lugar. Pruebe un código postal.')); }
 function toggle(arr, v) { const i = arr.indexOf(v); if (i >= 0) arr.splice(i, 1); else arr.push(v); }
 
+/* drag the map to move around; the page redraws only when the drag ends */
+let drag = null, dragged = false;
+document.addEventListener('pointerdown', ev => {
+  const m = ev.target.closest && ev.target.closest('svg.h-map'); if (!m || ev.button > 0) return;
+  const vb = m.viewBox.baseVal, ctm = m.getScreenCTM(); if (!ctm) return;
+  drag = { m, x: ev.clientX, y: ev.clientY, vb: [vb.x, vb.y, vb.width, vb.height], k: 1 / ctm.a, moved: false }; dragged = false;
+});
+document.addEventListener('pointermove', ev => {
+  if (!drag) return;
+  const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
+  if (!drag.moved && Math.hypot(dx, dy) < 6) return;
+  drag.moved = true;
+  drag.m.setAttribute('viewBox', [drag.vb[0] - dx * drag.k, drag.vb[1] - dy * drag.k, drag.vb[2], drag.vb[3]].map(n => n.toFixed(1)).join(' '));
+});
+document.addEventListener('pointerup', () => {
+  if (!drag) return;
+  if (drag.moved) { const vb = drag.m.viewBox.baseVal; V.mv = { cx: vb.x + vb.width / 2, cy: vb.y + vb.height / 2, half: vb.width / 2 }; dragged = true; setTimeout(() => { dragged = false; render(true); }, 0); }
+  drag = null;
+});
+document.addEventListener('pointercancel', () => { drag = null; });
 document.addEventListener('click', ev => {
+  if (dragged && ev.target.closest('svg.h-map')) { dragged = false; return; }
   const dot = ev.target.closest('[data-dot]');
   if (dot) { V.focus = V.focus === dot.dataset.dot ? '' : dot.dataset.dot; V.view = 'list'; V.limit = 40; render(true); return; }
   const map = ev.target.closest('svg.h-map');
-  if (map) { const p = H.MAP.pointAt(map, ev); if (p) { S.loc = { lat: p.lat, lng: p.lng, label: T('Map Point', 'Punto del Mapa') }; if (!S.rad) S.rad = 10; V.focus = ''; H.save(); render(true); } return; }
+  if (map && dragged) { dragged = false; return; }
+  if (map) { const p = H.MAP.pointAt(map, ev); if (p) { S.loc = { lat: p.lat, lng: p.lng, label: T('Map Point', 'Punto del Mapa') }; if (!S.rad) S.rad = 10; V.mv = null; V.focus = ''; H.save(); render(true); } return; }
   const pick = ev.target.closest('[data-pick]');
   if (pick) { if (!S.follow.includes(pick.dataset.pick)) S.follow.push(pick.dataset.pick); H.save(); render(true); return; }
   const b = ev.target.closest('[data-act]'); if (!b) return;
@@ -911,16 +981,17 @@ document.addEventListener('click', ev => {
   else if (a === 'report') H.forms.report(null);
   else if (a === 'parish') H.forms.parish(b.dataset.code ? FAM[b.dataset.code] : null);
   else if (a === 'upload') H.forms.upload(b.dataset.code ? FAM[b.dataset.code] : null);
-  else if (a === 'geo') navigator.geolocation.getCurrentPosition(p => { S.loc = { lat: p.coords.latitude, lng: p.coords.longitude, label: T('My Location', 'Mi Ubicación') }; if (!S.rad) S.rad = 10; H.save(); render(true); }, () => H.toast(T('Location is off. Type a zip code instead.', 'La ubicación está apagada. Escriba un código postal.')), { timeout: 10000 });
+  else if (a === 'geo') navigator.geolocation.getCurrentPosition(p => { S.loc = { lat: p.coords.latitude, lng: p.coords.longitude, label: T('My Location', 'Mi Ubicación') }; if (!S.rad) S.rad = 10; V.mv = null; H.save(); render(true); }, () => H.toast(T('Location is off. Type a zip code instead.', 'La ubicación está apagada. Escriba un código postal.')), { timeout: 10000 });
   else if (a === 'follow') { toggle(S.follow, b.dataset.code); H.save(); render(true); H.toast(S.follow.includes(b.dataset.code) ? T('Following. See it under My Calendar.', 'Siguiendo. Véalo en Mi Calendario.') : T('No longer following.', 'Ya no la sigue.')); }
   else if (a === 'want') { toggle(S.want, v); H.save(); render(true); }
-  else if (a === 'rad') { S.rad = +v; if (!S.rad) S.loc = S.loc; V.focus = ''; V.limit = 40; H.save(); render(true); }
+  else if (a === 'rad') { S.rad = +v; V.mv = null; V.focus = ''; V.limit = 40; H.save(); render(true); }
   else if (a === 'mode') { S.mode = v; V.focus = ''; V.limit = 40; H.save(); render(true); }
   else if (a === 'cat') { toggle(S.cats, v); V.limit = 40; H.save(); render(true); }
   else if (a === 'day') { V.day = v; V.limit = 40; render(true); }
   else if (a === 'span') { V.span = v; V.limit = 40; render(true); }
   else if (a === 'sort') { V.sort = v; render(true); }
   else if (a === 'view') { V.view = v; render(true); }
+  else if (a === 'zoom') { V.mv = v === 'all' ? 'all' : H.MAP.zoom(mapOpts(), v === 'in' ? 0.5 : 2) || (S.rad && S.loc && v === 'out' ? 'all' : null); render(true); }
   else if (a === 'more') { V.limit += 40; render(true); }
   else if (a === 'all') { V.all = true; render(true); }
   else if (a === 'unfocus') { V.focus = ''; render(true); }
