@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://catholiceventshub.github.io/sitemap.xml
