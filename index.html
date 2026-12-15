@@ -788,7 +788,7 @@ window.HUB = { state, save, T, esc, pd, iso, addDays, TODAY, UNTIL, PREVIEW, FAM
 const H = window.HUB, { T, esc: E, TODAY, FAM, CH } = H, S = H.state;
 const $ = s => document.querySelector(s), app = $('#app');
 // Big days of the Church year, shown on the day strip. o: holy day of obligation in the Archdiocese of Cincinnati.
-// Ascension is kept on Sunday here. Add the next year before the end of 2027.
+// Ascension is kept on Sunday here. Add the next year before the end of 2028.
 const FEASTS = {
   '2026-12-08': ['Immaculate Conception', 'Inmaculada Concepción', 1], '2026-12-12': ['Our Lady of Guadalupe', 'Nuestra Señora de Guadalupe'],
   '2026-12-24': ['Christmas Eve', 'Nochebuena'], '2026-12-25': ['Christmas', 'Navidad', 1], '2026-12-27': ['Holy Family', 'Sagrada Familia'],
@@ -801,6 +801,15 @@ const FEASTS = {
   '2027-08-15': ['Assumption', 'Asunción'], '2027-11-01': ['All Saints', 'Todos los Santos'], '2027-11-02': ['All Souls', 'Fieles Difuntos'],
   '2027-11-21': ['Christ the King', 'Cristo Rey'], '2027-12-08': ['Immaculate Conception', 'Inmaculada Concepción', 1], '2027-12-12': ['Our Lady of Guadalupe', 'Nuestra Señora de Guadalupe'],
   '2027-12-24': ['Christmas Eve', 'Nochebuena'], '2027-12-25': ['Christmas', 'Navidad', 1],
+  '2028-01-01': ['Mary, Mother of God', 'Santa María, Madre de Dios', 1], '2028-01-09': ['Epiphany', 'Epifanía'], '2028-01-10': ['Baptism of the Lord', 'Bautismo del Señor'],
+  '2028-02-02': ['Presentation of the Lord', 'Presentación del Señor'], '2028-03-01': ['Ash Wednesday', 'Miércoles de Ceniza'], '2028-03-20': ['St. Joseph', 'San José'],
+  '2028-03-25': ['Annunciation', 'Anunciación'], '2028-04-09': ['Palm Sunday', 'Domingo de Ramos'], '2028-04-13': ['Holy Thursday', 'Jueves Santo'],
+  '2028-04-14': ['Good Friday', 'Viernes Santo'], '2028-04-15': ['Holy Saturday', 'Sábado Santo'], '2028-04-16': ['Easter', 'Pascua'],
+  '2028-04-23': ['Divine Mercy Sunday', 'Domingo de la Divina Misericordia'], '2028-05-28': ['Ascension', 'Ascensión'], '2028-06-04': ['Pentecost', 'Pentecostés'],
+  '2028-06-11': ['Holy Trinity', 'Santísima Trinidad'], '2028-06-18': ['Corpus Christi', 'Corpus Christi'], '2028-06-23': ['Sacred Heart', 'Sagrado Corazón'],
+  '2028-08-15': ['Assumption', 'Asunción'], '2028-11-01': ['All Saints', 'Todos los Santos'], '2028-11-02': ['All Souls', 'Fieles Difuntos'],
+  '2028-11-26': ['Christ the King', 'Cristo Rey'], '2028-12-08': ['Immaculate Conception', 'Inmaculada Concepción', 1], '2028-12-12': ['Our Lady of Guadalupe', 'Nuestra Señora de Guadalupe'],
+  '2028-12-24': ['Christmas Eve', 'Nochebuena'], '2028-12-25': ['Christmas', 'Navidad', 1], '2028-12-31': ['Holy Family', 'Sagrada Familia'],
 };
 /* a small key under the day strip, shown only when a feast day is in view */
 function dayKey() {
