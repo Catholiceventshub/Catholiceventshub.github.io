@@ -1187,7 +1187,8 @@ function pinPopup(p, at) {
   const lib = window.maplibregl, wide = matchMedia('(min-width:901px)').matches, what = GM.next.what;
   if (GM.pop) GM.pop.remove();
   const div = document.createElement('div'); div.className = 'mpop';
-  div.innerHTML = `<strong>${E(p.n)}</strong><span>${E(p.town)}</span><span>${p.cnt ? `${p.cnt} ${E(what)}` : E(T('Nothing listed for this day', 'Nada este día'))}</span>${p.cnt && !wide ? `<button type="button" class="btn sm">${E(T('See Them', 'Verlos'))}</button>` : ''}`;
+  const pg = CH[p.id] && CH[p.id].pg;
+  div.innerHTML = `<strong>${pg ? `<a class="chl" href="../church/${E(pg)}/">${E(p.n)}</a>` : E(p.n)}</strong><span>${E(p.town)}</span><span>${p.cnt ? `${p.cnt} ${E(what)}` : E(T('Nothing listed for this day', 'Nada este día'))}</span>${p.cnt && !wide ? `<button type="button" class="btn sm">${E(T('See Them', 'Verlos'))}</button>` : ''}`;
   const go = () => { V.focus = p.id; V.limit = 40; if (!wide) V.view = 'list'; render(true); };
   const b = div.querySelector('button'); if (b) b.addEventListener('click', go);
   GM.pop = new lib.Popup({ offset: 12, closeButton: false, maxWidth: '240px' }).setLngLat(at).setDOMContent(div).addTo(GM.map);
