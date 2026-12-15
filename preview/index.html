@@ -614,7 +614,7 @@ async function postForm(form, withFile) {
       const name = fd.get('form-name');
       fd.delete('form-name'); fd.delete('bot-field');
       if (!withFile) fd.delete('bulletin');
-      fd.append('_subject', 'Catholic Events Hub: ' + ({ 'event-report': 'Problem Report', 'parish-review': 'Parish Review', 'bulletin-upload': 'Bulletin Upload', 'event-add': 'New Event' }[name] || name));
+      fd.append('_subject', 'Catholic Events Hub: ' + ({ 'event-report': 'Problem Report', 'parish-review': 'Parish Review', 'bulletin-upload': 'Bulletin Upload', 'event-add': 'New Event', 'feedback': 'Feedback' }[name] || name));
       fd.append('form', name); fd.append('_captcha', 'false'); fd.append('_template', 'table');
       if (withFile && fd.get('bulletin') && fd.get('bulletin').size) {
         // files go to the standard endpoint as a normal multipart post; its reply can't be read cross-site
@@ -692,7 +692,14 @@ const forms = {
     <label for="u-file">${esc(T('Bulletin PDF', 'Boletín en PDF'))}</label><input id="u-file" name="bulletin" type="file" accept="application/pdf,.pdf">
     <label for="u-msg">${esc(T('Anything Else?', '¿Algo Más?'))}</label><textarea id="u-msg" name="message" rows="2"></textarea>
     <label class="chk"><input type="checkbox" name="permission" value="yes"> <span>${esc(T('You may post our events on this site.', 'Pueden publicar nuestros eventos en este sitio.'))}</span></label>
-    <button type="submit" class="h-btn h-main">${esc(T('Send', 'Enviar'))}</button></form>`, 'bulletin-upload', true, T('Thank you. We\'ll read it this week.', 'Gracias. Lo leeremos esta semana.'))
+    <button type="submit" class="h-btn h-main">${esc(T('Send', 'Enviar'))}</button></form>`, 'bulletin-upload', true, T('Thank you. We\'ll read it this week.', 'Gracias. Lo leeremos esta semana.')),
+  feedback: () => formDialog(`<h2>${esc(T('Send Feedback', 'Enviar Comentarios'))}</h2>
+    <form class="h-form" name="feedback" method="POST">${hp('feedback')}
+    <label for="fb-msg">${esc(T('Your Feedback', 'Sus Comentarios'))}</label><textarea id="fb-msg" name="feedback" rows="5" required maxlength="2000"></textarea>
+    <label for="fb-name">${esc(T('Your Name', 'Su Nombre'))}</label><input id="fb-name" name="name" autocomplete="name" maxlength="120">
+    <label for="fb-email">${esc(T('Your Email, for a Reply', 'Su Correo, para Responderle'))}</label><input id="fb-email" name="email" type="email" autocomplete="email">
+    <input type="hidden" name="page" value="${esc(location.hash || '#events')}">
+    <button type="submit" class="h-btn h-main">${esc(T('Send', 'Enviar'))}</button></form>`, 'feedback', false, T('We read every note.', 'Leemos cada mensaje.'))
 };
 
 /* ---------- the drawn map: county lines of the Archdiocese, church dots, a distance circle ---------- */
@@ -961,15 +968,17 @@ function vAbout() {
     <ol class="steps">${step(T('Bulletins Are Read Each Week', 'Se Leen los Boletines Cada Semana'), T('From where each parish posts them.', 'Desde donde cada parroquia los publica.'))}${step(T('Events Come Out', 'Se Extraen los Eventos'), T('Dates, times and places. Unclear details are flagged.', 'Fechas, horas y lugares. Lo que no está claro se marca.'))}${step(T('Every Listing Links Back', 'Cada Evento Enlaza al Boletín'), T('To its bulletin and page.', 'A su boletín y página.'))}</ol>
     <p>${E(T(`${live} of ${H.DIR.fams.length} families of parishes are connected.`, `${live} de ${H.DIR.fams.length} familias de parroquias están conectadas.`))}</p>
     <h2 id="for-parishes">${E(T('For Parishes', 'Para Parroquias'))}</h2><p>${E(T('Free for parishes. We link to your bulletin and never host a copy.', 'Gratis para las parroquias. Enlazamos su boletín y nunca alojamos una copia.'))}</p>
-    <div class="follow"><button type="button" class="btn" data-act="parish">${E(T('Check or Remove Your Events', 'Revise o Retire Sus Eventos'))}</button><button type="button" class="btn ghost" data-act="newev">${E(T('Add an Event', 'Agregar un Evento'))}</button><button type="button" class="btn ghost" data-act="upload">${E(T('Send Us Your Bulletin', 'Envíenos Su Boletín'))}</button><button type="button" class="btn ghost" data-act="report">${E(T('Report a Problem', 'Reportar un Problema'))}</button></div></section>`;
+    <div class="follow"><button type="button" class="btn" data-act="parish">${E(T('Check or Remove Your Events', 'Revise o Retire Sus Eventos'))}</button><button type="button" class="btn ghost" data-act="newev">${E(T('Add an Event', 'Agregar un Evento'))}</button><button type="button" class="btn ghost" data-act="upload">${E(T('Send Us Your Bulletin', 'Envíenos Su Boletín'))}</button><button type="button" class="btn ghost" data-act="report">${E(T('Report a Problem', 'Reportar un Problema'))}</button></div>
+    <h2 id="feedback">${E(T('Feedback', 'Comentarios'))}</h2><div class="follow"><button type="button" class="btn" data-act="feedback">${E(T('Send Feedback', 'Enviar Comentarios'))}</button></div></section>`;
 }
 const NAV = [['events', () => T('Events', 'Eventos')], ['parishes', () => T('Parishes', 'Parroquias')], ['mine', () => T('My Calendar', 'Mi Calendario')], ['about', () => T('About', 'Acerca de')]];
-/* Old Bulletin to Calendar links keep working: #ne-6 opens that family, #for-parishes opens About, the rest open Events. */
+/* Old Bulletin to Calendar links keep working: #ne-6 opens that family, #for-parishes opens About, #feedback opens the feedback form, the rest open Events. */
 function route() {
   const h = (location.hash || '#events').slice(1).toLowerCase().replace(/^p-/, '');
   const m = h.match(/^(nw|ne|c|sw|s|se)-\d+/);
   if (m && FAM[m[0].toUpperCase()]) return { v: 'fam', code: m[0].toUpperCase() };
   if (h === 'for-parishes') return { v: 'about', anchor: 'for-parishes' };
+  if (h === 'feedback') return { v: 'about', anchor: 'feedback', open: 'feedback' };
   return { v: NAV.some(n => n[0] === h) ? h : 'events' };
 }
 function frame(r) {
@@ -980,7 +989,7 @@ function frame(r) {
   $('#lang').textContent = S.lang === 'es' ? 'English' : 'Español';
   if (H.PREVIEW) { $('#pv').hidden = false; $('#pv-note').textContent = T('Real events from the live site. Forms don\'t send from the preview.', 'Eventos reales del sitio. Los formularios no se envían desde la vista previa.'); }
   $('#foot').innerHTML = `<div class="fgrid"><p>${E(T('Unofficial. Not affiliated with the Archdiocese of Cincinnati or any parish. Check the bulletin before you go.', 'No oficial. Sin afiliación con la Arquidiócesis de Cincinnati ni con ninguna parroquia. Revise el boletín antes de ir.'))}</p>
-    <div class="links"><a href="#about">${E(T('About', 'Acerca de'))}</a><a href="#for-parishes">${E(T('For Parishes', 'Para Parroquias'))}</a><button type="button" class="lnk" data-act="newev">${E(T('Add an Event', 'Agregar un Evento'))}</button><button type="button" class="lnk" data-act="report">${E(T('Report a Problem', 'Reportar un Problema'))}</button></div></div>`;
+    <div class="links"><a href="#about">${E(T('About', 'Acerca de'))}</a><a href="#for-parishes">${E(T('For Parishes', 'Para Parroquias'))}</a><button type="button" class="lnk" data-act="newev">${E(T('Add an Event', 'Agregar un Evento'))}</button><button type="button" class="lnk" data-act="report">${E(T('Report a Problem', 'Reportar un Problema'))}</button><button type="button" class="lnk" data-act="feedback">${E(T('Send Feedback', 'Enviar Comentarios'))}</button></div></div>`;
 }
 let last = '';
 function render(keep) {
@@ -995,6 +1004,7 @@ function render(keep) {
   last = key;
   setTimeout(markMore, 0);
   if (r.v === 'events') mountMap();
+  if (r.open === 'feedback') { history.replaceState(null, '', '#about'); last = 'about'; H.forms.feedback(); }
   const on = document.querySelector('.dayb[aria-pressed="true"]'); if (on && on.parentNode.scrollWidth > on.parentNode.clientWidth) on.parentNode.scrollLeft = Math.max(0, on.offsetLeft - on.parentNode.offsetLeft - 70);
 }
 /* fade the right edge of a sideways row while more of it is hidden */
@@ -1191,6 +1201,7 @@ document.addEventListener('click', ev => {
   else if (a === 'detail') openDetail(H.BYID[b.dataset.id], b.dataset.d ? H.pd(b.dataset.d) : null);
   else if (a === 'sub') H.openSub(FAM[b.dataset.code]);
   else if (a === 'report') H.forms.report(null);
+  else if (a === 'feedback') H.forms.feedback();
   else if (a === 'newev') H.forms.add(b.dataset.code ? FAM[b.dataset.code] : null);
   else if (a === 'parish') H.forms.parish(b.dataset.code ? FAM[b.dataset.code] : null);
   else if (a === 'upload') H.forms.upload(b.dataset.code ? FAM[b.dataset.code] : null);
