@@ -1143,9 +1143,9 @@ function addLayers() {
   m.addLayer({ id: 'cty', type: 'line', source: 'cty', paint: { 'line-color': '#8C96B0', 'line-width': 1, 'line-opacity': 0.55 } });
   ['circle', 'area', 'me', 'ch', 'grp'].forEach(k => m.addSource(k, { type: 'geojson', data: d[k] }));
   /* zoom levels where dots merge, set from the zoom that shows the whole area on this screen:
-     regions there and one step in, churches from about one step further in, the diocese once zoomed out past the whole area */
+     churches at the whole area and closer, regions one step out, the diocese two steps out */
   const z0 = m.cameraForBounds(ALLB, { padding: { top: 60, bottom: 30, left: 30, right: 30 } }).zoom;
-  const zCh = GM.zCh = +(z0 + 0.9).toFixed(2), zDio = GM.zDio = +(z0 - 0.6).toFixed(2);
+  const zCh = GM.zCh = +(z0 - 0.4).toFixed(2), zDio = GM.zDio = +(z0 - 1.5).toFixed(2);
   m.addSource('ink', { type: 'geojson', data: fc([]) });
   m.addLayer({ id: 'circle-f', type: 'fill', source: 'circle', paint: { 'fill-color': '#2148C8', 'fill-opacity': 0.06 } });
   m.addLayer({ id: 'circle-l', type: 'line', source: 'circle', paint: { 'line-color': '#2148C8', 'line-width': 2 } });
