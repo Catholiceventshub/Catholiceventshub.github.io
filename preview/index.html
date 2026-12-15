@@ -63,7 +63,7 @@ main{padding:26px 0 60px}
 .finder h1 em{font-style:normal;color:var(--blue)}
 .finder .sub{color:var(--ink-2);margin-top:4px}
 .frow{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center;margin-top:16px}
-.locf{position:relative;flex:0 1 250px;min-width:0}
+.locf{position:relative;flex:0 1 300px;min-width:0}
 .locf svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--ink-2)}
 .locf input{width:100%;height:46px;padding:0 12px 0 38px;border:1.5px solid #AEB7CC;border-radius:12px;background:#fff}
 .seg{display:flex;background:var(--ground);border-radius:12px;padding:4px;gap:2px;flex-wrap:wrap}
@@ -472,16 +472,18 @@ const where = it => {
 const miles = (a, b, c, d) => { const R = 3958.8, r = Math.PI / 180, x = (c - a) * r, y = (d - b) * r; const h = Math.sin(x / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin(y / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
 const miTxt = m => (m < 10 ? m.toFixed(1) : Math.round(m)) + ' mi';
 const dirLink = c => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${c.n} Catholic Church, ${c.a}`);
-const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\bsaint\b/g, 'st').replace(/[^a-z0-9]+/g, ' ').trim();
+const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\bsaint\b/g, 'st').replace(/\bsaints\b/g, 'sts').replace(/\bmount\b/g, 'mt').replace(/[^a-z0-9]+/g, ' ').trim();
 const PLACE = {};
 Object.entries(DIR.zip).forEach(([z, v]) => { const k = norm(v[2]); (PLACE[k] = PLACE[k] || { n: v[2], pts: [] }).pts.push(v); });
 DIR.towns.forEach(t => { PLACE[norm(t[0])] = { n: t[0], pts: [[t[1], t[2]]] }; });
-function resolveLoc(text) {
+function resolveLoc(text, only) {
   const v = norm(text); if (!v) return null;
   const z = v.match(/\b(\d{5})\b/);
   if (z) return DIR.zip[z[1]] ? { lat: DIR.zip[z[1]][0], lng: DIR.zip[z[1]][1], label: `${z[1]} ${DIR.zip[z[1]][2]}` } : null;
+  if (only === 'exact' && !PLACE[v]) return null;
   const k = PLACE[v] ? v : Object.keys(PLACE).find(p => p.startsWith(v) && v.length >= 3);
   if (k) { const p = PLACE[k].pts; return { lat: p.reduce((a, q) => a + q[0], 0) / p.length, lng: p.reduce((a, q) => a + q[1], 0) / p.length, label: PLACE[k].n }; }
+  if (only) return null;
   const r = search(text)[0];
   if (r) { const c = r.ch || r.fam.ch[0]; return { lat: c.lat, lng: c.lng, label: `${c.n}, ${c.town}` }; }
   return null;
@@ -762,7 +764,7 @@ if (!S.follow) S.follow = [];
 S.follow = S.follow.filter(c => FAM[c]);
 if (!S.want) S.want = [];
 S.want = S.want.filter(c => H.CATS[c]);
-const V = { area: null, follow: false, bounds: null, mv: null, day: H.iso(TODAY), span: 'day', sort: 'time', limit: 40, focus: '', view: 'list', preg: '', pq: '', all: false };
+const V = { area: null, follow: false, bounds: null, mv: null, day: H.iso(TODAY), span: 'day', sort: 'time', limit: 40, focus: '', fam: '', pin: '', view: 'list', preg: '', pq: '', all: false };
 const SHORT = 10;
 const allBtn = n => (n > SHORT && !V.all ? `<p style="margin-top:14px"><button type="button" class="btn ghost" data-act="all">${E(T('Show All', 'Mostrar Todos'))} ${n}</button></p>` : '');
 const KINDS = ['liturgy', 'event', 'youth', 'fellowship', 'deadline'];
@@ -787,6 +789,7 @@ const inReach = it => !S.rad || !S.loc || (miOf(it) != null && miOf(it) <= S.rad
 /* a drawn area (lng/lat ring) and the visible map area, when the list follows the map */
 const inRing = (lng, lat, ring) => { let inside = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [xi, yi] = ring[i], [xj, yj] = ring[j]; if ((yi > lat) !== (yj > lat) && lng < (xj - xi) * (lat - yi) / (yj - yi) + xi) inside = !inside; } return inside; };
 const inArea = it => { if (!V.area && !(V.follow && V.bounds)) return true; const p = H.pos(it); if (!p) return false; if (V.area && !inRing(p.lng, p.lat, V.area)) return false; const b = V.follow && V.bounds; return !b || (p.lng >= b[0] && p.lat >= b[1] && p.lng <= b[2] && p.lat <= b[3]); };
+const atCh = (it, id) => it.ch === id || (!it.ch && FAM[it.fam] && FAM[it.fam].ch.length === 1 && FAM[it.fam].ch[0].id === id);
 const want = it => (S.mode === 'events' ? S.cats.includes(it.c) : it.c === S.mode);
 
 function arch(it) {
@@ -830,10 +833,12 @@ const follows = code => S.follow.includes(code);
 const followBtn = code => `<button type="button" class="btn sm ${follows(code) ? 'on' : 'ghost'}" data-act="follow" data-code="${E(code)}" aria-pressed="${follows(code)}">${follows(code) ? E(T('Following', 'Siguiendo')) + ' ✓' : E(T('Follow', 'Seguir'))}</button>`;
 
 /* ---------- Events ---------- */
+const pickFam = () => (V.fam ? FAM[V.fam] : V.pin && CH[V.pin] ? FAM[CH[V.pin].fam] : null);
+const pickName = () => (V.fam && FAM[V.fam] ? FAM[V.fam].name : V.pin && CH[V.pin] ? `${CH[V.pin].n}, ${CH[V.pin].town}` : '');
 const mapOpts = dots => ({ center: S.rad ? S.loc : null, mi: S.loc ? S.rad : 0, view: V.mv === 'all' ? H.MAP.FULL : V.mv, dots });
 function vEvents() {
   const d0 = TODAY, d13 = H.addDays(TODAY, 13);
-  const all = H.agenda(d0, d13, it => want(it) && inReach(it) && inArea(it));
+  const all = H.agenda(d0, d13, it => want(it) && (V.fam ? it.fam === V.fam : V.pin ? atCh(it, V.pin) : inReach(it) && inArea(it)));
   const counts = {}; all.forEach(o => { counts[o.key] = (counts[o.key] || 0) + 1; });
   const sel = H.pd(V.day), end = V.span === 'week' ? H.addDays(sel, 6) : sel, endK = H.iso(end);
   let occs = all.filter(o => o.key >= V.day && o.key <= endK);
@@ -850,9 +855,10 @@ function vEvents() {
   const nCh = Object.values(CH).filter(c => c.lat && (!S.rad || !S.loc || H.miles(S.loc.lat, S.loc.lng, c.lat, c.lng) <= S.rad)).length;
   const what = GM.next.what = { events: T('events', 'eventos'), mass: T('Masses', 'Misas'), confession: T('confession times', 'confesiones'), adoration: T('adoration times', 'adoraciones') }[S.mode];
   return `<section class="finder">
-    <h1>${S.loc ? `${E(T('What\'s Happening Near', 'Qué Pasa Cerca de'))} <em>${E(locShort())}</em>` : E(T('What\'s Happening at the Parishes', 'Qué Pasa en las Parroquias'))}</h1>
-    <p class="sub">${nCh} ${E(T('churches', 'iglesias'))} ${S.rad && S.loc ? E(T('within', 'a menos de')) + ' ' + S.rad + ' ' + E(T('miles', 'millas')) : E(T('in the Archdiocese of Cincinnati', 'en la Arquidiócesis de Cincinnati'))}.</p>
-    <div class="frow"><div class="locf">${ICON.pin}<label for="loc" style="position:absolute;left:-9999px">${E(T('Zip Code or Town', 'Código Postal o Ciudad'))}</label><input id="loc" type="text" autocomplete="postal-code" value="${E(S.loc ? S.loc.label : '')}" placeholder="${E(T('Zip code or town', 'Código postal o ciudad'))}"></div>
+    <h1>${pickName() ? `${E(T('What\'s Happening at', 'Qué Pasa en'))} <em>${E(pickName())}</em>` : S.loc ? `${E(T('What\'s Happening Near', 'Qué Pasa Cerca de'))} <em>${E(locShort())}</em>` : E(T('What\'s Happening at the Parishes', 'Qué Pasa en las Parroquias'))}</h1>
+    <p class="sub">${V.fam ? `${FAM[V.fam].ch.length} ${E(FAM[V.fam].ch.length === 1 ? T('church', 'iglesia') : T('churches', 'iglesias'))}` : V.pin ? `${E(CH[V.pin].a || CH[V.pin].town)} · ${E(FAM[CH[V.pin].fam].name)}` : `${nCh} ${E(T('churches', 'iglesias'))} ${S.rad && S.loc ? E(T('within', 'a menos de')) + ' ' + S.rad + ' ' + E(T('miles', 'millas')) : E(T('in the Archdiocese of Cincinnati', 'en la Arquidiócesis de Cincinnati'))}.`}</p>
+    ${pickFam() ? `<div class="frow pacts"><button type="button" class="btn sm" data-act="sub" data-code="${E(pickFam().code)}">${E(T('Subscribe on My Phone', 'Suscribirme en Mi Teléfono'))}</button>${followBtn(pickFam().code)}<a class="btn sm ghost" href="${famHref(pickFam())}">${E(T('Parish Page', 'Página de la Parroquia'))}</a></div>` : ''}
+    <div class="frow"><div class="locf">${ICON.pin}<label for="loc" style="position:absolute;left:-9999px">${E(T('Zip Code, Town, Parish or Family', 'Código Postal, Ciudad, Parroquia o Familia'))}</label><input id="loc" type="search" autocomplete="off" value="${E(S.loc ? S.loc.label : '')}" placeholder="${E(T('Zip, town, parish or family', 'Código, ciudad, parroquia o familia'))}"><div class="hits" id="lhits"></div></div>
       <div class="seg radseg${S.loc ? '' : ' noloc'}" role="group" aria-label="${E(T('Distance', 'Distancia'))}">${[5, 10, 25, 0].map(r => `<button type="button" data-act="rad" data-v="${r}" aria-pressed="${(S.loc ? S.rad : 0) === r}">${r ? r + ' mi' : E(T('Everywhere', 'Todo'))}</button>`).join('')}</div>
       ${navigator.geolocation ? `<button type="button" class="btn ghost sm geo" data-act="geo" aria-label="${E(T('Use My Location', 'Usar Mi Ubicación'))}">${ICON.loc}<span>${E(T('Use My Location', 'Usar Mi Ubicación'))}</span></button>` : ''}</div>
     <div class="frow"><span class="lab wide">${E(T('Looking For', 'Busco'))}</span><div class="seg slide" role="group" aria-label="${E(T('Looking for', 'Busco'))}">${modes.map(([k, l, c]) => `<button type="button" class="c-${c}" data-act="mode" data-v="${k}" aria-pressed="${S.mode === k}"><i></i>${E(l)}</button>`).join('')}</div></div>
@@ -860,11 +866,11 @@ function vEvents() {
     <div class="days" role="group" aria-label="${E(T('Day', 'Día'))}">${strip}</div>
   </section>
   <div class="cols" data-view="${V.view}"><div class="listcol">
-    <div class="lhead"><h2>${E(V.span === 'week' ? T('Seven Days From', 'Siete Días Desde') + ' ' + H.dShort(sel) : (H.rel(sel) ? H.rel(sel) + ', ' : '') + H.dLong(sel))}<small>${total} ${E(what)}</small></h2>
+    <div class="lhead"><h2>${E(V.span === 'week' ? T('Seven Days From', 'Siete Días Desde') + ' ' + H.dShort(sel) : (H.rel(sel) ? H.rel(sel) + ', ' : '') + H.dLong(sel))}<small>${total} ${E(total === 1 ? { events: T('event', 'evento'), mass: T('Mass', 'Misa'), confession: T('confession time', 'confesión'), adoration: T('adoration time', 'adoración') }[S.mode] : what)}</small></h2>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><div class="seg" role="group"><button type="button" data-act="span" data-v="day" aria-pressed="${V.span === 'day'}">${E(T('One Day', 'Un Día'))}</button><button type="button" data-act="span" data-v="week" aria-pressed="${V.span === 'week'}">${E(T('7 Days', '7 Días'))}</button></div>
       ${V.span === 'day' && S.loc ? `<div class="seg sortseg" role="group"><button type="button" data-act="sort" data-v="time" aria-pressed="${V.sort === 'time'}">${E(T('By Time', 'Por Hora'))}</button><button type="button" data-act="sort" data-v="near" aria-pressed="${V.sort === 'near'}">${E(T('Nearest', 'Más Cerca'))}</button></div>` : ''}
       <div class="seg mtoggle" role="group"><button type="button" data-act="view" data-v="list" aria-pressed="${V.view === 'list'}">${E(T('List', 'Lista'))}</button><button type="button" data-act="view" data-v="map" aria-pressed="${V.view === 'map'}">${E(T('Map', 'Mapa'))}</button></div></div></div>
-    ${V.area ? `<div class="focus"><span>${E(T('Inside Your Drawn Area', 'Dentro de Su Área'))}</span><button type="button" data-act="unarea" aria-label="${E(T('Remove the drawn area', 'Quitar el área'))}">✕</button></div> ` : ''}${fc ? `<div class="focus"><span>${E(fc)}</span><button type="button" data-act="unfocus" aria-label="${E(T('Show every church again', 'Mostrar todas las iglesias'))}">✕</button></div>` : ''}
+    ${V.area ? `<div class="focus"><span>${E(T('Inside Your Drawn Area', 'Dentro de Su Área'))}</span><button type="button" data-act="unarea" aria-label="${E(T('Remove the drawn area', 'Quitar el área'))}">✕</button></div> ` : ''}${pickName() ? `<div class="focus"><span>${E(pickName())}</span><button type="button" data-act="unpick" aria-label="${E(T('Show every church again', 'Mostrar todas las iglesias'))}">✕</button></div> ` : ''}${fc && !V.pin ? `<div class="focus"><span>${E(fc)}</span><button type="button" data-act="unfocus" aria-label="${E(T('Show every church again', 'Mostrar todas las iglesias'))}">✕</button></div>` : ''}
     <div class="cards">${shown.length ? cards(shown) : `<div class="empty">${E(T('Nothing listed for this day. Try a wider circle, another day, or more kinds of events.', 'No hay nada este día. Pruebe un círculo más amplio, otro día o más tipos de eventos.'))}</div>`}
     ${total > shown.length ? `<p style="margin-top:14px"><button type="button" class="btn ghost" data-act="more">${E(T('Show More', 'Mostrar Más'))} (${total - shown.length})</button></p>` : ''}</div>
   </div>
@@ -884,7 +890,7 @@ function famStatus(f) {
 function famCards() {
   const q = H.norm(V.pq);
   return REGS.filter(r => !V.preg || V.preg === r).map(r => {
-    const fs = H.DIR.fams.filter(f => f.r === r && (!q || H.norm(f.name + ' ' + H.townsOf(f).join(' ') + ' ' + f.ch.map(c => c.n + ' ' + c.zip).join(' ')).includes(q))).sort((a, b) => (b.live ? 1 : 0) - (a.live ? 1 : 0));
+    const fs = H.DIR.fams.filter(f => f.r === r && (!q || (h => q.split(' ').every(t => h.includes(t)))(H.norm(f.name + ' ' + H.townsOf(f).join(' ') + ' ' + f.ch.map(c => c.n + ' ' + c.zip).join(' '))))).sort((a, b) => (b.live ? 1 : 0) - (a.live ? 1 : 0));
     if (!fs.length) return '';
     return `<p class="rg">${E(regName(r))} · ${E(H.DIR.reg[r][2])}</p><div class="grid">${fs.map(f => `<a class="fam" href="${famHref(f)}"><h3>${E(f.name)}</h3><p>${E(H.townsOf(f).slice(0, 4).join(', '))} · ${f.ch.length} ${E(f.ch.length === 1 ? T('church', 'iglesia') : T('churches', 'iglesias'))}</p>${famStatus(f)}</a>`).join('')}</div>`;
   }).join('') || `<div class="empty" style="margin-top:14px">${E(T('No family, church or town matches.', 'Ninguna familia, iglesia o ciudad coincide.'))}</div>`;
@@ -892,7 +898,7 @@ function famCards() {
 function vParishes() {
   const live = H.DIR.fams.filter(f => f.live).length;
   return `<div class="phead"><div><h1>${E(T('Parishes and Bulletins', 'Parroquias y Boletines'))}</h1><p class="muted" style="margin-top:4px">${live} ${E(T('of', 'de'))} ${H.DIR.fams.length} ${E(T('families of parishes connected.', 'familias de parroquias conectadas.'))}</p></div></div>
-    <div class="frow"><div class="locf" style="flex-basis:320px"><label for="pq" style="position:absolute;left:-9999px">${E(T('Search', 'Buscar'))}</label>${ICON.pin}<input id="pq" type="search" value="${E(V.pq)}" placeholder="${E(T('Church, town or zip code', 'Iglesia, ciudad o código postal'))}"></div>
+    <div class="frow"><div class="locf" style="flex-basis:320px"><label for="pq" style="position:absolute;left:-9999px">${E(T('Search', 'Buscar'))}</label>${ICON.pin}<input id="pq" type="search" value="${E(V.pq)}" placeholder="${E(T('Parish, family, town or zip', 'Parroquia, familia, ciudad o código'))}"></div>
     <div class="seg slide" role="group" aria-label="${E(T('Region', 'Región'))}"><button type="button" data-act="preg" data-v="" aria-pressed="${!V.preg}">${E(T('All', 'Todas'))}</button>${REGS.map(r => `<button type="button" data-act="preg" data-v="${r}" aria-pressed="${V.preg === r}">${E(regName(r))}</button>`).join('')}</div></div>
     <div id="fams">${famCards()}</div>`;
 }
@@ -996,7 +1002,33 @@ function markMore(el) { (el ? [el] : document.querySelectorAll('.slide,.days')).
 document.addEventListener('scroll', ev => { const t = ev.target; if (t.classList && (t.classList.contains('slide') || t.classList.contains('days'))) markMore(t); }, true);
 window.addEventListener('resize', () => markMore());
 window.addEventListener('hashchange', () => { const d = document.querySelector('dialog[open]'); if (d) d.close(); render(); });
-function setLoc(text) { const l = H.resolveLoc(text); if (l) { S.loc = l; V.mv = null; if (!S.rad) S.rad = 10; V.focus = ''; V.limit = 40; H.save(); render(true); } else H.toast(T('We couldn\'t find that place. Try a zip code.', 'No encontramos ese lugar. Pruebe un código postal.')); }
+function setLoc(text) { const l = H.resolveLoc(text); if (l) { S.loc = l; V.mv = null; V.fam = V.pin = ''; if (!S.rad) S.rad = 10; V.focus = ''; V.limit = 40; H.save(); render(true); } else H.toast(T('We couldn\'t find that place. Try a zip code.', 'No encontramos ese lugar. Pruebe un código postal.')); }
+/* the Events box takes a zip, a town, a church or a family of parishes */
+function locHits(text) {
+  if (H.norm(text).length < 2) return '';
+  const pl = H.resolveLoc(text, 'loose'), exact = pl && H.resolveLoc(text, 'exact'), seen = new Set(), rows = [];
+  H.search(text).forEach(r => { const k = r.ch ? r.ch.id : r.fam.code; if (!seen.has(k)) { seen.add(k); rows.push(r); } });
+  const place = pl ? `<button type="button" data-hit="place"><span>${E(T('Near', 'Cerca de'))} ${E(pl.label)}</span><small>${E(T('Place', 'Lugar'))}</small></button>` : '';
+  /* a typed zip or whole town name comes first; a partial town name goes after the parishes */
+  return (exact ? place : '') + rows.slice(0, 7).map(r => r.ch
+      ? `<button type="button" data-hit="ch" data-v="${E(r.ch.id)}"><span>${E(r.ch.n)}</span><small>${E(r.ch.town)}${r.mi != null ? ' · ' + r.mi.toFixed(1) + ' mi' : ''}</small></button>`
+      : `<button type="button" data-hit="fam" data-v="${E(r.fam.code)}"><span>${E(r.fam.name)}</span><small>${E(T('Family', 'Familia'))}</small></button>`).join('') + (exact ? '' : place)
+    || `<div class="none">${E(T('No place or parish matches.', 'Ningún lugar o parroquia coincide.'))}</div>`;
+}
+function choose(kind, v) {
+  const f = kind === 'fam' ? FAM[v] : CH[v] && FAM[CH[v].fam];
+  if (!f) return;
+  if (!f.live) { location.hash = famHref(f).replace(/^.*#/, ''); return; }
+  V.fam = kind === 'fam' ? v : ''; V.pin = kind === 'ch' ? v : ''; V.focus = V.pin; V.area = null; V.limit = 40;
+  if (location.hash && location.hash !== '#events') location.hash = 'events'; else render(true);
+}
+function goLoc(text) {
+  if (!text.trim()) return;
+  const box = document.createElement('div'); box.innerHTML = locHits(text);
+  const first = box.querySelector('[data-hit]');
+  if (first && first.dataset.hit !== 'place') return choose(first.dataset.hit, first.dataset.v);
+  setLoc(text);
+}
 function toggle(arr, v) { const i = arr.indexOf(v); if (i >= 0) arr.splice(i, 1); else arr.push(v); }
 
 /* ---------- the street map (MapLibre with free OpenFreeMap tiles, no key); the drawn map above is the fallback ---------- */
@@ -1018,7 +1050,7 @@ const ringBounds = ring => ring.reduce((b, [x, y]) => [Math.min(b[0], x), Math.m
 const ALLB = (() => { const cs = Object.values(CH).filter(c => c.lat); return ringBounds(cs.map(c => [c.lng, c.lat])); })();
 function mapData() {
   const pc = GM.next.perCh, foc = V.focus;
-  const ch = fc(Object.values(CH).filter(c => c.lat).map(c => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [c.lng, c.lat] }, properties: { id: c.id, n: c.n, town: c.town, cnt: pc[c.id] || 0, has: pc[c.id] ? 1 : 0, sel: foc === c.id ? 1 : 0, out: S.rad && S.loc && H.miles(S.loc.lat, S.loc.lng, c.lat, c.lng) > S.rad ? 1 : 0 } })));
+  const ch = fc(Object.values(CH).filter(c => c.lat).map(c => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [c.lng, c.lat] }, properties: { id: c.id, n: c.n, town: c.town, cnt: pc[c.id] || 0, has: pc[c.id] ? 1 : 0, sel: foc === c.id ? 1 : 0, out: !V.fam && !V.pin && S.rad && S.loc && H.miles(S.loc.lat, S.loc.lng, c.lat, c.lng) > S.rad ? 1 : 0 } })));
   const circle = fc(S.rad && S.loc ? [poly(ringCircle(S.loc.lng, S.loc.lat, S.rad))] : []);
   const me = fc(S.loc ? [{ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [S.loc.lng, S.loc.lat] } }] : []);
   return { ch, circle, me, area: fc(V.area ? [poly(V.area.concat([V.area[0]]))] : []) };
@@ -1068,9 +1100,10 @@ function syncMap() {
   const dotc = getComputedStyle(document.querySelector('.maphold')).getPropertyValue('--dotc').trim();
   if (dotc) m.setPaintProperty('ch-has', 'circle-color', ['case', ['==', ['get', 'sel'], 1], '#F4B63F', dotc]);
   /* move the camera only when the search place, distance or drawn area changes */
-  const key = S.loc && S.rad ? `${S.loc.lat},${S.loc.lng},${S.rad}` : '', ak = V.area ? JSON.stringify(V.area[0]) + V.area.length : '';
+  const pk = V.fam || V.pin, key = pk ? 'p' + pk : S.loc && S.rad ? `${S.loc.lat},${S.loc.lng},${S.rad}` : '', ak = V.area ? JSON.stringify(V.area[0]) + V.area.length : '';
   const pad = { top: 60, bottom: 30, left: 30, right: 30 };
   if (ak && ak !== GM.areaKey) m.fitBounds(ringBounds(V.area), { padding: pad, duration: 500 });
+  else if (key !== GM.key && pk) { const cs = (V.fam ? FAM[V.fam].ch : [CH[V.pin]]).filter(c => c.lat); m.fitBounds(ringBounds(cs.flatMap(c => ringCircle(c.lng, c.lat, 2))), { padding: pad, maxZoom: 13, duration: 500 }); }
   else if (key !== GM.key && key) m.fitBounds(ringBounds(ringCircle(S.loc.lng, S.loc.lat, S.rad)), { padding: pad, duration: 500 });
   else if (key !== GM.key || !GM.fitted) m.fitBounds(ALLB, { padding: pad, duration: GM.fitted ? 500 : 0 });
   GM.key = key; GM.areaKey = ak; GM.fitted = true;
@@ -1147,6 +1180,8 @@ document.addEventListener('click', ev => {
   const map = ev.target.closest('svg.h-map');
   if (map && dragged) { dragged = false; return; }
   if (map) { const p = H.MAP.pointAt(map, ev); if (p) { S.loc = { lat: p.lat, lng: p.lng, label: T('Map Point', 'Punto del Mapa') }; if (!S.rad) S.rad = 10; V.mv = null; V.focus = ''; H.save(); render(true); } return; }
+  const hit = ev.target.closest('[data-hit]');
+  if (hit) { if (hit.dataset.hit === 'place') setLoc($('#loc').value); else choose(hit.dataset.hit, hit.dataset.v); return; }
   const pick = ev.target.closest('[data-pick]');
   if (pick) { if (!S.follow.includes(pick.dataset.pick)) S.follow.push(pick.dataset.pick); H.save(); render(true); return; }
   const b = ev.target.closest('[data-act]'); if (!b) return;
@@ -1162,7 +1197,7 @@ document.addEventListener('click', ev => {
   else if (a === 'geo') navigator.geolocation.getCurrentPosition(p => { S.loc = { lat: p.coords.latitude, lng: p.coords.longitude, label: T('My Location', 'Mi Ubicación') }; if (!S.rad) S.rad = 10; V.mv = null; H.save(); render(true); }, () => H.toast(T('Location is off. Type a zip code instead.', 'La ubicación está apagada. Escriba un código postal.')), { timeout: 10000 });
   else if (a === 'follow') { toggle(S.follow, b.dataset.code); H.save(); render(true); H.toast(S.follow.includes(b.dataset.code) ? T('Following. See it under My Calendar.', 'Siguiendo. Véalo en Mi Calendario.') : T('No longer following.', 'Ya no la sigue.')); }
   else if (a === 'want') { toggle(S.want, v); H.save(); render(true); }
-  else if (a === 'rad') { S.rad = +v; V.mv = null; V.area = null; V.focus = ''; V.limit = 40; H.save(); render(true); }
+  else if (a === 'rad') { V.fam = V.pin = ''; S.rad = +v; V.mv = null; V.area = null; V.focus = ''; V.limit = 40; H.save(); render(true); }
   else if (a === 'mode') { S.mode = v; V.focus = ''; V.limit = 40; H.save(); render(true); }
   else if (a === 'cat') { toggle(S.cats, v); V.limit = 40; H.save(); render(true); }
   else if (a === 'day') { V.day = v; V.limit = 40; render(true); }
@@ -1176,15 +1211,20 @@ document.addEventListener('click', ev => {
   else if (a === 'more') { V.limit += 40; render(true); }
   else if (a === 'all') { V.all = true; render(true); }
   else if (a === 'unfocus') { V.focus = ''; render(true); }
+  else if (a === 'unpick') { V.fam = V.pin = V.focus = ''; V.limit = 40; render(true); }
   else if (a === 'preg') { V.preg = v; render(true); }
 });
 document.addEventListener('keydown', ev => {
-  if (ev.key === 'Enter' && ev.target.id === 'loc') { ev.preventDefault(); setLoc(ev.target.value); }
+  if (ev.key === 'Enter' && ev.target.id === 'loc') { ev.preventDefault(); goLoc(ev.target.value); }
+  if (ev.key === 'Escape' && ev.target.id === 'loc') { const box = $('#lhits'); if (box) box.classList.remove('on'); }
   if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches && ev.target.matches('[data-dot]')) { ev.preventDefault(); ev.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
 });
-document.addEventListener('change', ev => { if (ev.target.id === 'loc' && ev.target.value.trim()) setLoc(ev.target.value); });
+document.addEventListener('change', ev => { if (ev.target.id === 'loc' && ev.target.value.trim() && H.resolveLoc(ev.target.value, 'loose')) setLoc(ev.target.value); });
+document.addEventListener('mousedown', ev => { if (ev.target.closest('#lhits')) ev.preventDefault(); });
+document.addEventListener('click', ev => { const box = $('#lhits'); if (box && !ev.target.closest('.locf')) box.classList.remove('on'); });
 document.addEventListener('input', ev => {
   if (ev.target.id === 'pq') { V.pq = ev.target.value; $('#fams').innerHTML = famCards(); }
+  if (ev.target.id === 'loc') { const box = $('#lhits'), h = locHits(ev.target.value); box.innerHTML = h; box.classList.toggle('on', !!h); }
   if (ev.target.id === 'fq') {
     const box = $('#fhits'), res = H.search(ev.target.value);
     if (!ev.target.value.trim()) { box.classList.remove('on'); box.innerHTML = ''; return; }
