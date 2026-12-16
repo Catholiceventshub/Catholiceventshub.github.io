@@ -746,7 +746,7 @@ const forms = {
     <label for="u-msg">${esc(T('Anything Else?', '¿Algo Más?'))}</label><textarea id="u-msg" name="message" rows="2"></textarea>
     <label class="chk"><input type="checkbox" name="permission" value="yes"> <span>${esc(T('You may post our events on this site.', 'Pueden publicar nuestros eventos en este sitio.'))}</span></label>
     <button type="submit" class="h-btn h-main">${esc(T('Send', 'Enviar'))}</button></form>`, 'bulletin-upload', true, T('Thank you. We\'ll read it this week.', 'Gracias. Lo leeremos esta semana.')),
-  group: () => formDialog(`<h2>${esc(T('Register Your Group', 'Registre Su Grupo'))}</h2>
+  group: () => formDialog(`<h2>${esc(T('Request to Register Your Group', 'Solicite Registrar Su Grupo'))}</h2>
     <form class="h-form" name="group-register" method="POST">${hp('group-register')}
     <label for="g-name">${esc(T('Group Name', 'Nombre del Grupo'))}</label><input id="g-name" name="group" required maxlength="120">
     <label for="g-site">${esc(T('Website or Social Page', 'Sitio Web o Página Social'))}</label><input id="g-site" name="website" type="url" required placeholder="https://">
@@ -1140,11 +1140,11 @@ function vAbout() {
     <h2 id="for-parishes">${E(T('For Parishes', 'Para Parroquias'))}</h2><p>${E(T('Free for parishes. We link to your bulletin and never host a copy.', 'Gratis para las parroquias. Enlazamos su boletín y nunca alojamos una copia.'))}</p>
     <div class="follow"><button type="button" class="btn" data-act="parish">${E(T('Check or Remove Your Events', 'Revise o Retire Sus Eventos'))}</button><button type="button" class="btn ghost" data-act="newev">${E(T('Add an Event', 'Agregar un Evento'))}</button><button type="button" class="btn ghost" data-act="upload">${E(T('Send Us Your Bulletin', 'Envíenos Su Boletín'))}</button><button type="button" class="btn ghost" data-act="report">${E(T('Report a Problem', 'Reportar un Problema'))}</button></div>
     <h2 id="for-groups">${E(T('For Groups', 'Para Grupos'))}</h2><p>${E(T('Ministries and Catholic groups can post their own events.', 'Los ministerios y grupos católicos pueden publicar sus propios eventos.'))}</p>
-    <div class="follow"><button type="button" class="btn" data-act="group">${E(T('Register Your Group', 'Registre Su Grupo'))}</button></div>
+    <div class="follow"><button type="button" class="btn" data-act="group">${E(T('Request to Register Your Group', 'Solicite Registrar Su Grupo'))}</button></div>
     <h2 id="feedback">${E(T('Feedback', 'Comentarios'))}</h2><div class="follow"><button type="button" class="btn" data-act="feedback">${E(T('Send Feedback', 'Enviar Comentarios'))}</button></div></section>`;
 }
 const NAV = [['events', () => T('Events', 'Eventos')], ['parishes', () => T('Parishes', 'Parroquias')], ['mine', () => T('My Calendar', 'Mi Calendario')], ['about', () => T('About', 'Acerca de')]];
-/* Old Bulletin to Calendar links keep working: #ne-6 opens that family, #for-parishes opens About, #feedback opens the feedback form, #for-groups opens Register Your Group, the rest open Events. */
+/* Old Bulletin to Calendar links keep working: #ne-6 opens that family, #for-parishes opens About, #feedback opens the feedback form, #for-groups opens Request to Register Your Group, the rest open Events. */
 function route() {
   const h = (location.hash || '#events').slice(1).toLowerCase().replace(/^p-/, '');
   const m = h.match(/^[a-z]+-\d+/);
