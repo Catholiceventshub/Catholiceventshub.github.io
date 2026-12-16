@@ -254,6 +254,11 @@ footer p{max-width:62ch}
 .h-form input:not([type=checkbox]):not([type=radio]),.h-form select,.h-form textarea{padding:10px 12px;border:1.5px solid var(--edge);border-radius:10px;background:var(--surface);width:100%}
 .h-form button{margin-top:14px;flex:none}
 .h-form .hp{position:absolute;left:-9999px}
+.h-form button:disabled{opacity:.7;cursor:progress}
+.h-fstat{margin:6px 0 0;font-size:15px;min-height:0}
+.h-fstat:empty{display:none}
+.h-fstat.bad{color:#b42318;font-weight:600}
+:root[data-theme=dark] .h-fstat.bad{color:#FDA29B}
 .dt-top{display:flex;gap:14px;align-items:center;padding-right:40px}
 .dt{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:18px 0}
 .dt dt{font:700 12.5px var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);padding-top:3px}
@@ -665,9 +670,14 @@ function openSub(f) {
 
 /* ---------- forms: the three forms send to Netlify Forms or to FormSubmit (free, by email), per data/site.json ---------- */
 const encF = d => new URLSearchParams(d).toString();
+let formNote = '';   // FormSubmit's own words when a send fails, shown under the Send button
 async function postForm(form, withFile) {
   if (PREVIEW) return 'preview';
+  formNote = '';
   const fd = new FormData(form);
+  // FormSubmit can be slow or stall; give up after 25 seconds so the visitor is never left waiting with no word
+  const ac = new AbortController(), stop = setTimeout(() => ac.abort(), 25000);
+  const fetch = (u, o) => window.fetch(u, Object.assign({ signal: ac.signal }, o));
   try {
     if (FORMS.kind === 'formsubmit') {
       if (fd.get('bot-field')) return 'ok';   // a bot filled the hidden field: pretend it sent
@@ -684,11 +694,15 @@ async function postForm(form, withFile) {
       fd.delete('bulletin');
       const r = await fetch(FORMS.url.replace('formsubmit.co/', 'formsubmit.co/ajax/'), { method: 'POST', headers: { Accept: 'application/json' }, body: fd });
       const j = await r.json().catch(() => ({}));
-      return r.ok && String(j.success) === 'true' ? 'ok' : 'fail';
+      if (r.ok && String(j.success) === 'true') return 'ok';
+      formNote = String(j.message || '').slice(0, 300);
+      console.warn('Form did not send', r.status, j);
+      return 'fail';
     }
     const r = await fetch(FORMS.url, withFile ? { method: 'POST', mode: 'no-cors', body: fd } : { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: encF(fd) });
     return r.ok || r.type === 'opaque' ? 'ok' : 'fail';
-  } catch (e) { return 'fail'; }
+  } catch (e) { console.warn('Form did not send', e); if (e.name === 'AbortError') formNote = 'timeout'; return 'fail'; }
+  finally { clearTimeout(stop); }
 }
 const famOptions = sel => '<option value=""></option>' + DIR.fams.map(f => `<option value="${esc(f.code)}"${f.code === sel ? ' selected' : ''}>${esc(f.name)} (${esc(townsOf(f).slice(0, 3).join(', '))})</option>`).join('');
 const hp = name => `<input type="hidden" name="form-name" value="${name}"><label class="hp">Leave empty <input name="bot-field" tabindex="-1" autocomplete="off"></label>`;
@@ -698,10 +712,18 @@ function formDialog(html, name, withFile, done) {
     form.addEventListener('submit', async e => {
       e.preventDefault();
       if (!form.reportValidity()) return;
-      const b = form.querySelector('button[type=submit]'); b.disabled = true;
+      const b = form.querySelector('button[type=submit]'), label = b.textContent;
+      let st = form.querySelector('.h-fstat');
+      if (!st) { st = document.createElement('p'); st.className = 'h-fstat'; st.setAttribute('role', 'status'); b.after(st); }
+      b.disabled = true; b.textContent = T('Sending...', 'Enviando...'); st.className = 'h-fstat'; st.textContent = '';
       const r = await postForm(form, withFile);
-      b.disabled = false;
-      if (r === 'fail') { toast(T('That didn\'t send. Please try again.', 'No se envió. Intente de nuevo.')); return; }
+      b.disabled = false; b.textContent = label;
+      if (r === 'fail') {
+        const why = formNote === 'timeout' ? T('The form service took too long to answer.', 'El servicio de formularios tardó demasiado en responder.') : formNote;
+        st.className = 'h-fstat bad';
+        st.textContent = T('That didn\'t send. Please try again in a minute.', 'No se envió. Intente de nuevo en un minuto.') + (why ? ' (' + why + ')' : '');
+        return;
+      }
       const inn = el.querySelector('.h-dlg-in'), x = inn.querySelector('.h-x');
       inn.innerHTML = `<h2>${esc(T('Thank You', 'Gracias'))}</h2><p class="h-lede">${esc(r === 'preview' ? T('This is the preview, so nothing was sent.', 'Esta es la vista previa, así que no se envió nada.') : done)}</p><div class="h-actions" style="margin-top:16px"><button type="button" class="h-btn h-main" data-h="close">${esc(T('Done', 'Listo'))}</button></div>`;
       if (x) inn.prepend(x);
@@ -764,12 +786,12 @@ const forms = {
     <label for="g-role">${esc(T('Your Role', 'Su Cargo'))}</label><input id="g-role" name="role" maxlength="120">
     <label class="chk"><input type="checkbox" name="public" value="yes" required> <span>${esc(T('Our events are Catholic and open to the public.', 'Nuestros eventos son católicos y abiertos al público.'))}</span></label>
     <button type="submit" class="h-btn h-main">${esc(T('Send', 'Enviar'))}</button></form>`, 'group-register', false, T('We\'ll check it and email you back.', 'Lo revisaremos y le responderemos por correo.')),
-  feedback: () => formDialog(`<h2>${esc(T('Send Feedback', 'Enviar Comentarios'))}</h2>
+  feedback: about => formDialog(`<h2>${esc(T('Send Feedback', 'Enviar Comentarios'))}</h2>${about ? `<p class="h-lede">${esc(about)}</p>` : ''}
     <form class="h-form" name="feedback" method="POST">${hp('feedback')}
-    <label for="fb-msg">${esc(T('Your Feedback', 'Sus Comentarios'))}</label><textarea id="fb-msg" name="feedback" rows="5" required maxlength="2000"></textarea>
+    <label for="fb-msg">${esc(T('Your Feedback', 'Sus Comentarios'))}</label><textarea id="fb-msg" name="feedback" rows="5" required maxlength="2000" placeholder="${esc(about ? T('A correction, a missing link or anything else.', 'Una corrección, un enlace que falta o cualquier otra cosa.') : '')}"></textarea>
     <label for="fb-name">${esc(T('Your Name', 'Su Nombre'))}</label><input id="fb-name" name="name" autocomplete="name" maxlength="120">
     <label for="fb-email">${esc(T('Your Email, for a Reply', 'Su Correo, para Responderle'))}</label><input id="fb-email" name="email" type="email" autocomplete="email">
-    <input type="hidden" name="page" value="${esc(location.hash || '#events')}">
+    <input type="hidden" name="page" value="${esc(about ? 'Church page: ' + about : (location.hash || '#events'))}">
     <button type="submit" class="h-btn h-main">${esc(T('Send', 'Enviar'))}</button></form>`, 'feedback', false, T('We read every note.', 'Leemos cada mensaje.'))
 };
 
@@ -1231,7 +1253,11 @@ function render(keep) {
   last = key;
   setTimeout(markMore, 0);
   if (r.v === 'events') mountMap();
-  if (r.open === 'feedback') { history.replaceState(null, '', '#about'); last = 'about'; H.forms.feedback(); }
+  if (r.open === 'feedback') {
+    // church pages link to ?about=<church name>#feedback so the note says which church it is about
+    const about = (new URLSearchParams(location.search).get('about') || '').slice(0, 150);
+    history.replaceState(null, '', location.pathname + '#about'); last = 'about'; H.forms.feedback(about);
+  }
   if (r.open === 'group') { history.replaceState(null, '', '#about'); last = 'about'; H.forms.group(); }
   const on = document.querySelector('.dayb[aria-pressed="true"]'); if (on && on.parentNode.scrollWidth > on.parentNode.clientWidth) on.parentNode.scrollLeft = Math.max(0, on.offsetLeft - on.parentNode.offsetLeft - 70);
 }
