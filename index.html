@@ -1282,7 +1282,10 @@ function mapData() {
   const ch = fc(Object.values(CH).filter(c => c.lat).map(c => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [c.lng, c.lat] }, properties: { id: c.id, n: c.n, town: c.town, cnt: pc[c.id] || 0, has: pc[c.id] ? 1 : 0, sel: foc === c.id ? 1 : 0, out: !V.fam && !V.pin && outside(c) ? 1 : 0 } })));
   const circle = fc(S.rad && S.loc ? [poly(ringCircle(S.loc.lng, S.loc.lat, S.rad))] : []);
   const me = fc(S.loc ? [{ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [S.loc.lng, S.loc.lat] } }] : []);
-  return { ch, grp: groupData(pc), circle, me, area: fc(V.area ? [poly(V.area.concat([V.area[0]]))] : []) };
+  /* churches with something listed go in a second source that merges dots that would overlap on screen; the
+     church picked stays out of it so it always shows on its own */
+  const chc = fc(ch.features.filter(f => f.properties.has && !f.properties.sel));
+  return { ch, chc, grp: groupData(pc), circle, me, area: fc(V.area ? [poly(V.area.concat([V.area[0]]))] : []) };
 }
 /* zoomed out, church dots merge into one dot per diocese and their numbers add up.
    Region dots were dropped for now (2026-12-15); the region data stays in data/dioceses.json and hub_map.json. */
@@ -1309,6 +1312,7 @@ function addLayers() {
   /* diocese borders */
   m.addLayer({ id: 'cty', type: 'line', source: 'cty', paint: { 'line-color': '#4A5470', 'line-width': ['interpolate', ['linear'], ['zoom'], 5, 1.4, 10, 2.4], 'line-opacity': 0.7 } });
   ['circle', 'area', 'me', 'ch', 'grp'].forEach(k => m.addSource(k, { type: 'geojson', data: d[k] }));
+  m.addSource('chc', { type: 'geojson', data: d.chc, cluster: true, clusterRadius: 24, clusterMaxZoom: 14, clusterProperties: { cnt: ['+', ['get', 'cnt']] } });
   /* zoom levels where dots merge, set from the zoom that shows the whole area on this screen:
      churches at the whole area (all of Ohio) and closer, dioceses one step out */
   const z0 = m.cameraForBounds(ALLB, { padding: { top: 60, bottom: 30, left: 30, right: 30 } }).zoom;
@@ -1319,23 +1323,31 @@ function addLayers() {
   m.addLayer({ id: 'area-f', type: 'fill', source: 'area', paint: { 'fill-color': '#0F1A38', 'fill-opacity': 0.07 } });
   m.addLayer({ id: 'area-l', type: 'line', source: 'area', paint: { 'line-color': '#0F1A38', 'line-width': 2.5, 'line-dasharray': [2, 1.2] } });
   m.addLayer({ id: 'ink', type: 'line', source: 'ink', paint: { 'line-color': '#2148C8', 'line-width': 3 } });
-  m.addLayer({ id: 'ch-none', type: 'circle', source: 'ch', minzoom: zCh, filter: ['==', ['get', 'has'], 0], paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, 3, 13, 5.5], 'circle-color': '#fff', 'circle-stroke-color': '#5B6478', 'circle-stroke-width': 1.5, 'circle-opacity': ['case', ['==', ['get', 'out'], 1], 0.45, 1], 'circle-stroke-opacity': ['case', ['==', ['get', 'out'], 1], 0.45, 1] } });
-  m.addLayer({ id: 'ch-halo', type: 'circle', source: 'ch', minzoom: zCh, filter: ['==', ['get', 'has'], 1], paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, glyphs ? 12 : 10, 13, glyphs ? 16 : 13], 'circle-color': '#0F1A38', 'circle-opacity': 0.28, 'circle-blur': 0.35 } });
-  m.addLayer({ id: 'ch-has', type: 'circle', source: 'ch', minzoom: zCh, filter: ['==', ['get', 'has'], 1], paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, glyphs ? 9.5 : 7.5, 13, glyphs ? 13 : 10], 'circle-color': ['case', ['==', ['get', 'sel'], 1], '#F4B63F', dotc], 'circle-stroke-color': ['case', ['==', ['get', 'sel'], 1], '#0F1A38', '#fff'], 'circle-stroke-width': 2.5 } });
-  if (glyphs) m.addLayer({ id: 'ch-cnt', type: 'symbol', source: 'ch', minzoom: zCh, filter: ['==', ['get', 'has'], 1], layout: { 'text-field': ['to-string', ['get', 'cnt']], 'text-size': ['interpolate', ['linear'], ['zoom'], 8, 10, 13, 13], 'text-font': ['Noto Sans Bold'], 'text-allow-overlap': true, 'text-ignore-placement': true }, paint: { 'text-color': ['case', ['==', ['get', 'sel'], 1], '#0F1A38', '#fff'] } });
+  m.addLayer({ id: 'ch-none', type: 'circle', source: 'ch', minzoom: zCh, filter: ['==', ['get', 'has'], 0], paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, 2, 9, 3, 13, 5.5], 'circle-color': '#fff', 'circle-stroke-color': '#5B6478', 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 6, 1, 9, 1.5], 'circle-opacity': ['case', ['==', ['get', 'out'], 1], 0.45, 1], 'circle-stroke-opacity': ['case', ['==', ['get', 'out'], 1], 0.45, 1] } });
+  /* church dots with a number: one source for single churches and churches merged because their dots would overlap
+     (cl = merged), the picked church drawn from 'ch' on top */
+  const one = ['!', ['has', 'point_count']], many = ['has', 'point_count'], pick = ['all', ['==', ['get', 'has'], 1], ['==', ['get', 'sel'], 1]];
+  /* MapLibre takes the zoom only at the top of an expression, so the extra size goes inside each stop */
+  const big = ['min', ['*', 1.2, ['sqrt', ['get', 'cnt']]], 9];
+  const rz = (more, add) => ['interpolate', ['linear'], ['zoom'], 6, ['+', glyphs ? 9.5 : 7.5, more, add], 13, ['+', glyphs ? 13 : 10, more, add]];
+  [['chc', one, 0, 's'], ['chc', many, big, 'm'], ['ch', pick, 0, 'p']].forEach(([src, filter, more, k]) => {
+    const z = { source: src, minzoom: zCh, filter }, rad = rz(more, 0);
+    m.addLayer(Object.assign({ id: 'ch-halo-' + k, type: 'circle', paint: { 'circle-radius': rz(more, 2.5), 'circle-color': '#0F1A38', 'circle-opacity': 0.28, 'circle-blur': 0.35 } }, z));
+    m.addLayer(Object.assign({ id: 'ch-has-' + k, type: 'circle', paint: { 'circle-radius': rad, 'circle-color': k === 'p' ? '#F4B63F' : dotc, 'circle-stroke-color': k === 'p' ? '#0F1A38' : '#fff', 'circle-stroke-width': 2.5 } }, z));
+    if (glyphs) m.addLayer(Object.assign({ id: 'ch-cnt-' + k, type: 'symbol', layout: { 'text-field': ['to-string', ['get', 'cnt']], 'text-size': ['interpolate', ['linear'], ['zoom'], 8, 10, 13, 13], 'text-font': ['Noto Sans Bold'], 'text-allow-overlap': true, 'text-ignore-placement': true }, paint: { 'text-color': k === 'p' ? '#0F1A38' : '#fff' } }, z));
+  });
   /* far out, diocese dots would pile on each other, so below zSt each state gets one dot. Diocese dots shrink as
      the map zooms out, and a name that would cover another dot or name is left off (tap the dot to zoom in). */
   const zSt = GM.zSt = Math.min(3.9, zCh - 0.3), cnt = ['min', ['sqrt', ['get', 'cnt']], 12];
-  const RAD = {
-    dio: ['interpolate', ['linear'], ['zoom'], 3.5, ['+', 6, ['*', 0.35, cnt]], 5, ['+', 10, ['*', 0.6, cnt]], 7, ['+', 15, cnt]],
-    st: ['interpolate', ['linear'], ['zoom'], 2, ['+', 9, ['*', 0.35, cnt]], 3.9, ['+', 12, ['*', 0.6, cnt]]]
-  };
+  const RAD = (lvl, add) => lvl === 'dio'
+    ? ['interpolate', ['linear'], ['zoom'], 3.5, ['+', 6 + add, ['*', 0.35, cnt]], 5, ['+', 10 + add, ['*', 0.6, cnt]], 7, ['+', 15 + add, cnt]]
+    : ['interpolate', ['linear'], ['zoom'], 2, ['+', 9 + add, ['*', 0.35, cnt]], 3.9, ['+', 12 + add, ['*', 0.6, cnt]]];
   /* past this the three states would sit on top of each other, so the map stops zooming out there */
   m.setMinZoom(Math.max(0, zSt - 0.9));
   const TXT = { dio: ['interpolate', ['linear'], ['zoom'], 3.5, 9, 5, 12, 7, 14], st: ['interpolate', ['linear'], ['zoom'], 2, 10, 3.9, 13] };
   [['st', 0, zSt], ['dio', zSt, zCh]].forEach(([lvl, lo, hi]) => {
-    const z = { source: 'grp', minzoom: lo, maxzoom: hi, filter: ['==', ['get', 'lvl'], lvl] }, rad = RAD[lvl];
-    m.addLayer(Object.assign({ id: 'grp-halo-' + lvl, type: 'circle', paint: { 'circle-radius': ['+', rad, 2.5], 'circle-color': '#0F1A38', 'circle-opacity': ['case', ['==', ['get', 'out'], 1], 0.08, 0.28], 'circle-blur': 0.35 } }, z));
+    const z = { source: 'grp', minzoom: lo, maxzoom: hi, filter: ['==', ['get', 'lvl'], lvl] }, rad = RAD(lvl, 0);
+    m.addLayer(Object.assign({ id: 'grp-halo-' + lvl, type: 'circle', paint: { 'circle-radius': RAD(lvl, 2.5), 'circle-color': '#0F1A38', 'circle-opacity': ['case', ['==', ['get', 'out'], 1], 0.08, 0.28], 'circle-blur': 0.35 } }, z));
     m.addLayer(Object.assign({ id: 'grp-' + lvl, type: 'circle', paint: { 'circle-radius': rad, 'circle-color': ['case', ['==', ['get', 'has'], 1], dotc, '#fff'], 'circle-stroke-color': ['case', ['==', ['get', 'has'], 1], '#fff', '#5B6478'], 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 3.5, 1.5, 6, 2.5], 'circle-opacity': ['case', ['==', ['get', 'out'], 1], 0.45, 1], 'circle-stroke-opacity': ['case', ['==', ['get', 'out'], 1], 0.45, 1] } }, z));
     /* the numbers always show and keep their room, so names move off them or drop out */
     if (glyphs) m.addLayer(Object.assign({ id: 'grp-cnt-' + lvl, type: 'symbol', layout: { 'text-field': ['case', ['==', ['get', 'out'], 1], '', ['to-string', ['get', 'cnt']]], 'text-size': TXT[lvl], 'text-font': ['Noto Sans Bold'], 'text-allow-overlap': true, 'text-ignore-placement': false, 'text-padding': 6 }, paint: { 'text-color': ['case', ['==', ['get', 'has'], 1], '#fff', '#5B6478'] } }, z));
@@ -1356,10 +1368,18 @@ function addLayers() {
       m.easeTo({ center: cam.center, zoom: Math.min(13, Math.max(cam.zoom, (x.lvl === 'st' ? GM.zSt : GM.zCh) + 0.1)), duration: 500 }, { originalEvent: e.originalEvent });
       return;
     }
-    const f = m.queryRenderedFeatures(q, { layers: ['ch-has'] })[0] || m.queryRenderedFeatures(q, { layers: ['ch-none'] })[0];
+    /* merged church dots zoom in until their churches come apart */
+    const cl = m.queryRenderedFeatures(q, { layers: ['ch-has-m'] })[0];
+    if (cl) {
+      if (GM.pop) GM.pop.remove();
+      const at = cl.geometry.coordinates;
+      m.getSource('chc').getClusterExpansionZoom(cl.properties.cluster_id).then(z => m.easeTo({ center: at, zoom: Math.min(15, Math.max(z, m.getZoom() + 1)), duration: 500 }));
+      return;
+    }
+    const f = m.queryRenderedFeatures(q, { layers: ['ch-has-p', 'ch-has-s'] })[0] || m.queryRenderedFeatures(q, { layers: ['ch-none'] })[0];
     if (f) pinPopup(f.properties, f.geometry.coordinates);
   });
-  ['ch-has', 'ch-none', 'grp-dio', 'grp-st'].forEach(l => {
+  ['ch-has-s', 'ch-has-m', 'ch-has-p', 'ch-none', 'grp-dio', 'grp-st'].forEach(l => {
     m.on('mouseenter', l, () => { m.getCanvas().style.cursor = 'pointer'; });
     m.on('mouseleave', l, () => { m.getCanvas().style.cursor = ''; });
   });
@@ -1377,9 +1397,9 @@ function pinPopup(p, at) {
 }
 function syncMap() {
   const m = GM.map; if (!m || !m.getSource('ch')) return;
-  const d = mapData(); ['ch', 'grp', 'circle', 'me', 'area'].forEach(k => m.getSource(k).setData(d[k]));
+  const d = mapData(); ['ch', 'chc', 'grp', 'circle', 'me', 'area'].forEach(k => m.getSource(k).setData(d[k]));
   const dotc = getComputedStyle(document.querySelector('.maphold')).getPropertyValue('--dotc').trim();
-  if (dotc) { m.setPaintProperty('ch-has', 'circle-color', ['case', ['==', ['get', 'sel'], 1], '#F4B63F', dotc]); ['dio', 'st'].forEach(l => m.setPaintProperty('grp-' + l, 'circle-color', ['case', ['==', ['get', 'has'], 1], dotc, '#fff'])); }
+  if (dotc) { ['s', 'm'].forEach(k => m.setPaintProperty('ch-has-' + k, 'circle-color', dotc)); ['dio', 'st'].forEach(l => m.setPaintProperty('grp-' + l, 'circle-color', ['case', ['==', ['get', 'has'], 1], dotc, '#fff'])); }
   /* move the camera only when the search place, distance or drawn area changes */
   const pk = V.fam || V.pin, dk = !pk && myDio(), key = pk ? 'p' + pk : S.loc && S.rad ? `${S.loc.lat},${S.loc.lng},${S.rad}` : dk ? 'dio:' + dk : '', ak = V.area ? JSON.stringify(V.area[0]) + V.area.length : '';
   const pad = { top: 60, bottom: 30, left: 30, right: 30 };
