@@ -89,6 +89,8 @@ main{padding:26px 0 60px}
 .dayb[aria-pressed="true"]{background:var(--lead);border-color:var(--lead);color:#fff}
 .dayb[aria-pressed="true"] span,.dayb[aria-pressed="true"] small{color:#C9D0E4}
 .dayb.inwk{border-color:var(--lead)}
+.dayb.sun span,.dayb.sun b{color:#A3242B}
+.dayb.sun{border-top:3px solid #A3242B;padding-top:5.5px}
 .dayb.feast{background:#FDF3DC;border-color:var(--amber)}
 .dkey{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 0;font-size:13px;color:var(--ink-2)}
 .dkey span{display:inline-flex;align-items:center;gap:6px}
@@ -98,6 +100,10 @@ main{padding:26px 0 60px}
 .dayb.feast.obl span::after{content:"";display:inline-block;width:6px;height:6px;margin-left:3px;border-radius:50%;background:#B7791F;vertical-align:middle}
 .dayb.feast[aria-pressed="true"]{background:var(--lead);border-color:var(--amber);box-shadow:inset 0 0 0 2px var(--amber)}
 .dayb.feast[aria-pressed="true"] b{color:#fff}
+.dayb.sun[aria-pressed="true"] b{color:#fff}
+.dayb.sun[aria-pressed="true"] span{color:#F4B9BC}
+.dayb.sun[aria-pressed="true"]{border-top-color:#F4B9BC}
+.dayb.feast.sun{border-top-color:#A3242B}
 .dayb.feast.obl[aria-pressed="true"] span::after{background:var(--amber)}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:0 13px;min-height:38px;font-weight:600;font-size:15px;cursor:pointer;color:var(--ink-2)}
@@ -320,6 +326,7 @@ footer p{max-width:62ch}
   .chips.slide{gap:6px}
   .days{gap:6px;padding-bottom:4px}
   .dayb{width:50px;padding:5px 0 4px;border-radius:12px}
+  .dayb.sun{padding-top:3.5px}
   .dayb b{font-size:18px}
   .dayb span{font-size:11.5px}
   .dayb small{font-size:11px}
@@ -946,7 +953,7 @@ function vEvents() {
   if (V.sort === 'near') occs.sort((a, b) => a.key.localeCompare(b.key) || (miOf(a.it) ?? 999) - (miOf(b.it) ?? 999) || (a.it.s || '99').localeCompare(b.it.s || '99'));
   const total = occs.length, shown = occs.slice(0, V.limit);
   const modes = [['mass', T('Mass', 'Misa'), 'mass'], ['events', T('Events', 'Eventos'), 'event'], ['confession', T('Confession', 'Confesión'), 'confession'], ['adoration', T('Adoration', 'Adoración'), 'adoration']];
-  const strip = Array.from({ length: 14 }, (_, i) => { const d = H.addDays(TODAY, i), k = H.iso(d); const f = FEASTS[k], fn = f ? T(f[0], f[1]) + (f[2] ? T(', Holy Day of Obligation', ', Día de Precepto') : '') : ''; return `<button type="button" class="dayb ${V.span === 'week' && k > V.day && k <= endK ? 'inwk' : ''} ${f ? 'feast' : ''} ${f && f[2] ? 'obl' : ''}" data-act="day" data-v="${k}" aria-pressed="${k === V.day}" aria-label="${E(H.dLong(d) + (fn ? ', ' + fn : ''))}"${fn ? ` title="${E(fn)}"` : ''}><span>${E(i === 0 ? T('Today', 'Hoy') : H.dWk(d))}</span><b>${d.getDate()}</b><small>${counts[k] || 0}</small></button>`; }).join('');
+  const strip = Array.from({ length: 14 }, (_, i) => { const d = H.addDays(TODAY, i), k = H.iso(d); const f = FEASTS[k], fn = f ? T(f[0], f[1]) + (f[2] ? T(', Holy Day of Obligation', ', Día de Precepto') : '') : ''; return `<button type="button" class="dayb ${V.span === 'week' && k > V.day && k <= endK ? 'inwk' : ''} ${f ? 'feast' : ''} ${f && f[2] ? 'obl' : ''} ${d.getDay() === 0 ? 'sun' : ''}" data-act="day" data-v="${k}" aria-pressed="${k === V.day}" aria-label="${E(H.dLong(d) + (fn ? ', ' + fn : ''))}"${fn ? ` title="${E(fn)}"` : ''}><span>${E(i === 0 ? T('Today', 'Hoy') : H.dWk(d))}</span><b>${d.getDate()}</b><small>${counts[k] || 0}</small></button>`; }).join('');
   const dots = Object.values(CH).filter(c => c.lat).map(c => ({ id: c.id, lat: c.lat, lng: c.lng, cls: (dotSet.has(c.id) ? 'has ' : '') + (V.focus === c.id ? 'sel' : ''), big: V.focus === c.id, title: `${c.n}, ${c.town}` }));
   const fc = V.focus && CH[V.focus] ? `${CH[V.focus].n}, ${CH[V.focus].town}` : '';
   const nCh = Object.values(CH).filter(c => c.lat && (byMiles() ? H.miles(S.loc.lat, S.loc.lng, c.lat, c.lng) <= S.rad : !myDio() || FAM[c.fam].d === myDio())).length;
