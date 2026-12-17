@@ -967,9 +967,15 @@ const FEASTS = {
   '2028-11-26': ['Christ the King', 'Cristo Rey'], '2028-12-08': ['Immaculate Conception', 'Inmaculada Concepción', 1], '2028-12-12': ['Our Lady of Guadalupe', 'Nuestra Señora de Guadalupe'],
   '2028-12-24': ['Christmas Eve', 'Nochebuena'], '2028-12-25': ['Christmas', 'Navidad', 1], '2028-12-31': ['Holy Family', 'Sagrada Familia'],
 };
+/* a feast day's name in parentheses, for day headings: " (Christmas Eve)" */
+const feastTag = d => { const f = FEASTS[H.iso(d)]; return f ? ` (${T(f[0], f[1])})` : ''; };
+/* the day strip runs about a month ahead: today plus 30 days */
+const STRIP_DAYS = 31;
+/* "This Week" is the calendar week, Sunday to Saturday, that holds the picked day (never before today) */
+const weekOf = d => { const s = H.addDays(d, -d.getDay()); return { start: s < TODAY ? TODAY : s, sun: s, end: H.addDays(s, 6) }; };
 /* a small key under the day strip, shown only when a feast day is in view */
 function dayKey() {
-  const ks = Array.from({ length: 14 }, (_, i) => FEASTS[H.iso(H.addDays(TODAY, i))]).filter(Boolean);
+  const ks = Array.from({ length: STRIP_DAYS }, (_, i) => FEASTS[H.iso(H.addDays(TODAY, i))]).filter(Boolean);
   if (!ks.length) return '';
   return `<p class="dkey"><span class="kf"><i></i>${E(T('Feast Day', 'Fiesta'))}</span>${ks.some(f => f[2]) ? `<span class="ko"><i></i>${E(T('Holy Day of Obligation', 'Día de Precepto'))}</span>` : ''}</p>`;
 }
@@ -1033,7 +1039,7 @@ function card(it, d, o) {
 const partOf = it => (!it.s ? 3 : it.s < '12:00' ? 0 : it.s < '17:00' ? 1 : 2);
 const PARTS = () => [T('Morning', 'Mañana'), T('Afternoon', 'Tarde'), T('Evening', 'Noche'), T('Time in the Note', 'Hora en la Nota')];
 function cards(occs, o) {
-  if (V.span === 'week') return H.groupByDay(occs).map(g => `<h3 class="dhead">${E(H.rel(g.d) ? H.rel(g.d) + ', ' : '')}${E(H.dLong(g.d))}${H.litDay(g.d) ? `<small>${E(H.litDay(g.d))}</small>` : ''}</h3>` + g.occs.map(x => card(x.it, x.d, o)).join('')).join('');
+  if (V.span === 'week') return H.groupByDay(occs).map(g => `<h3 class="dhead">${E(H.rel(g.d) ? H.rel(g.d) + ', ' : '')}${E(H.dLong(g.d) + feastTag(g.d))}${H.litDay(g.d) && !feastTag(g.d) ? `<small>${E(H.litDay(g.d))}</small>` : ''}</h3>` + g.occs.map(x => card(x.it, x.d, o)).join('')).join('');
   if (V.sort === 'near') return occs.map(x => card(x.it, x.d, o)).join('');
   let out = '', last = -1;
   occs.forEach(x => { const p = partOf(x.it); if (p !== last) { out += `<p class="part">${E(PARTS()[p])}</p>`; last = p; } out += card(x.it, x.d, o); });
@@ -1078,11 +1084,11 @@ function dayFlags(d0, d1) {
   return out.join('');
 }
 function vEvents() {
-  const d0 = TODAY, d13 = H.addDays(TODAY, 13);
-  const all = H.agenda(d0, d13, it => want(it) && (V.fam ? it.fam === V.fam : V.pin ? atCh(it, V.pin) : inReach(it) && inArea(it)));
+  const d0 = TODAY, dLast = weekOf(H.addDays(TODAY, STRIP_DAYS - 1)).end;
+  const all = H.agenda(d0, dLast, it => want(it) && (V.fam ? it.fam === V.fam : V.pin ? atCh(it, V.pin) : inReach(it) && inArea(it)));
   const counts = {}; all.forEach(o => { counts[o.key] = (counts[o.key] || 0) + 1; });
-  const sel = H.pd(V.day), end = V.span === 'week' ? H.addDays(sel, 6) : sel, endK = H.iso(end);
-  let occs = all.filter(o => o.key >= V.day && o.key <= endK);
+  const sel = H.pd(V.day), wk = weekOf(sel), startK = V.span === 'week' ? H.iso(wk.start) : V.day, endK = V.span === 'week' ? H.iso(wk.end) : V.day;
+  let occs = all.filter(o => o.key >= startK && o.key <= endK);
   const dotSet = new Set(occs.map(o => o.it.ch).filter(Boolean)), perCh = {};
   occs.forEach(o => { if (o.it.ch) perCh[o.it.ch] = (perCh[o.it.ch] || 0) + 1; });
   GM.next = { perCh, what: '' };
@@ -1090,7 +1096,7 @@ function vEvents() {
   if (V.sort === 'near') occs.sort((a, b) => a.key.localeCompare(b.key) || (miOf(a.it) ?? 999) - (miOf(b.it) ?? 999) || (a.it.s || '99').localeCompare(b.it.s || '99'));
   const total = occs.length, shown = occs.slice(0, V.limit);
   const modes = [['mass', T('Mass', 'Misa'), 'mass'], ['events', T('Events', 'Eventos'), 'event'], ['confession', T('Confession', 'Confesión'), 'confession'], ['adoration', T('Adoration', 'Adoración'), 'adoration']];
-  const strip = Array.from({ length: 14 }, (_, i) => { const d = H.addDays(TODAY, i), k = H.iso(d); const f = FEASTS[k], fn = f ? T(f[0], f[1]) + (f[2] ? T(', Holy Day of Obligation', ', Día de Precepto') : '') : ''; return `<button type="button" class="dayb ${V.span === 'week' && k > V.day && k <= endK ? 'inwk' : ''} ${f ? 'feast' : ''} ${f && f[2] ? 'obl' : ''} ${d.getDay() === 0 ? 'sun' : ''}" data-act="day" data-v="${k}" aria-pressed="${k === V.day}" aria-label="${E(H.dLong(d) + (fn ? ', ' + fn : ''))}"${fn ? ` title="${E(fn)}"` : ''}><span>${E(i === 0 ? T('Today', 'Hoy') : H.dWk(d))}</span><b>${d.getDate()}</b><small>${counts[k] || 0}</small></button>`; }).join('');
+  const strip = Array.from({ length: STRIP_DAYS }, (_, i) => { const d = H.addDays(TODAY, i), k = H.iso(d); const f = FEASTS[k], fn = f ? T(f[0], f[1]) + (f[2] ? T(', Holy Day of Obligation', ', Día de Precepto') : '') : ''; return `<button type="button" class="dayb ${V.span === 'week' && k !== V.day && k >= startK && k <= endK ? 'inwk' : ''} ${f ? 'feast' : ''} ${f && f[2] ? 'obl' : ''} ${d.getDay() === 0 ? 'sun' : ''}" data-act="day" data-v="${k}" aria-pressed="${k === V.day}" aria-label="${E(H.dLong(d) + (fn ? ', ' + fn : ''))}"${fn ? ` title="${E(fn)}"` : ''}><span>${E(i === 0 ? T('Today', 'Hoy') : H.dWk(d))}</span><b>${d.getDate()}</b><small>${counts[k] || 0}</small></button>`; }).join('');
   const dots = Object.values(CH).filter(c => c.lat).map(c => ({ id: c.id, lat: c.lat, lng: c.lng, cls: (dotSet.has(c.id) ? 'has ' : '') + (V.focus === c.id ? 'sel' : ''), big: V.focus === c.id, title: `${c.n}, ${c.town}` }));
   const fc = V.focus && CH[V.focus] ? `${CH[V.focus].n}, ${CH[V.focus].town}` : '';
   const nCh = Object.values(CH).filter(c => c.lat && (byMiles() ? H.miles(S.loc.lat, S.loc.lng, c.lat, c.lng) <= S.rad : !myDio() || FAM[c.fam].d === myDio())).length;
@@ -1109,7 +1115,7 @@ function vEvents() {
     <div class="days" role="group" aria-label="${E(T('Day', 'Día'))}">${strip}</div>${dayKey()}
   </section>
   <div class="cols" data-view="${V.view}"><div class="listcol">
-    <div class="lhead"><h2>${E(V.span === 'week' ? T('Seven Days From', 'Siete Días Desde') + ' ' + H.dShort(sel) : (H.rel(sel) ? H.rel(sel) + ', ' : '') + H.dLong(sel))}<small>${total} ${E(total === 1 ? { events: T('event', 'evento'), mass: T('Mass', 'Misa'), confession: T('confession time', 'confesión'), adoration: T('adoration time', 'adoración') }[S.mode] : what)}</small></h2>
+    <div class="lhead"><h2>${E(V.span === 'week' ? T('Week of', 'Semana del') + ' ' + H.dShort(wk.sun) : (H.rel(sel) ? H.rel(sel) + ', ' : '') + H.dLong(sel) + feastTag(sel))}<small>${total} ${E(total === 1 ? { events: T('event', 'evento'), mass: T('Mass', 'Misa'), confession: T('confession time', 'confesión'), adoration: T('adoration time', 'adoración') }[S.mode] : what)}</small></h2>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><div class="seg" role="group"><button type="button" data-act="span" data-v="day" aria-pressed="${V.span === 'day'}">${E(T('This Day', 'Este Día'))}</button><button type="button" data-act="span" data-v="week" aria-pressed="${V.span === 'week'}">${E(T('This Week', 'Esta Semana'))}</button></div>
       ${S.loc ? `<div class="seg sortseg" role="group"><button type="button" data-act="sort" data-v="time" aria-pressed="${V.sort === 'time'}">${E(T('By Time', 'Por Hora'))}</button><button type="button" data-act="sort" data-v="near" aria-pressed="${V.sort === 'near'}">${E(T('Nearest', 'Más Cerca'))}</button></div>` : ''}
       <div class="seg mtoggle" role="group"><button type="button" data-act="view" data-v="list" aria-pressed="${V.view === 'list'}">${E(T('List', 'Lista'))}</button><button type="button" data-act="view" data-v="map" aria-pressed="${V.view === 'map'}">${E(T('Map', 'Mapa'))}</button></div></div></div>
