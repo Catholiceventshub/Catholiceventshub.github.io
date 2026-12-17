@@ -1460,6 +1460,8 @@ function render(keep) {
   waiting = !covered(r);
   if (waiting) { app.innerHTML = H.waitNote(); H.loadAll(); return; }
   noteNeed();
+  /* sideways rows (day strip, tabs, chips) keep where they were scrolled when the page redraws */
+  const rows = key === last ? [...app.querySelectorAll('.days,.slide')].map(e => e.scrollLeft) : [];
   app.innerHTML = r.v === 'fam' ? vFam(r.code) : r.v === 'calendar' ? vCal() : r.v === 'parishes' ? vParishes() : r.v === 'mine' ? vMine() : r.v === 'about' ? vAbout() : vEvents();
   const f = r.v === 'fam' && FAM[r.code];
   document.title = (f ? H.famTitle(f) + ' · ' : '') + 'Catholic Events Hub';
@@ -1474,7 +1476,13 @@ function render(keep) {
     history.replaceState(null, '', location.pathname + '#about'); last = 'about'; H.forms.feedback(about);
   }
   if (r.open === 'group') { history.replaceState(null, '', '#about'); last = 'about'; H.forms.group(); }
-  const on = document.querySelector('.dayb[aria-pressed="true"]'); if (on && on.parentNode.scrollWidth > on.parentNode.clientWidth) on.parentNode.scrollLeft = Math.max(0, on.offsetLeft - on.parentNode.offsetLeft - 70);
+  app.querySelectorAll('.days,.slide').forEach((e, i) => { if (rows[i] != null) e.scrollLeft = rows[i]; });
+  /* move the day strip only when the picked day is out of view (first visit, or picked from somewhere else) */
+  const on = document.querySelector('.dayb[aria-pressed="true"]'), row = on && on.parentNode;
+  if (row && row.scrollWidth > row.clientWidth) {
+    const l = on.offsetLeft - row.offsetLeft, r = l + on.offsetWidth;
+    if (l < row.scrollLeft || r > row.scrollLeft + row.clientWidth) row.scrollLeft = Math.max(0, l - 70);
+  }
 }
 /* fade the right edge of a sideways row while more of it is hidden */
 function markMore(el) { (el ? [el] : document.querySelectorAll('.slide,.days')).forEach(r => r.classList.toggle('more', r.scrollLeft + r.clientWidth < r.scrollWidth - 4)); }
