@@ -42,7 +42,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .top{background:var(--lead);color:#fff;position:sticky;top:0;z-index:20}
 .top .wrap{display:flex;align-items:center;gap:10px 26px;min-height:62px}
 .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 20px var(--display);white-space:nowrap}
-.rose{width:30px;height:30px;border-radius:50%;flex:none;border:2.5px solid #fff;background:radial-gradient(circle,var(--lead) 0 22%,transparent 23%),repeating-conic-gradient(var(--lead) 0 4deg,transparent 4deg 45deg),conic-gradient(var(--c-mass) 0 45deg,var(--amber) 45deg 90deg,#C2264F 90deg 135deg,var(--c-event) 135deg 180deg,var(--c-liturgy) 180deg 225deg,#E07B39 225deg 270deg,var(--c-fellowship) 270deg 315deg,#4F8DF0 315deg 360deg)}
+.logo{width:30px;height:30px;flex:none;display:block}.logo .lg-x{fill:var(--lead)}
 nav.main{display:flex;gap:4px;margin-left:8px}
 nav.main a{color:#C9D0E4;text-decoration:none;font-weight:600;padding:9px 14px;border-radius:999px}
 nav.main a:hover{color:#fff}
@@ -52,7 +52,7 @@ nav.main a[aria-current="page"]{background:#fff;color:var(--lead)}
 .pill:hover{border-color:#fff}
 .pill.ic{width:42px;height:42px;padding:0;display:inline-grid;place-items:center;flex:none}
 .pill.ic svg{width:20px;height:20px}
-@media (max-width:480px){.top .wrap{gap:10px}.brand{font-size:17px;gap:8px}.rose{width:26px;height:26px}}
+@media (max-width:480px){.top .wrap{gap:10px}.brand{font-size:17px;gap:8px}.logo{width:26px;height:26px}}
 .tabbar{display:none}
 main{padding:26px 0 60px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:12px;border:1.5px solid var(--blue);background:var(--blue);color:#fff;font-weight:700;text-decoration:none;cursor:pointer}
@@ -354,7 +354,7 @@ footer p{max-width:62ch}
 @media (max-width:380px){
   .top .wrap{gap:8px}
   .brand{font-size:16px;gap:8px}
-  .rose{width:26px;height:26px}
+  .logo{width:26px;height:26px}
   .pill{padding:5px 10px;min-height:36px;font-size:14.5px}
 }
 /* Calendar page: a month grid; on phones each day shows colored dots and a count, and the list is under the grid */
@@ -411,7 +411,7 @@ footer p{max-width:62ch}
 <body>
 <div class="pv" id="pv" hidden><div class="wrap"><b>Preview.</b> <span id="pv-note"></span></div></div>
 <header class="top"><div class="wrap">
-  <a class="brand" href="#events"><span class="rose" aria-hidden="true"></span><span>Catholic Events Hub</span></a>
+  <a class="brand" href="#events"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="25" rx="4.5" fill="#fff"/><path d="M7.5 5h17A4.5 4.5 0 0129 9.5V12H3V9.5A4.5 4.5 0 017.5 5z" fill="var(--amber)"/><rect x="9" y="2" width="3" height="7" rx="1.5" fill="#fff"/><rect x="20" y="2" width="3" height="7" rx="1.5" fill="#fff"/><path class="lg-x" d="M14.6 14.5h2.8v3.3h3.4v2.8h-3.4v6.4h-2.8v-6.4h-3.4v-2.8h3.4z"/></svg><span>Catholic Events Hub</span></a>
   <nav class="main" id="nav" aria-label="Main"></nav>
   <span class="sp"></span>
   <button type="button" class="pill ic" data-act="theme" id="theme" aria-pressed="false" aria-label="Dark Mode" title="Dark Mode"></button>
