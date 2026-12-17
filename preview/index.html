@@ -360,6 +360,12 @@ footer p{max-width:62ch}
 /* Calendar page: a month grid; on phones each day shows colored dots and a count, and the list is under the grid */
 .calf .frow{align-items:flex-start}
 .calf .frow:first-child{margin-top:0}
+.cmenus{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.cmenu{display:flex;flex-direction:column;gap:5px;min-width:0}
+.cmenu select{width:100%;height:46px;padding:0 12px;border:1.5px solid var(--edge);border-radius:12px;background:var(--surface);font-weight:600;cursor:pointer;text-overflow:ellipsis}
+.cmenu.off select{color:var(--ink-2);cursor:default;opacity:.7}
+.cfind{align-items:center}
+.cfind .addp{margin-top:0;flex:1;min-width:240px}
 .calf .lab{min-width:96px;padding-top:11px}
 .calf .follow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .calf .addp{margin-top:8px}
@@ -397,6 +403,8 @@ footer p{max-width:62ch}
   .cday .cdots i{width:6px;height:6px;border-radius:50%;background:var(--c)}
   .cday .ccount{display:block;font-size:11px;color:var(--ink-2);font-variant-numeric:tabular-nums}
   .calnav h2{font-size:21px;min-width:0;flex:1}
+  .cmenus{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .cmenu select{font-size:15px;padding:0 8px}
 }
 </style>
 </head>
@@ -1332,15 +1340,46 @@ function vAbout() {
 }
 /* ---------- Calendar: a month at a time, past months too, for the dioceses and parishes picked ---------- */
 const CKINDS = ['mass', 'confession', 'adoration', 'liturgy', 'event', 'youth', 'fellowship', 'deadline'];
+/* The filter is one path down: State, then Diocese, then Family of Parishes (or Parish outside the Archdiocese of
+   Cincinnati, where each parish stands alone), then the one Parish in a family that has several. Each menu has an
+   All choice; picking a level clears the ones under it. Saved on this device as S.cal {st, dio, fam, ch, kinds}. */
+const calSt = k => (H.DIOS[k] && H.DIOS[k].st) || 'Ohio';
+const CSTATES = [...new Set(DKEYS.map(calSt))];
 function calSet() {
-  if (!S.cal) { S.cal = { dios: [myDio() || DKEYS[0]], fams: S.follow.slice(), kinds: CKINDS.slice() }; H.save(); }
+  if (!S.cal) S.cal = { dio: myDio() || DKEYS[0], kinds: CKINDS.slice() };
   const c = S.cal;
-  c.dios = (c.dios || []).filter(k => H.DIOS[k]); c.fams = (c.fams || []).filter(k => FAM[k]); c.kinds = (c.kinds || []).filter(k => H.CATS[k]);
+  if (Array.isArray(c.dios)) {   // the first Calendar (Dec 16) kept lists of dioceses and parishes: keep a single pick
+    if (c.fams && c.fams.length === 1 && FAM[c.fams[0]]) c.fam = c.fams[0];
+    else if (c.dios.length === 1) c.dio = c.dios[0];
+    delete c.dios; delete c.fams;
+  }
+  if (c.ch && (!CH[c.ch] || CH[c.ch].fam !== c.fam)) c.ch = '';
+  if (c.fam && !FAM[c.fam]) c.fam = c.ch = '';
+  if (c.fam) c.dio = FAM[c.fam].d;
+  if (c.dio && !H.DIOS[c.dio]) c.dio = c.fam = c.ch = '';
+  if (c.dio) c.st = calSt(c.dio);
+  if (c.st && !CSTATES.includes(c.st)) c.st = '';
+  c.kinds = (c.kinds || CKINDS.slice()).filter(k => H.CATS[k]);
   return c;
 }
-/* picked parishes win; else the picked dioceses; else everywhere */
-const calHas = (c, it) => c.kinds.includes(it.c) && (c.fams.length ? c.fams.includes(it.fam) : !c.dios.length || (FAM[it.fam] && c.dios.includes(FAM[it.fam].d)));
-const calDios = c => (c.fams.length ? [...new Set(c.fams.map(k => FAM[k].d))] : c.dios.length ? c.dios : DKEYS);
+/* the picked parish (with the events that name no one church in its family), family, diocese or state */
+const calHas = (c, it) => c.kinds.includes(it.c) && (c.ch ? it.fam === c.fam && (it.ch === c.ch || !it.ch) : c.fam ? it.fam === c.fam : c.dio ? !!FAM[it.fam] && FAM[it.fam].d === c.dio : c.st ? !!FAM[it.fam] && calSt(FAM[it.fam].d) === c.st : true);
+const calDios = c => (c.dio ? [c.dio] : c.st ? DKEYS.filter(k => calSt(k) === c.st) : DKEYS);
+/* the family menu's name: the Archdiocese of Cincinnati groups its parishes into Families of Parishes */
+const famWord = d => (d === 'aoc' ? T('Family of Parishes', 'Familia de Parroquias') : T('Parish', 'Parroquia'));
+function calMenus(c) {
+  const sel = (id, label, opts, dis) => `<label class="cmenu${dis ? ' off' : ''}"><span class="lab">${E(label)}</span><select id="${id}"${dis ? ' disabled' : ''}>${opts}</select></label>`;
+  const opt = (v, t, on) => `<option value="${E(v)}"${on ? ' selected' : ''}>${E(t)}</option>`;
+  const dks = c.st ? DKEYS.filter(k => calSt(k) === c.st) : DKEYS;
+  const fams = c.dio ? H.DIR.fams.filter(f => f.d === c.dio).sort((a, b) => a.name.localeCompare(b.name)) : [];
+  const f = c.fam && FAM[c.fam], chs = f && f.ch.length > 1 ? f.ch.slice().sort((a, b) => a.n.localeCompare(b.n)) : null;
+  const out = [];
+  if (CSTATES.length > 1) out.push(sel('cst', T('State', 'Estado'), opt('', T('All States', 'Todos los Estados'), !c.st) + CSTATES.map(x => opt(x, x, c.st === x)).join('')));
+  if (DKEYS.length > 1) out.push(sel('cdio', T('Diocese', 'Diócesis'), opt('', c.st ? T(`All Dioceses in ${c.st}`, `Todas las Diócesis de ${c.st}`) : T('All Dioceses', 'Todas las Diócesis'), !c.dio) + dks.map(k => opt(k, PHONE() ? H.DIOS[k].short : H.dioName(k), c.dio === k)).join('')));
+  out.push(sel('cfam', c.dio ? famWord(c.dio) : T('Family or Parish', 'Familia o Parroquia'), c.dio ? opt('', c.dio === 'aoc' ? T('All Families', 'Todas las Familias') : T('All Parishes', 'Todas las Parroquias'), !c.fam) + fams.map(x => opt(x.code, x.name + (x.live ? '' : ' · ' + T('Not Connected Yet', 'Aún Sin Conectar')), c.fam === x.code)).join('') : opt('', T('Pick a Diocese First', 'Elija una Diócesis Primero'), true), !c.dio));
+  if (chs) out.push(sel('cch', T('Parish', 'Parroquia'), opt('', T('All Parishes in the Family', 'Todas las Parroquias de la Familia'), !c.ch) + chs.map(x => opt(x.id, `${x.n}, ${x.town}`, c.ch === x.id)).join('')));
+  return out.join('');
+}
 function vCal() {
   const c = calSet(), todayK = H.iso(TODAY);
   if (!V.cm) V.cm = todayK.slice(0, 7);
@@ -1378,16 +1417,13 @@ function vCal() {
   if (pastNeeded && !pastReady) notes.push(T('Loading past events…', 'Cargando eventos pasados…'));
   if (pastNeeded && pastReady && ps && d0 < ps) notes.push(T(`Past events start ${H.dLong(ps)}, when this site began reading these bulletins.`, `Los eventos pasados comienzan el ${H.dLong(ps)}, cuando este sitio empezó a leer estos boletines.`));
   if (d1 > H.UNTIL) notes.push(H.MUNTIL > H.UNTIL ? T(`Events run through ${H.dLong(H.UNTIL)} for now and regular Mass times through ${H.dLong(H.MUNTIL)}. Later days fill in as new bulletins are read.`, `Los eventos llegan hasta el ${H.dLong(H.UNTIL)} por ahora y los horarios de Misa hasta el ${H.dLong(H.MUNTIL)}. Los días siguientes se llenan al leer nuevos boletines.`) : T(`Listings run through ${H.dLong(H.UNTIL)} for now. Later days fill in as new bulletins are read.`, `Los eventos llegan hasta el ${H.dLong(H.UNTIL)} por ahora. Los días siguientes se llenan al leer nuevos boletines.`));
-  const fams = c.fams.map(k => FAM[k]);
-  const pickNote = c.fams.length ? T('Only the parishes picked are shown.', 'Solo se muestran las parroquias elegidas.') : c.dios.length ? T('Every parish in the dioceses picked. Add parishes to narrow it.', 'Todas las parroquias de las diócesis elegidas. Agregue parroquias para limitar.') : T('Every parish on the site. Pick a diocese or parishes to narrow it.', 'Todas las parroquias del sitio. Elija una diócesis o parroquias para limitar.');
+  const pickName = c.ch ? `${CH[c.ch].n}, ${CH[c.ch].town}` : c.fam ? FAM[c.fam].name : c.dio ? H.dioName(c.dio) : c.st || T('every diocese on the site', 'todas las diócesis del sitio');
   return `<div class="phead"><div><h1>${E(T('Calendar', 'Calendario'))}</h1><p class="muted" style="margin-top:4px">${E(T('Look back at past events or ahead by month. Tap a day to see its events.', 'Vea eventos pasados o los próximos meses. Toque un día para ver sus eventos.'))}</p></div></div>
   <section class="box calf" style="margin-top:18px">
-    ${DKEYS.length > 1 ? `<div class="frow"><span class="lab wide">${E(T('Dioceses', 'Diócesis'))}</span><div class="chips">
-      <button type="button" class="chip" data-act="cdio" data-v="" aria-pressed="${!c.dios.length}">${E(T('All', 'Todas'))}</button>${DKEYS.map(k => `<button type="button" class="chip" data-act="cdio" data-v="${k}" aria-pressed="${c.dios.includes(k)}">${E(PHONE() ? H.DIOS[k].short : H.dioName(k))}</button>`).join('')}</div></div>` : ''}
-    <div class="frow"><span class="lab wide">${E(T('Parishes', 'Parroquias'))}</span><div style="flex:1;min-width:240px">
-      <div class="follow">${fams.map(f => `<span class="fchip"><a href="${famHref(f)}">${E(f.name)}</a><button type="button" data-act="cfam" data-code="${E(f.code)}" aria-label="${E(T('Remove', 'Quitar'))} ${E(f.name)}">✕</button></span>`).join('')}${fams.length ? `<button type="button" class="lnk" data-act="cclear">${E(T('Clear Parishes', 'Quitar Parroquias'))}</button>` : ''}${S.follow.length && S.follow.some(k => !c.fams.includes(k)) ? `<button type="button" class="lnk" data-act="cfollow">${E(T('Add the Parishes I Follow', 'Agregar las Parroquias que Sigo'))}</button>` : ''}</div>
-      <div class="addp"><label for="cq" style="position:absolute;left:-9999px">${E(T('Add a parish', 'Agregar una parroquia'))}</label><input id="cq" type="search" autocomplete="off" placeholder="${E(T('Add a parish: church, town or zip code', 'Agregar parroquia: iglesia, ciudad o código postal'))}"><div class="hits" id="chits"></div></div>
-      <p class="muted small" style="margin-top:8px">${E(pickNote)}</p></div></div>
+    <div class="cmenus">${calMenus(c)}</div>
+    <div class="frow cfind"><div class="addp"><label for="cq" style="position:absolute;left:-9999px">${E(T('Find a parish', 'Buscar una parroquia'))}</label><input id="cq" type="search" autocomplete="off" placeholder="${E(T('Or search a church, town or zip', 'O busque iglesia, ciudad o código'))}"><div class="hits" id="chits"></div></div>
+      ${S.follow.length ? `<div class="chips">${S.follow.filter(k => FAM[k]).map(k => `<button type="button" class="chip" data-cpick="${E(k)}" aria-pressed="${c.fam === k && !c.ch}">${E(FAM[k].name)}</button>`).join('')}</div>` : ''}</div>
+    <p class="muted small" style="margin-top:10px">${E(T('Showing', 'Mostrando'))} <strong>${E(pickName)}</strong>.</p>
     <div class="frow"><span class="lab wide">${E(T('Showing', 'Mostrar'))}</span><div class="chips">${CKINDS.map(k => `<button type="button" class="chip c-${k}" data-act="ckind" data-v="${k}" aria-pressed="${c.kinds.includes(k)}"><i></i>${E(H.catName(k))}</button>`).join('')}</div></div>
   </section>
   <div class="calnav"><button type="button" class="btn ghost sm" data-act="cmon" data-v="-1" aria-label="${E(T('Previous Month', 'Mes Anterior'))}">‹</button><h2>${E(monthName)}</h2><button type="button" class="btn ghost sm" data-act="cmon" data-v="1" aria-label="${E(T('Next Month', 'Mes Siguiente'))}">›</button>${V.cm !== todayK.slice(0, 7) ? `<button type="button" class="btn ghost sm" data-act="ctoday">${E(T('Today', 'Hoy'))}</button>` : ''}</div>
@@ -1761,7 +1797,7 @@ document.addEventListener('click', ev => {
   const hit = ev.target.closest('[data-hit]');
   if (hit) { if (hit.dataset.hit === 'place') setLoc($('#loc').value); else choose(hit.dataset.hit, hit.dataset.v); return; }
   const cpick = ev.target.closest('[data-cpick]');
-  if (cpick) { const c = calSet(); if (!c.fams.includes(cpick.dataset.cpick)) c.fams.push(cpick.dataset.cpick); V.limit = 40; H.save(); render(true); const q = $('#cq'); if (q) q.focus(); return; }
+  if (cpick) { const c = calSet(), ch = cpick.dataset.ch && CH[cpick.dataset.ch]; c.fam = cpick.dataset.cpick; c.ch = ch && FAM[c.fam].ch.length > 1 ? ch.id : ''; calSet(); V.limit = 40; H.save(); render(true); return; }
   const pick = ev.target.closest('[data-pick]');
   if (pick) { if (!S.follow.includes(pick.dataset.pick)) S.follow.push(pick.dataset.pick); H.save(); render(true); return; }
   const b = ev.target.closest('[data-act]'); if (!b) return;
@@ -1801,10 +1837,6 @@ document.addEventListener('click', ev => {
   else if (a === 'cmon') { const [y, m] = V.cm.split('-').map(Number), d = new Date(y, m - 1 + Number(v), 1); V.cm = H.iso(d).slice(0, 7); V.limit = 40; render(true); }
   else if (a === 'ctoday') { V.cm = H.iso(TODAY).slice(0, 7); V.cday = H.iso(TODAY); V.limit = 40; render(true); }
   else if (a === 'cday') { V.cday = v; V.limit = 40; render(true); const l = document.querySelector('.cgrid + .lhead'); if (l && PHONE()) l.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-  else if (a === 'cdio') { const c = calSet(); if (!v) c.dios = []; else toggle(c.dios, v); V.limit = 40; H.save(); render(true); }
-  else if (a === 'cfam') { toggle(calSet().fams, b.dataset.code); V.limit = 40; H.save(); render(true); }
-  else if (a === 'cclear') { calSet().fams = []; V.limit = 40; H.save(); render(true); }
-  else if (a === 'cfollow') { const c = calSet(); S.follow.forEach(k => { if (!c.fams.includes(k)) c.fams.push(k); }); V.limit = 40; H.save(); render(true); }
   else if (a === 'ckind') { toggle(calSet().kinds, v); V.limit = 40; H.save(); render(true); }
 });
 document.addEventListener('keydown', ev => {
@@ -1814,7 +1846,11 @@ document.addEventListener('keydown', ev => {
   if (ev.key === 'Enter' && ev.target.id === 'cq') { ev.preventDefault(); const h = document.querySelector('#chits [data-cpick]'); if (h) h.click(); }
   if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches && ev.target.matches('[data-dot]')) { ev.preventDefault(); ev.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
 });
-document.addEventListener('change', ev => { if (ev.target.id === 'stsel' && ev.target.value) { V.fam = V.pin = ''; S.rad = 0; S.scope = ev.target.value === '*' ? 'all' : 'st:' + ev.target.value; V.mv = null; V.area = null; V.focus = ''; V.limit = 40; H.save(); render(true); return; } if (ev.target.id === 'diosel' && ev.target.value) { V.fam = V.pin = ''; S.rad = 0; S.scope = ev.target.value !== '*' ? ev.target.value : pickSt() && STATES.length > 1 ? 'st:' + pickSt() : 'all'; V.mv = null; V.area = null; V.focus = ''; V.limit = 40; H.save(); render(true); return; } if (ev.target.id === 'loc' && ev.target.value.trim()) { const t = ev.target.value; H.whenAll(() => { if (H.resolveLoc(t, 'loose')) setLoc(t); }); } });
+document.addEventListener('change', ev => {
+  /* the Calendar's State, Diocese, Family and Parish menus: a pick clears the menus under it */
+  const cm = { cst: ['st', 'dio', 'fam', 'ch'], cdio: ['dio', 'fam', 'ch'], cfam: ['fam', 'ch'], cch: ['ch'] }[ev.target.id];
+  if (cm) { const c = calSet(); cm.forEach(k => { c[k] = ''; }); c[cm[0]] = ev.target.value; calSet(); V.limit = 40; H.save(); render(true); const el = $('#' + ev.target.id); if (el) el.focus(); return; }
+  if (ev.target.id === 'stsel' && ev.target.value) { V.fam = V.pin = ''; S.rad = 0; S.scope = ev.target.value === '*' ? 'all' : 'st:' + ev.target.value; V.mv = null; V.area = null; V.focus = ''; V.limit = 40; H.save(); render(true); return; } if (ev.target.id === 'diosel' && ev.target.value) { V.fam = V.pin = ''; S.rad = 0; S.scope = ev.target.value !== '*' ? ev.target.value : pickSt() && STATES.length > 1 ? 'st:' + pickSt() : 'all'; V.mv = null; V.area = null; V.focus = ''; V.limit = 40; H.save(); render(true); return; } if (ev.target.id === 'loc' && ev.target.value.trim()) { const t = ev.target.value; H.whenAll(() => { if (H.resolveLoc(t, 'loose')) setLoc(t); }); } });
 document.addEventListener('mousedown', ev => { if (ev.target.closest('#lhits')) ev.preventDefault(); });
 document.addEventListener('click', ev => { const box = $('#lhits'); if (box && !ev.target.closest('.locf')) box.classList.remove('on'); const ch = $('#chits'); if (ch && !ev.target.closest('.addp')) ch.classList.remove('on'); });
 document.addEventListener('input', ev => {
@@ -1823,8 +1859,8 @@ document.addEventListener('input', ev => {
   if (ev.target.id === 'cq') {
     const box = $('#chits'), c = calSet();
     if (!ev.target.value.trim()) { box.classList.remove('on'); box.innerHTML = ''; return; }
-    const seen = new Set(), rows = H.search(ev.target.value).filter(r => (!c.dios.length || c.dios.includes(r.fam.d)) && !c.fams.includes(r.fam.code) && !seen.has(r.fam.code) && seen.add(r.fam.code));
-    box.innerHTML = rows.length ? rows.map(r => `<button type="button" data-cpick="${E(r.fam.code)}"><span>${E(r.fam.name)}</span><small>${r.ch ? E(r.ch.n) + ', ' + E(r.ch.town) : E(H.townsOf(r.fam).slice(0, 2).join(', '))}${r.fam.live ? '' : ' · ' + E(T('Not Connected Yet', 'Aún Sin Conectar'))}</small></button>`).join('') : `<div class="none">${E(c.dios.length ? T('No parish in the dioceses picked matches.', 'Ninguna parroquia de las diócesis elegidas coincide.') : T('No parish matches.', 'Ninguna parroquia coincide.'))}</div>`;
+    const seen = new Set(), rows = H.search(ev.target.value).filter(r => !seen.has(r.fam.code + (r.ch ? r.ch.id : '')) && seen.add(r.fam.code + (r.ch ? r.ch.id : '')));
+    box.innerHTML = rows.length ? rows.map(r => `<button type="button" data-cpick="${E(r.fam.code)}" data-ch="${r.ch ? E(r.ch.id) : ''}"><span>${E(r.fam.name)}</span><small>${r.ch ? E(r.ch.n) + ', ' + E(r.ch.town) : E(H.townsOf(r.fam).slice(0, 2).join(', '))}${r.fam.live ? '' : ' · ' + E(T('Not Connected Yet', 'Aún Sin Conectar'))}</small></button>`).join('') : `<div class="none">${E(T('No parish matches.', 'Ninguna parroquia coincide.'))}</div>`;
     box.classList.add('on');
   }
   if (ev.target.id === 'fq') {
