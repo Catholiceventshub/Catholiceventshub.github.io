@@ -115,6 +115,13 @@ main{padding:26px 0 60px}
 .lhead h2{font-size:23px}
 .lhead h2 small{font:500 15px var(--body);color:var(--ink-2);margin-left:8px;letter-spacing:0}
 .part{font:700 12.5px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:20px 0 8px}
+/* today: events already over are grayed, and a red line marks the current time (T38) */
+.card.past{opacity:.55}
+.early{margin:4px 0 10px;font-size:14.5px}
+.card.past .arch{filter:grayscale(1)}
+.nowline{display:flex;align-items:center;gap:8px;margin:2px 0 12px;font:700 12.5px var(--body);letter-spacing:.06em;text-transform:uppercase;color:#A3242B}
+.nowline::before{content:'';flex:none;width:9px;height:9px;border-radius:50%;background:#A3242B}
+.nowline::after{content:'';flex:1;height:2px;border-radius:1px;background:#A3242B}
 .part:first-child{margin-top:4px}
 .dhead{font:700 19px var(--display);margin:26px 0 10px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
 .dhead small{font:500 14.5px var(--body);color:var(--ink-2)}
@@ -1056,7 +1063,7 @@ if (!S.follow) S.follow = [];
 if (H.allIn()) S.follow = S.follow.filter(c => FAM[c]);
 if (!S.want) S.want = [];
 S.want = S.want.filter(c => H.CATS[c]);
-const V = { area: null, follow: false, bounds: null, mv: null, day: H.iso(TODAY), span: 'day', sort: 'time', limit: 40, focus: '', fam: '', pin: '', view: 'list', pdio: '', pq: '', all: false };
+const V = { area: null, follow: false, bounds: null, mv: null, day: H.iso(TODAY), span: 'day', sort: 'time', limit: 40, focus: '', fam: '', pin: '', view: 'list', pdio: '', pq: '', all: false, early: false };
 const SHORT = 10;
 const allBtn = n => (n > SHORT && !V.all ? `<p style="margin-top:14px"><button type="button" class="btn ghost" data-act="all">${E(T('Show All', 'Mostrar Todos'))} ${n}</button></p>` : '');
 const KINDS = ['liturgy', 'event', 'youth', 'fellowship', 'deadline'];
@@ -1096,10 +1103,18 @@ function arch(it) {
 }
 /* the church name links to its own plain page (church/<name-town>/), built by build/church_pages.py */
 const chLink = (it, label) => { const c = H.church(it); return c && c.pg ? `<a class="chl" href="../church/${E(c.pg)}/">${E(label)}</a>` : E(label); };
+/* the current time line (T38): only on today's events, by start time; events whose end (or start) is past are grayed */
+const nowHM = () => { const n = new Date(), z = v => String(v).padStart(2, '0'); return `${z(n.getHours())}:${z(n.getMinutes())}`; };
+const isToday = d => !!d && H.iso(d) === H.iso(TODAY);
+const isPast = (it, d, now) => isToday(d) && !!it.s && (it.e || it.s) < (now || nowHM());
+const nowLine = () => `<p class="nowline" role="note"><span>${E(T('Now', 'Ahora'))} · ${E(H.time(nowHM()))}</span></p>`;
+/* where the line goes in a list of today's occurrences: before the first event that starts later, else before the untimed ones, else at the end */
+const nowAt = (occs, now) => { const i = occs.findIndex(x => !x.it.s || x.it.s > now); return i < 0 ? occs.length : i; };
 function card(it, d, o) {
   o = o || {};
   const w = H.where(it), mi = miOf(it), src = H.srcLink(it), f = FAM[it.fam], mb = H.massBasis(it, d);
-  return `<article class="card c-${it.c}">${arch(it)}<div><h3><button type="button" class="ttl" data-act="detail" data-id="${E(it.id)}" data-d="${d ? H.iso(d) : ''}">${E(H.title(it))}</button></h3>
+  const tdy = isToday(d);
+  return `<article class="card c-${it.c}${isPast(it, d) ? ' past' : ''}"${tdy ? ` data-today="1" data-s="${E(it.s || '')}" data-e="${E(it.s ? it.e || it.s : '')}"` : ''}>${arch(it)}<div><h3><button type="button" class="ttl" data-act="detail" data-id="${E(it.id)}" data-d="${d ? H.iso(d) : ''}">${E(H.title(it))}</button></h3>
     <p class="meta">${chLink(it, w.label)}${mi != null && S.rad ? ` <span>· ${E(H.miTxt(mi))}</span>` : ''}</p>
     ${o.rule ? `<p class="x">${E(H.ruleText(it))}</p>` : ''}${H.note(it) ? `<p class="x">${E(H.note(it))}</p>` : ''}</div>
     <p class="tags"><span class="kind"><i></i>${E(H.catName(it.c))}</span>${mb && mb.regular ? `<span class="reg">${E(T('Regular Schedule', 'Horario Regular'))}</span>` : ''}${mb && mb.flag ? `<span class="mfl">${E(T('May Change This Day', 'Puede Cambiar Este Día'))}</span>` : ''}${it.e ? `<span>${E(T('Until', 'Hasta'))} ${E(H.time(it.e))}</span>` : ''}${o.fam && f ? `<a href="${famHref(f)}">${E(f.name)}</a>` : ''}${src && !o.fam ? ext(src.url, src.text) : ''}</p>
@@ -1108,11 +1123,14 @@ function card(it, d, o) {
 const partOf = it => (!it.s ? 3 : it.s < '12:00' ? 0 : it.s < '17:00' ? 1 : 2);
 const PARTS = () => [T('Morning', 'Mañana'), T('Afternoon', 'Tarde'), T('Evening', 'Noche'), T('Time in the Note', 'Hora en la Nota')];
 function cards(occs, o) {
-  if (V.span === 'week') return H.groupByDay(occs).map(g => `<h3 class="dhead">${E(H.rel(g.d) ? H.rel(g.d) + ', ' : '')}${E(H.dLong(g.d) + feastTag(g.d))}${H.litDay(g.d) && !feastTag(g.d) ? `<small>${E(H.litDay(g.d))}</small>` : ''}</h3>` + g.occs.map(x => card(x.it, x.d, o)).join('')).join('');
+  const now = nowHM();
+  const withLine = (list, d) => { const at = isToday(d) && V.sort !== 'near' ? nowAt(list, now) : -1; return list.map((x, i) => (i === at ? nowLine() : '') + card(x.it, x.d, o)).join('') + (at === list.length ? nowLine() : ''); };
+  if (V.span === 'week') return H.groupByDay(occs).map(g => `<h3 class="dhead">${E(H.rel(g.d) ? H.rel(g.d) + ', ' : '')}${E(H.dLong(g.d) + feastTag(g.d))}${H.litDay(g.d) && !feastTag(g.d) ? `<small>${E(H.litDay(g.d))}</small>` : ''}</h3>` + withLine(g.occs, g.d)).join('');
   if (V.sort === 'near') return occs.map(x => card(x.it, x.d, o)).join('');
+  const at = occs.length && isToday(occs[0].d) ? nowAt(occs, now) : -1;
   let out = '', last = -1;
-  occs.forEach(x => { const p = partOf(x.it); if (p !== last) { out += `<p class="part">${E(PARTS()[p])}</p>`; last = p; } out += card(x.it, x.d, o); });
-  return out;
+  occs.forEach((x, i) => { const p = partOf(x.it); if (p !== last) { out += `<p class="part">${E(PARTS()[p])}</p>`; last = p; } out += (i === at ? nowLine() : '') + card(x.it, x.d, o); });
+  return out + (at === occs.length ? nowLine() : '');
 }
 /* where a regular Mass time comes from, and whether this day is one when parishes change their times */
 function massWhy(it, d) {
@@ -1162,6 +1180,10 @@ function vEvents() {
   occs.forEach(o => { if (o.it.ch) perCh[o.it.ch] = (perCh[o.it.ch] || 0) + 1; });
   GM.next = { perCh, what: '' };
   if (V.focus) occs = occs.filter(o => o.it.ch === V.focus);
+  /* today's events that have already ended move aside, behind a button (T38) */
+  const tK = H.iso(TODAY), nowT = nowHM(), over = o => o.key === tK && isPast(o.it, TODAY, nowT);
+  const ended = occs.filter(over).length;
+  if (!V.early) occs = occs.filter(o => !over(o));
   if (V.sort === 'near') occs.sort((a, b) => a.key.localeCompare(b.key) || (miOf(a.it) ?? 999) - (miOf(b.it) ?? 999) || (a.it.s || '99').localeCompare(b.it.s || '99'));
   const total = occs.length, shown = occs.slice(0, V.limit);
   const modes = [['mass', T('Mass', 'Misa'), 'mass'], ['events', T('Events', 'Eventos'), 'event'], ['confession', T('Confession', 'Confesión'), 'confession'], ['adoration', T('Adoration', 'Adoración'), 'adoration']];
@@ -1190,6 +1212,7 @@ function vEvents() {
       <div class="seg mtoggle" role="group"><button type="button" data-act="view" data-v="list" aria-pressed="${V.view === 'list'}">${E(T('List', 'Lista'))}</button><button type="button" data-act="view" data-v="map" aria-pressed="${V.view === 'map'}">${E(T('Map', 'Mapa'))}</button></div></div></div>
     ${V.area ? `<div class="focus"><span>${E(T('Inside Your Drawn Area', 'Dentro de Su Área'))}</span><button type="button" data-act="unarea" aria-label="${E(T('Remove the drawn area', 'Quitar el área'))}">✕</button></div> ` : ''}${pickName() ? `<div class="focus"><span>${E(pickName())}</span><button type="button" data-act="unpick" aria-label="${E(T('Show every church again', 'Mostrar todas las iglesias'))}">✕</button></div> ` : ''}${fc && !V.pin ? `<div class="focus"><span>${E(fc)}</span><button type="button" data-act="unfocus" aria-label="${E(T('Show every church again', 'Mostrar todas las iglesias'))}">✕</button></div>` : ''}
     ${S.mode === 'mass' ? dayFlags(H.pd(startK), H.pd(endK)) : ''}
+    ${ended ? `<p class="early"><button type="button" class="lnk" data-act="early">${E(V.early ? T('Hide Earlier Events', 'Ocultar Eventos Anteriores') : `${T('Show Earlier Today', 'Mostrar Anteriores de Hoy')} (${ended})`)}</button></p>` : ''}
     <div class="cards">${shown.length ? cards(shown) : `<div class="empty">${E(T('Nothing listed for this day. Try a wider circle, another day, or more kinds of events.', 'No hay nada este día. Pruebe un círculo más amplio, otro día o más tipos de eventos.'))}</div>`}
     ${total > shown.length ? `<p style="margin-top:14px"><button type="button" class="btn ghost" data-act="more">${E(T('Show More', 'Mostrar Más'))} (${total - shown.length})</button></p>` : ''}</div>
   </div>
@@ -1420,6 +1443,15 @@ function fresh() {
   render(true);
 }
 let last = '';
+/* once a minute, move the current time line and gray what has ended, without redrawing the page */
+setInterval(() => {
+  const line = document.querySelector('.nowline'); if (!line) return;
+  const now = nowHM(), box = line.parentElement, td = Array.from(box.querySelectorAll('.card[data-today]'));
+  td.forEach(c => c.classList.toggle('past', !!c.dataset.e && c.dataset.e < now));
+  const next = td.find(c => !c.dataset.s || c.dataset.s > now);
+  if (next) { if (line.nextElementSibling !== next) box.insertBefore(line, next); } else if (td.length) td[td.length - 1].after(line);
+  line.querySelector('span').textContent = `${T('Now', 'Ahora')} · ${H.time(now)}`;
+}, 60000);
 function render(keep) {
   const r = route(), key = r.v + (r.code || '');
   if (key !== last) V.all = false;
@@ -1738,6 +1770,7 @@ document.addEventListener('click', ev => {
   else if (a === 'unarea') { V.area = null; render(true); }
   else if (a === 'zoom') { V.mv = v === 'all' ? 'all' : H.MAP.zoom(mapOpts(), v === 'in' ? 0.5 : 2) || (S.rad && S.loc && v === 'out' ? 'all' : null); render(true); }
   else if (a === 'more') { V.limit += 40; render(true); }
+  else if (a === 'early') { V.early = !V.early; render(true); }
   else if (a === 'all') { V.all = true; render(true); }
   else if (a === 'unfocus') { V.focus = ''; render(true); }
   else if (a === 'unpick') { V.fam = V.pin = V.focus = ''; V.limit = 40; render(true); }
