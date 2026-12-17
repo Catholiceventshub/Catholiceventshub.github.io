@@ -78,6 +78,7 @@ main{padding:26px 0 60px}
 .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(15,26,56,.18)}
 .diosel{display:flex;align-items:center;border-radius:9px}
 .diosel select{border:0;background:transparent;font:inherit;font-weight:600;color:var(--ink-2);min-height:38px;padding:0 8px;border-radius:9px;cursor:pointer;max-width:16em}
+.stsel select{max-width:9em}
 .diosel.on select{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(15,26,56,.18)}
 .seg i,.kind i{width:10px;height:10px;border-radius:50% 50% 2px 2px;background:var(--c);display:inline-block;flex:none}
 .lab{font:700 12.5px var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2)}
@@ -1069,7 +1070,8 @@ const allBtn = n => (n > SHORT && !V.all ? `<p style="margin-top:14px"><button t
 const KINDS = ['liturgy', 'event', 'youth', 'fellowship', 'deadline'];
 const DKEYS = Object.keys(H.DIOS);
 // the states the dioceses are in, in diocese order ("Ohio, Kentucky and Indiana"); Spanish 'y' turns to 'e' before an I sound
-const STATES = [...new Set(DKEYS.map(k => H.DIOS[k].st || 'Ohio'))];
+const stOf = k => (H.DIOS[k] && H.DIOS[k].st) || 'Ohio';
+const STATES = [...new Set(DKEYS.map(stOf))];
 const andList = (xs, w) => xs.length < 2 ? (xs[0] || '') : xs.slice(0, -1).join(', ') + ' ' + (w === 'y' && /^(I|Hi)/.test(xs[xs.length - 1]) ? 'e' : w) + ' ' + xs[xs.length - 1];
 const ICON = {
   events: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
@@ -1089,8 +1091,20 @@ const miCache = new Map();
 const miOf = it => { if (!S.loc) return null; const k = it.id + '|' + S.loc.lat + '|' + S.loc.lng; if (!miCache.has(k)) { const p = H.pos(it); miCache.set(k, p ? H.miles(S.loc.lat, S.loc.lng, p.lat, p.lng) : null); } return miCache.get(k); };
 /* the area searched: miles from the place, one diocese (picked, or the place's own), or everywhere */
 const byMiles = () => !!(S.loc && S.rad);
-const myDio = () => (byMiles() || S.scope === 'all' ? '' : S.scope && H.DIOS[S.scope] ? S.scope : S.loc ? H.dioAt(S.loc) : '');
-const inReach = it => (byMiles() ? miOf(it) != null && miOf(it) <= S.rad : !myDio() || (FAM[it.fam] && FAM[it.fam].d === myDio()));
+const mySt = () => (!byMiles() && S.scope && S.scope.startsWith('st:') && STATES.includes(S.scope.slice(3)) ? S.scope.slice(3) : '');
+const myDio = () => (byMiles() || S.scope === 'all' || mySt() ? '' : S.scope && H.DIOS[S.scope] ? S.scope : S.loc ? H.dioAt(S.loc) : '');
+/* the state shown in the State menu: the one picked, or the picked diocese's own */
+const pickSt = () => mySt() || (myDio() ? stOf(myDio()) : '');
+/* is a diocese inside the area searched, when it is a diocese, a state or everywhere */
+const inDio = d => (myDio() ? d === myDio() : mySt() ? stOf(d) === mySt() : true);
+/* State, then Diocese: All States searches everywhere, All Dioceses searches the whole state */
+const stPick = () => {
+  const st = pickSt(), miles = byMiles(), dks = st ? DKEYS.filter(k => stOf(k) === st) : DKEYS, lab = t => `<span style="position:absolute;left:-9999px">${E(t)}</span>`;
+  const sOpts = (miles ? `<option value="" selected>${E(T('State', 'Estado'))}</option>` : '') + `<option value="*"${!miles && !st ? ' selected' : ''}>${E(T('All States', 'Todos los Estados'))}</option>` + STATES.map(x => `<option value="${E(x)}"${!miles && st === x ? ' selected' : ''}>${E(x)}</option>`).join('');
+  const dOpts = (miles ? `<option value="" selected>${E(T('Diocese', 'Diócesis'))}</option>` : '') + `<option value="*"${!miles && !myDio() ? ' selected' : ''}>${E(T('All Dioceses', 'Todas las Diócesis'))}</option>` + dks.map(k => `<option value="${k}"${myDio() === k ? ' selected' : ''}>${E(PHONE() ? H.DIOS[k].short : H.dioName(k))}</option>`).join('');
+  return `<label class="diosel stsel${!miles ? ' on' : ''}">${lab(T('State', 'Estado'))}<select id="stsel">${sOpts}</select></label><label class="diosel${!miles ? ' on' : ''}">${lab(T('Diocese', 'Diócesis'))}<select id="diosel">${dOpts}</select></label>`;
+};
+const inReach = it => (byMiles() ? miOf(it) != null && miOf(it) <= S.rad : !!FAM[it.fam] && inDio(FAM[it.fam].d));
 /* a drawn area (lng/lat ring) and the visible map area, when the list follows the map */
 const inRing = (lng, lat, ring) => { let inside = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [xi, yi] = ring[i], [xj, yj] = ring[j]; if ((yi > lat) !== (yj > lat) && lng < (xj - xi) * (lat - yi) / (yj - yi) + xi) inside = !inside; } return inside; };
 const inArea = it => { if (!V.area && !(V.follow && V.bounds)) return true; const p = H.pos(it); if (!p) return false; if (V.area && !inRing(p.lng, p.lat, V.area)) return false; const b = V.follow && V.bounds; return !b || (p.lng >= b[0] && p.lat >= b[1] && p.lng <= b[2] && p.lat <= b[3]); };
@@ -1190,16 +1204,16 @@ function vEvents() {
   const strip = Array.from({ length: STRIP_DAYS }, (_, i) => { const d = H.addDays(TODAY, i), k = H.iso(d); const f = FEASTS[k], fn = f ? T(f[0], f[1]) + (f[2] ? T(', Holy Day of Obligation', ', Día de Precepto') : '') : ''; return `<button type="button" class="dayb ${V.span === 'week' && k !== V.day && k >= startK && k <= endK ? 'inwk' : ''} ${f ? 'feast' : ''} ${f && f[2] ? 'obl' : ''} ${d.getDay() === 0 ? 'sun' : ''}" data-act="day" data-v="${k}" aria-pressed="${k === V.day}" aria-label="${E(H.dLong(d) + (fn ? ', ' + fn : ''))}"${fn ? ` title="${E(fn)}"` : ''}><span>${E(i === 0 ? T('Today', 'Hoy') : H.dWk(d))}</span><b>${d.getDate()}</b><small>${counts[k] || 0}</small></button>`; }).join('');
   const dots = Object.values(CH).filter(c => c.lat).map(c => ({ id: c.id, lat: c.lat, lng: c.lng, cls: (dotSet.has(c.id) ? 'has ' : '') + (V.focus === c.id ? 'sel' : ''), big: V.focus === c.id, title: `${c.n}, ${c.town}` }));
   const fc = V.focus && CH[V.focus] ? `${CH[V.focus].n}, ${CH[V.focus].town}` : '';
-  const nCh = Object.values(CH).filter(c => c.lat && (byMiles() ? H.miles(S.loc.lat, S.loc.lng, c.lat, c.lng) <= S.rad : !myDio() || FAM[c.fam].d === myDio())).length;
+  const nCh = Object.values(CH).filter(c => c.lat && (byMiles() ? H.miles(S.loc.lat, S.loc.lng, c.lat, c.lng) <= S.rad : inDio(FAM[c.fam].d))).length;
   const nDio = new Set(Object.values(CH).filter(c => c.lat).map(c => FAM[c.fam].d)).size;
-  const whereLine = S.rad && S.loc ? E(T('within', 'a menos de')) + ' ' + S.rad + ' ' + E(T('miles', 'millas')) : myDio() ? E(T('in the', 'en la')) + ' ' + E(H.dioName(myDio())) : nDio > 1 ? E(T(`in ${nDio} dioceses in ${andList(STATES, 'and')}`, `en ${nDio} diócesis de ${andList(STATES, 'y')}`)) : E(T('in the', 'en la')) + ' ' + E(H.dioName(DKEYS[0]));
+  const whereLine = S.rad && S.loc ? E(T('within', 'a menos de')) + ' ' + S.rad + ' ' + E(T('miles', 'millas')) : myDio() ? E(T('in the', 'en la')) + ' ' + E(H.dioName(myDio())) : mySt() ? (n => E(n === 1 ? T(`in the ${H.dioName(DKEYS.find(k => stOf(k) === mySt()))}`, `en la ${H.dioName(DKEYS.find(k => stOf(k) === mySt()))}`) : T(`in ${n} dioceses in ${mySt()}`, `en ${n} diócesis de ${mySt()}`)))(DKEYS.filter(k => stOf(k) === mySt()).length) : nDio > 1 ? E(T(`in ${nDio} dioceses in ${andList(STATES, 'and')}`, `en ${nDio} diócesis de ${andList(STATES, 'y')}`)) : E(T('in the', 'en la')) + ' ' + E(H.dioName(DKEYS[0]));
   const what = GM.next.what = { events: T('events', 'eventos'), mass: T('Masses', 'Misas'), confession: T('confession times', 'confesiones'), adoration: T('adoration times', 'adoraciones') }[S.mode];
   return `<section class="finder">
     <h1>${pickName() ? `${E(T('What\'s Happening at', 'Qué Pasa en'))} <em>${E(pickName())}</em>` : S.loc ? `${E(T('What\'s Happening Near', 'Qué Pasa Cerca de'))} <em>${E(locShort())}</em>` : E(T('What\'s Happening at the Parishes', 'Qué Pasa en las Parroquias'))}</h1>
     <p class="sub">${V.fam ? `${FAM[V.fam].ch.length} ${E(FAM[V.fam].ch.length === 1 ? T('church', 'iglesia') : T('churches', 'iglesias'))}` : V.pin ? `${E(CH[V.pin].a || CH[V.pin].town)} · ${E(FAM[CH[V.pin].fam].name)}` : `${nCh} ${E(T('churches', 'iglesias'))} ${whereLine}.`}</p>
     ${pickFam() ? `<div class="frow pacts"><button type="button" class="btn sm" data-act="sub" data-code="${E(pickFam().code)}">${E(T('Subscribe on My Phone', 'Suscribirme en Mi Teléfono'))}</button>${followBtn(pickFam().code)}<a class="btn sm ghost" href="${famHref(pickFam())}">${E(T('Parish Page', 'Página de la Parroquia'))}</a></div>` : ''}
     <div class="frow"><div class="locf">${ICON.pin}<label for="loc" style="position:absolute;left:-9999px">${E(T('Zip Code, Town, Parish or Family', 'Código Postal, Ciudad, Parroquia o Familia'))}</label><input id="loc" type="search" autocomplete="off" value="${E(S.loc ? S.loc.label : '')}" placeholder="${E(T('Zip, town, parish or family', 'Código, ciudad, parroquia o familia'))}"><div class="hits" id="lhits"></div></div>
-      <div class="seg radseg" role="group" aria-label="${E(T('Area', 'Área'))}">${S.loc ? [5, 10, 25].map(r => `<button type="button" data-act="rad" data-v="${r}" aria-pressed="${byMiles() && S.rad === r}">${r} mi</button>`).join('') : ''}${DKEYS.length > 1 ? `<label class="diosel${myDio() ? ' on' : ''}"><span style="position:absolute;left:-9999px">${E(T('Diocese', 'Diócesis'))}</span><select id="diosel">${myDio() ? '' : `<option value="" selected>${E(T('One Diocese', 'Una Diócesis'))}</option>`}${DKEYS.map(k => `<option value="${k}"${myDio() === k ? ' selected' : ''}>${E(PHONE() ? H.DIOS[k].short : H.dioName(k))}</option>`).join('')}</select></label><button type="button" data-act="every" aria-pressed="${!byMiles() && !myDio()}">${E(PHONE() ? T('All', 'Todas') : T('Everywhere', 'Todas'))}</button>` : `<button type="button" data-act="rad" data-v="0" aria-pressed="${!byMiles()}">${E(T('Entire Diocese', 'Toda la Diócesis'))}</button>`}</div>
+      <div class="seg radseg" role="group" aria-label="${E(T('Area', 'Área'))}">${S.loc ? [5, 10, 25].map(r => `<button type="button" data-act="rad" data-v="${r}" aria-pressed="${byMiles() && S.rad === r}">${r} mi</button>`).join('') : ''}${STATES.length > 1 ? stPick() : DKEYS.length > 1 ? `<label class="diosel${myDio() ? ' on' : ''}"><span style="position:absolute;left:-9999px">${E(T('Diocese', 'Diócesis'))}</span><select id="diosel">${myDio() ? '' : `<option value="" selected>${E(T('One Diocese', 'Una Diócesis'))}</option>`}${DKEYS.map(k => `<option value="${k}"${myDio() === k ? ' selected' : ''}>${E(PHONE() ? H.DIOS[k].short : H.dioName(k))}</option>`).join('')}</select></label><button type="button" data-act="every" aria-pressed="${!byMiles() && !myDio()}">${E(PHONE() ? T('All', 'Todas') : T('Everywhere', 'Todas'))}</button>` : `<button type="button" data-act="rad" data-v="0" aria-pressed="${!byMiles()}">${E(T('Entire Diocese', 'Toda la Diócesis'))}</button>`}</div>
       ${navigator.geolocation ? `<button type="button" class="btn ghost sm geo" data-act="geo" aria-label="${E(T('Use My Location', 'Usar Mi Ubicación'))}">${ICON.loc}<span>${E(T('Use My Location', 'Usar Mi Ubicación'))}</span></button>` : ''}</div>
     <div class="frow"><span class="lab wide">${E(T('Looking For', 'Busco'))}</span><div class="seg slide" role="group" aria-label="${E(T('Looking for', 'Busco'))}">${modes.map(([k, l, c]) => `<button type="button" class="c-${c}" data-act="mode" data-v="${k}" aria-pressed="${S.mode === k}"><i></i>${E(l)}</button>`).join('')}</div></div>
     ${S.mode === 'events' ? `<div class="frow"><div class="chips slide" role="group" aria-label="${E(T('Kinds of events', 'Tipos de eventos'))}">${KINDS.map(k => `<button type="button" class="chip c-${k}" data-act="cat" data-v="${k}" aria-pressed="${S.cats.includes(k)}"><i></i>${E(H.catName(k))}</button>`).join('')}</div></div>` : ''}
@@ -1427,6 +1441,7 @@ function noteNeed() {
     H.DIR.fams.forEach(f => { if ((f.lat && near(f.lat, f.lng)) || f.ch.some(c => c.lat && near(c.lat, c.lng))) set.add(f.d); });
     d = [...set].filter(Boolean).sort();
   } else if (myDio()) d = [myDio()];
+  else if (mySt()) d = DKEYS.filter(k => stOf(k) === mySt());
   const n = d && d.length ? { k, d } : null;
   if (JSON.stringify(n) === JSON.stringify(S.need || null)) return;
   if (n) S.need = n; else delete S.need;
@@ -1537,7 +1552,7 @@ const poly = ring => ({ type: 'Feature', properties: {}, geometry: { type: 'Poly
 const ringBounds = ring => ring.reduce((b, [x, y]) => [Math.min(b[0], x), Math.min(b[1], y), Math.max(b[2], x), Math.max(b[3], y)], [180, 90, -180, -90]);
 const ALLB = H.DIR.box;   /* the corners of every church on the site, from the build */
 /* a church outside the area searched: its dot is faded and its group shows no number */
-const outside = c => (byMiles() ? H.miles(S.loc.lat, S.loc.lng, c.lat, c.lng) > S.rad : !!myDio() && FAM[c.fam].d !== myDio());
+const outside = c => (byMiles() ? H.miles(S.loc.lat, S.loc.lng, c.lat, c.lng) > S.rad : !inDio(FAM[c.fam].d));
 function mapData() {
   const pc = GM.next.perCh, foc = V.focus;
   const ch = fc(Object.values(CH).filter(c => c.lat).map(c => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [c.lng, c.lat] }, properties: { id: c.id, n: c.n, town: c.town, cnt: pc[c.id] || 0, has: pc[c.id] ? 1 : 0, sel: foc === c.id ? 1 : 0, out: !V.fam && !V.pin && outside(c) ? 1 : 0 } })));
@@ -1625,7 +1640,7 @@ function addLayers() {
       const cam = m.cameraForBounds(x.b, { padding: { top: 60, bottom: 30, left: 30, right: 30 } });
       if (GM.pop) GM.pop.remove();
       /* a faded dot is outside the area searched: tapping it searches that diocese instead */
-      if (g.properties.out && x.lvl === 'dio') { const dk = FAM[x.ch[0].fam].d; V.fam = V.pin = ''; S.rad = 0; S.scope = dk; V.area = null; V.focus = ''; V.limit = 40; H.save(); render(true); return; }
+      if (g.properties.out) { const dk = FAM[x.ch[0].fam].d; V.fam = V.pin = ''; S.rad = 0; S.scope = x.lvl === 'dio' ? dk : 'st:' + stOf(dk); V.area = null; V.focus = ''; V.limit = 40; H.save(); render(true); return; }
       m.easeTo({ center: cam.center, zoom: Math.min(13, Math.max(cam.zoom, (x.lvl === 'st' ? GM.zSt : GM.zCh) + 0.1)), duration: 500 }, { originalEvent: e.originalEvent });
       return;
     }
@@ -1662,11 +1677,11 @@ function syncMap() {
   const dotc = getComputedStyle(document.querySelector('.maphold')).getPropertyValue('--dotc').trim();
   if (dotc) { ['s', 'm'].forEach(k => m.setPaintProperty('ch-has-' + k, 'circle-color', dotc)); ['dio', 'st'].forEach(l => m.setPaintProperty('grp-' + l, 'circle-color', ['case', ['==', ['get', 'has'], 1], dotc, '#fff'])); }
   /* move the camera only when the search place, distance or drawn area changes */
-  const pk = V.fam || V.pin, dk = !pk && myDio(), key = pk ? 'p' + pk : S.loc && S.rad ? `${S.loc.lat},${S.loc.lng},${S.rad}` : dk ? 'dio:' + dk : '', ak = V.area ? JSON.stringify(V.area[0]) + V.area.length : '';
+  const pk = V.fam || V.pin, dk = !pk && (myDio() ? 'dio:' + myDio() : mySt() ? 'st:' + mySt() : ''), key = pk ? 'p' + pk : S.loc && S.rad ? `${S.loc.lat},${S.loc.lng},${S.rad}` : dk || '', ak = V.area ? JSON.stringify(V.area[0]) + V.area.length : '';
   const pad = { top: 60, bottom: 30, left: 30, right: 30 };
   if (ak && ak !== GM.areaKey) m.fitBounds(ringBounds(V.area), { padding: pad, duration: 500 });
   else if (key !== GM.key && pk) { const cs = (V.fam ? FAM[V.fam].ch : [CH[V.pin]]).filter(c => c.lat); m.fitBounds(ringBounds(cs.flatMap(c => ringCircle(c.lng, c.lat, 2))), { padding: pad, maxZoom: 13, duration: 500 }); }
-  else if (key !== GM.key && dk && GROUPS.some(x => x.id === 'dio:' + dk)) m.fitBounds(GROUPS.find(x => x.id === 'dio:' + dk).b, { padding: pad, duration: 500 });
+  else if (key !== GM.key && dk && GROUPS.some(x => x.id === dk)) m.fitBounds(GROUPS.find(x => x.id === dk).b, { padding: pad, duration: 500 });
   else if (key !== GM.key && key) m.fitBounds(ringBounds(ringCircle(S.loc.lng, S.loc.lat, S.rad)), { padding: pad, duration: 500 });
   else if (key !== GM.key || !GM.fitted) m.fitBounds(ALLB, { padding: pad, duration: GM.fitted ? 500 : 0 });
   GM.key = key; GM.areaKey = ak; GM.fitted = true;
@@ -1799,7 +1814,7 @@ document.addEventListener('keydown', ev => {
   if (ev.key === 'Enter' && ev.target.id === 'cq') { ev.preventDefault(); const h = document.querySelector('#chits [data-cpick]'); if (h) h.click(); }
   if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches && ev.target.matches('[data-dot]')) { ev.preventDefault(); ev.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
 });
-document.addEventListener('change', ev => { if (ev.target.id === 'diosel' && ev.target.value) { V.fam = V.pin = ''; S.rad = 0; S.scope = ev.target.value; V.mv = null; V.area = null; V.focus = ''; V.limit = 40; H.save(); render(true); return; } if (ev.target.id === 'loc' && ev.target.value.trim()) { const t = ev.target.value; H.whenAll(() => { if (H.resolveLoc(t, 'loose')) setLoc(t); }); } });
+document.addEventListener('change', ev => { if (ev.target.id === 'stsel' && ev.target.value) { V.fam = V.pin = ''; S.rad = 0; S.scope = ev.target.value === '*' ? 'all' : 'st:' + ev.target.value; V.mv = null; V.area = null; V.focus = ''; V.limit = 40; H.save(); render(true); return; } if (ev.target.id === 'diosel' && ev.target.value) { V.fam = V.pin = ''; S.rad = 0; S.scope = ev.target.value !== '*' ? ev.target.value : pickSt() && STATES.length > 1 ? 'st:' + pickSt() : 'all'; V.mv = null; V.area = null; V.focus = ''; V.limit = 40; H.save(); render(true); return; } if (ev.target.id === 'loc' && ev.target.value.trim()) { const t = ev.target.value; H.whenAll(() => { if (H.resolveLoc(t, 'loose')) setLoc(t); }); } });
 document.addEventListener('mousedown', ev => { if (ev.target.closest('#lhits')) ev.preventDefault(); });
 document.addEventListener('click', ev => { const box = $('#lhits'); if (box && !ev.target.closest('.locf')) box.classList.remove('on'); const ch = $('#chits'); if (ch && !ev.target.closest('.addp')) ch.classList.remove('on'); });
 document.addEventListener('input', ev => {
