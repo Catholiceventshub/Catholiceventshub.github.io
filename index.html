@@ -1122,7 +1122,8 @@ const atCh = (it, id) => it.ch === id || (!it.ch && FAM[it.fam] && FAM[it.fam].c
 /* "Reconciliation and Adoration" has one kind (confession or adoration) but belongs in both lists */
 const TITLE_KIND = { adoration: /\b(adoration|adoraci[oó]n|exposition|holy hour)\b/i, confession: /\b(confessions?|reconciliation|confesi[oó]n(es)?|reconciliaci[oó]n|penance)\b/i };
 const inKind = (it, k) => it.c === k || (!!TITLE_KIND[k] && it.c !== 'mass' && TITLE_KIND[k].test(it.t || ''));
-const want = it => (S.mode === 'events' ? S.cats.includes(it.c) : S.mode === 'mass' ? H.isMass(it) : inKind(it, S.mode));
+/* a Mass printed for one date (Christmas, holy days) is listed under Mass only, not under Events' Liturgy and Prayer */
+const want = it => (S.mode === 'events' ? S.cats.includes(it.c) && !H.isMass(it) : S.mode === 'mass' ? H.isMass(it) : inKind(it, S.mode));
 
 function arch(it) {
   const t = it.s ? H.time(it.s).split(' ') : null;
