@@ -18,5 +18,21 @@
 <h2>Events</h2><div class="box"><p>This family&#x27;s bulletin is posted in a ParishesOnline viewer this site can&#x27;t read yet.</p><p>Times and events will show here once this site can read the bulletin.</p><p class="fix"><a href="../../?about=Ss.%20Francis%20and%20John%2C%20Georgetown%2C%20Kentucky#feedback">Suggest a Correction or Send Feedback</a></p></div>
 </main>
 <footer><p>Unofficial. Not affiliated with any diocese or parish. Times come from the parish bulletin; check the bulletin before you go.</p></footer>
-<script>(function(){var d=new Date(),t=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);document.querySelectorAll('[data-end]').forEach(function(e){if(e.getAttribute('data-end')<t)e.hidden=true})})()</script>
+<script>(function(){var d=new Date(),t=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);document.querySelectorAll('[data-end]').forEach(function(e){if(e.getAttribute('data-end')<t)e.hidden=true})})()</script><script>window.goatcounter={no_onload:true};(function(){
+var g=function(){return window.goatcounter&&window.goatcounter.count?window.goatcounter:null};
+function n(p,t,e){var c=g();if(c)c.count({path:p,title:(t||'').replace(/\s+/g,' ').trim().slice(0,100),event:!!e})}
+function v(){n(location.pathname+(location.hash&&location.hash!=='#'?location.hash:''),document.title)}
+window.addEventListener('load',v);window.addEventListener('hashchange',v);
+function box(a){var d=a.closest('.h-dlg-in'),s=d&&d.querySelector('.h-ev strong');return s?s.textContent:''}
+function kind(a){var h=a.getAttribute('href')||'';
+if(a.getAttribute('data-h')==='ics')return['add-to-calendar-apple-outlook',box(a)];
+if(/^webcal:/i.test(h))return['subscribe-iphone',box(a)];
+if(/calendar\.google\.com/.test(h))return /[?&]cid=/.test(h)?['subscribe-google',box(a)]:['add-to-calendar-google',box(a)];
+if(a.hasAttribute('data-copy'))return['subscribe-copy-link',box(a)];
+if(/\.ics(\?|$)/i.test(h))return['subscribe-feed-link',a.textContent];
+if(/^https?:/i.test(h)&&a.hostname!==location.hostname)return['out-'+a.hostname.replace(/^www\./,''),a.textContent];
+return null}
+document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a,button');var k=a&&kind(a);if(k)n(k[0],k[1],1)},true);
+document.addEventListener('submit',function(ev){var f=ev.target,i=f.querySelector&&f.querySelector('[name="form-name"]');n('form-'+(i&&i.value||f.getAttribute('name')||'other'),'',1)},true);
+})();</script><script data-goatcounter="https://catholiceventshub.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>
