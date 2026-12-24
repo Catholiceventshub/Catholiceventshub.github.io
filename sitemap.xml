@@ -3,6 +3,7 @@
   <url><loc>https://catholiceventshub.github.io/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/all-saints-bridgeport/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/all-saints-cannelburg/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/all-saints-cincinnati/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/all-saints-hammond/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/all-saints-rossford/</loc></url>
@@ -17,9 +18,11 @@
   <url><loc>https://catholiceventshub.github.io/church/basilica-of-st-joseph-proto-cathedral-bardstown/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/basilica-of-st-mary-of-the-assumption-lancaster/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/basilica-of-the-co-cathedral-of-the-sacred-heart-charleston/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/blessed-sacrament-albion/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/blessed-sacrament-oakland-city/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/blessed-sacrament-south-charleston/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/blessed-sacrament-wintersville/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/blessed-trinity-cleveland/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/cathedral-basilica-of-st-peter-in-chains-cincinnati/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/cathedral-basilica-of-the-assumption-covington/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/cathedral-of-christ-the-king-lexington/</loc></url>
@@ -34,6 +37,7 @@
   <url><loc>https://catholiceventshub.github.io/church/christ-the-king-toledo/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/christ-the-king-university-parish-athens/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/church-of-the-annunciation-paris/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/church-of-the-ascension-johnstown/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/church-of-the-ascension-louisville/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/church-of-the-blessed-sacrament-newark/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/church-of-the-blessed-sacrament-west-lafayette/</loc></url>
@@ -61,6 +65,7 @@
   <url><loc>https://catholiceventshub.github.io/church/holy-angels-dayton/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/holy-angels-sandusky/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/holy-angels-sidney/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/holy-cross-columbus/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/holy-cross-dayton/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/holy-cross-glouster/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/holy-cross-immaculata-cincinnati/</loc></url>
@@ -72,10 +77,13 @@
   <url><loc>https://catholiceventshub.github.io/church/holy-family-frenchtown/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/holy-family-gas-city/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/holy-family-middletown/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/holy-family-new-cleveland-ottawa/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/holy-family-north-baltimore/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/holy-family-parish-brewster-and-navarre/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/holy-family-parma/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/holy-family-richmond/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/holy-family-richwood/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/holy-family-stow/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/holy-name-cincinnati/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/holy-name-cleveland/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/holy-name-louisville/</loc></url>
@@ -88,6 +96,7 @@
   <url><loc>https://catholiceventshub.github.io/church/holy-redeemer-spencer/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/holy-rosary-cleveland/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/holy-rosary-evansville/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/holy-rosary-indianapolis/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/holy-rosary-st-marys/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/holy-spirit-bowling-green/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/holy-spirit-newport/</loc></url>
@@ -99,6 +108,8 @@
   <url><loc>https://catholiceventshub.github.io/church/holy-trinity-bucyrus/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/holy-trinity-coldwater/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/holy-trinity-dayton/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/holy-trinity-edinburgh/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/holy-trinity-jackson/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/holy-trinity-nitro/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/holy-trinity-norwood/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/holy-trinity-parish-east-liverpool/</loc></url>
@@ -119,6 +130,7 @@
   <url><loc>https://catholiceventshub.github.io/church/immaculate-conception-new-cumberland/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/immaculate-conception-new-haven/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/immaculate-conception-north-lewisburg/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/immaculate-conception-ottoville/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/immaculate-conception-port-clinton/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/immaculate-conception-toledo/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/immaculate-conception-willoughby/</loc></url>
@@ -127,11 +139,14 @@
   <url><loc>https://catholiceventshub.github.io/church/immaculate-heart-of-mary-cuyahoga-falls/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/immaculate-heart-of-mary-indianapolis/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/immaculate-heart-of-mary-louisville/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/immaculate-heart-of-the-blessed-virgin-mary-formerly-st-john-xxiii-canal-winchester/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/immaculate-parish-of-the-immaculate-owensboro/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/incarnation-centerville/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/little-flower-toledo/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/mahoning-river-catholic-pastorate-newton-falls/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/mary-help-of-christians-fairborn/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/mary-help-of-christians-fort-recovery/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/mary-queen-of-peace-cleveland/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/mary-queen-of-peace-danville/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/mary-queen-of-the-holy-rosary-lexington/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/mater-dolorosa-paden-city/</loc></url>
@@ -140,12 +155,14 @@
   <url><loc>https://catholiceventshub.github.io/church/most-sorrowful-mother-of-god-vevay/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/mother-of-christ-cincinnati/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/mother-of-god-covington/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/mother-of-good-counsel-hazard/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/mother-of-sorrows-peninsula/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/nativity-of-blessed-virgin-mary-lorain/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/nativity-of-blessed-virgin-mary-south-amherst/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/nativity-of-our-lord-pleasant-ridge/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/nativity-of-our-savior-portage/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/nativity-of-the-blessed-virgin-mary-cassella/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/nativity-of-the-lord-jesus-akron/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/north-campus-merrillville/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/old-st-marys-cincinnati/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/oratory-of-ss-philomena-and-cecilia-brookville/</loc></url>
@@ -170,9 +187,11 @@
   <url><loc>https://catholiceventshub.github.io/church/our-lady-of-lourdes-owensboro/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/our-lady-of-lourdes-park-hills/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/our-lady-of-lourdes-wintersville/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/our-lady-of-mercy-carrollton/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/our-lady-of-mercy-fayette/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/our-lady-of-mercy-lowell/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/our-lady-of-mount-carmel-and-st-anthony-of-padua-parish-youngstown/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/our-lady-of-mount-carmel-carmel/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/our-lady-of-mount-carmel-wickliffe/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/our-lady-of-peace-cleveland/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/our-lady-of-peace-columbus/</loc></url>
@@ -183,8 +202,10 @@
   <url><loc>https://catholiceventshub.github.io/church/our-lady-of-sorrows-monroe/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/our-lady-of-the-hills-elkview/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/our-lady-of-the-holy-rosary-parish-lowellville/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/our-lady-of-the-lake-euclid/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/our-lady-of-the-rosary-dayton/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/our-lady-of-the-rosary-greenhills/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/our-lady-of-the-springs-french-lick/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/our-lady-of-the-valley-reading/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/our-lady-of-victory-delhi-township/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/our-lady-of-victory-tallmadge/</loc></url>
@@ -203,13 +224,17 @@
   <url><loc>https://catholiceventshub.github.io/church/queen-of-heaven-uniontown/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/queen-of-martyrs-dayton/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/queen-of-peace-hamilton/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/queen-of-the-holy-rosary-parish-vienna/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/regina-coeli-parish-alliance/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/regina-coeli-toledo/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/resurrection-dawson-springs/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/resurrection-lexington/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/resurrection-of-our-lord-cincinnati/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/resurrection-of-our-lord-solon/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/risen-lord-mission-maysel/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/rosary-chapel-paducah/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/sacred-heart-bluefield/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/sacred-heart-chapel-lorain/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/sacred-heart-chester/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/sacred-heart-cincinnati/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/sacred-heart-columbus/</loc></url>
@@ -220,6 +245,7 @@
   <url><loc>https://catholiceventshub.github.io/church/sacred-heart-hickman/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/sacred-heart-hopedale/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/sacred-heart-huntington/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/sacred-heart-laporte/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/sacred-heart-mission-point-pleasant/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/sacred-heart-mission-salem/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/sacred-heart-new-carlisle/</loc></url>
@@ -227,7 +253,9 @@
   <url><loc>https://catholiceventshub.github.io/church/sacred-heart-oberlin/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/sacred-heart-of-jesus-cicero-cicero/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/sacred-heart-of-jesus-mccartyville/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/sacred-heart-of-jesus-new-bavaria/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/sacred-heart-of-jesus-south-euclid/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/sacred-heart-of-jesus-wadsworth/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/sacred-heart-pomeroy/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/sacred-heart-princeton/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/sacred-heart-russellville/</loc></url>
@@ -236,13 +264,19 @@
   <url><loc>https://catholiceventshub.github.io/church/sacred-heart-warsaw/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/sacred-heart-waverly/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/sacred-heart-williamson/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/sacred-hearts-cardington/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/sagrada-familia-cleveland/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/sorrowful-mother-shrine-bellevue/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/ss-cosmas-and-damian-twinsburg/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/ss-peter-and-paul-doylestown/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/ss-peter-and-paul-garfield-heights/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/ss-peter-and-paul-huntington/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/ss-philip-and-james-parish-canal-fulton/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/ss-robert-and-william-euclid/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-adalbert-berea/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-agatha-upper-arlington/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-agnes-charleston/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-agnes-columbus/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-agnes-fort-wright/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-agnes-in-elyria-elyria/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-agnes-mingo-junction/</loc></url>
@@ -254,20 +288,25 @@
   <url><loc>https://catholiceventshub.github.io/church/st-albert-the-great-louisville/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-albert-the-great-north-royalton/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-aloysius-carthagena/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-aloysius-columbus/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-aloysius-gonzaga-cincinnati/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-aloysius-on-the-ohio-cincinnati/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-aloysius-shandon/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-aloysius-shepherdsville/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-aloysius-st-agatha-cleveland/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-alphonsus-liguori-peru-norwalk/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-alphonsus-liguori-zionsville/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-alphonsus-saint-joseph/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-alphonsus-wheeling/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-ambrose-brunswick/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-ambrose-little-hocking/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-ambrose-parish-garrettsville/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-andrew-harrodsburg/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-andrew-kim-cleveland/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-andrew-milford/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-andrew-richmond/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-andrew-upper-arlington/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-angela-merici-fairview-park/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-angela-merici-fayetteville/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-ann-chesapeake/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-ann-church-and-shrine-lafayette/</loc></url>
@@ -277,11 +316,14 @@
   <url><loc>https://catholiceventshub.github.io/church/st-ann-hamilton/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-ann-indianapolis/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-ann-manchester/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-ann-mission-covington/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-ann-morganfield/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-ann-of-the-dunes-beverly-shores/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-ann-parish-sebring/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-ann-shinnston/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-ann-williamsburg/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-anne-monterey/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-anne-new-castle/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-anne-webster-springs/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-anselm-chesterland/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-anthony-browns-valley-utica/</loc></url>
@@ -291,7 +333,10 @@
   <url><loc>https://catholiceventshub.github.io/church/st-anthony-fairmont/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-anthony-follansbee/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-anthony-of-padua-akron/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-anthony-of-padua-angola/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-anthony-of-padua-columbus-grove/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-anthony-of-padua-fairport-harbor/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-anthony-of-padua-lorain/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-anthony-of-padua-morris/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-anthony-of-padua-parma/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-anthony-peonia/</loc></url>
@@ -301,8 +346,10 @@
   <url><loc>https://catholiceventshub.github.io/church/st-anthony-the-abbot-st-anthony-hardinsburg/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-antoninus-cincinnati/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-athanasius-louisville/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-augusta-lake-village/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-augustine-barberton/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-augustine-clarkson/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-augustine-cleveland/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-augustine-covington/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-augustine-germantown/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-augustine-grafton/</loc></url>
@@ -310,6 +357,7 @@
   <url><loc>https://catholiceventshub.github.io/church/st-augustine-minster/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-augustine-napoleon/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-augustine-waynesville/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-barnabas-northfield/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-bartholomew-cincinnati/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-bartholomew-louisville/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-bartholomew-middleburg-heights/</loc></url>
@@ -352,6 +400,8 @@
   <url><loc>https://catholiceventshub.github.io/church/st-casimir-cleveland/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-caspar-wauseon/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-catharine-of-siena-cincinnati/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-catharine-of-siena-columbus-bexley/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-catherine-of-siena-ft-thomas/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-catherine-of-siena-ronceverte/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-catherine-of-siena-st-john-the-evangelist-enochsburg-greensburg/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-catherine-of-siena-toledo/</loc></url>
@@ -360,6 +410,7 @@
   <url><loc>https://catholiceventshub.github.io/church/st-cecilia-independence/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-charles-borromeo-bloomington/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-charles-borromeo-flemingsburg/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-charles-borromeo-fort-wayne/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-charles-borromeo-kettering/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-charles-borromeo-lima/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-charles-borromeo-milan/</loc></url>
@@ -376,8 +427,10 @@
   <url><loc>https://catholiceventshub.github.io/church/st-clement-toledo/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-colman-cleveland/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-colman-of-cloyne-washington-court-house/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-columba-cathedral-parish-youngstown/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-columba-lewisport/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-columban-loveland/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-columbkille-parma/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-columbkille-wilmington/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-cyprian-perry/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-denis-versailles/</loc></url>
@@ -386,11 +439,13 @@
   <url><loc>https://catholiceventshub.github.io/church/st-dominic-delhi-township/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-dominic-parish-youngstown/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-edward-ashland/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-edward-cynthiana/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-edward-fulton/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-edward-louisville/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-edward-the-confessor-granville/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-edward-the-confessor-mission-terra-alta/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-elizabeth-ann-seton-fort-wayne/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-elizabeth-ann-seton-franklin/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-elizabeth-ann-seton-lexington/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-elizabeth-ann-seton-milford/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-elizabeth-ann-seton-pickerington/</loc></url>
@@ -409,6 +464,7 @@
   <url><loc>https://catholiceventshub.github.io/church/st-francis-de-sales-beckley/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-francis-de-sales-cincinnati/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-francis-de-sales-lebanon/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-francis-de-sales-newark/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-francis-de-sales-paducah/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-francis-of-assisi-centerville/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-francis-of-assisi-columbus/</loc></url>
@@ -417,6 +473,7 @@
   <url><loc>https://catholiceventshub.github.io/church/st-francis-of-assisi-logan/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-francis-of-assisi-st-albans/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-francis-of-assisi-toronto/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-francis-xavier-attica/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-francis-xavier-cincinnati/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-francis-xavier-lake-station/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-francis-xavier-malvern/</loc></url>
@@ -430,6 +487,7 @@
   <url><loc>https://catholiceventshub.github.io/church/st-gabriel-minerva/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-gabriel-the-archangel-indianapolis/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-gaspar-del-bufalo-bellevue/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-gaspar-del-bufalo-rome-city/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-george-georgetown/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-george-parish-salem/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-gerard-lima/</loc></url>
@@ -443,11 +501,14 @@
   <url><loc>https://catholiceventshub.github.io/church/st-henry-dayton/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-henry-elsmere/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-henry-st-henry/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-hilary-fairlawn/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-hyacinth-toledo/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-ignatius-martyr-louisville/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-ignatius-of-antioch-cleveland/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-ignatius-of-loyola-monfort-heights/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-ignatius-oregon/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-isidore-delaware-bend-defiance/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-isidore-marysdale-defiance/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-james-brooksville/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-james-elizabethtown/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-james-mcconnelsville/</loc></url>
@@ -461,9 +522,12 @@
   <url><loc>https://catholiceventshub.github.io/church/st-jerome-walbridge/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-joan-of-arc-kokomo/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-joan-of-arc-parish-streetsboro/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-joan-of-arc-powell/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-john-bellaire/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-john-benwood/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-john-bosco-churubusco/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-john-bosco-parma-heights/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-john-cantius-cleveland/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-john-fisher-newtown/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-john-fisher-richmond/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-john-fryburg/</loc></url>
@@ -471,10 +535,12 @@
   <url><loc>https://catholiceventshub.github.io/church/st-john-neumann-cincinnati/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-john-neumann-marlinton/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-john-neumann-parish-mogadore/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-john-neumann-sunbury/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-john-of-the-cross-euclid/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-john-paul-ii-louisville/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-john-paul-ii-sellersburg/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-john-the-baptist-akron/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-john-the-baptist-churchtown-marietta/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-john-the-baptist-dry-ridge/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-john-the-baptist-glandorf/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-john-the-baptist-harrison/</loc></url>
@@ -486,20 +552,26 @@
   <url><loc>https://catholiceventshub.github.io/church/st-john-the-baptist-tipton/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-john-the-baptist-toledo/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-john-the-evangelist-carrollton/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-john-the-evangelist-covington/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-john-the-evangelist-deer-park/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-john-the-evangelist-defiance/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-john-the-evangelist-delphos/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-john-the-evangelist-hartford-city/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-john-the-evangelist-logan/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-john-the-evangelist-loogootee/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-john-the-evangelist-new-paris/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-john-the-evangelist-paducah/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-john-the-evangelist-summersville/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-john-the-evangelist-wellsburg/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-john-the-evangelist-west-chester/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-john-vianney-louisville/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-john-vianney-mentor/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-john-xxiii-perrysburg/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-joseph-amsterdam/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-joseph-avon-lake/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-joseph-bluffton/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-joseph-bowling-green/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-joseph-cathedral-columbus/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-joseph-circleville/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-joseph-crescent-springs/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-joseph-crestline/</loc></url>
@@ -509,13 +581,17 @@
   <url><loc>https://catholiceventshub.github.io/church/st-joseph-dyer/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-joseph-egypt/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-joseph-elwood/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-joseph-evansville-evv-25/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-joseph-fort-jennings/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-joseph-fremont/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-joseph-galion/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-joseph-garrett/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-joseph-hamilton/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-joseph-hammond/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-joseph-holy-family-parish-church-laporte/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-joseph-indianapolis/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-joseph-ironton/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-joseph-lagrange/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-joseph-leitchfield/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-joseph-mayfield/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-joseph-mishawaka/</loc></url>
@@ -523,12 +599,14 @@
   <url><loc>https://catholiceventshub.github.io/church/st-joseph-north-bend/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-joseph-parish-alliance/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-joseph-parish-mantua/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-joseph-plain-city/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-joseph-plymouth/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-joseph-princeton/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-joseph-roanoke/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-joseph-somerset/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-joseph-springfield/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-joseph-st-joseph/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-joseph-strongsville/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-joseph-sugar-grove/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-joseph-sylvania/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-joseph-the-worker-gary/</loc></url>
@@ -538,9 +616,11 @@
   <url><loc>https://catholiceventshub.github.io/church/st-joseph-toledo/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-joseph-toronto/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-joseph-wapakoneta/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-joseph-winchester/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-jude-bridgetown/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-jude-clinton/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-jude-glen-dale/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-jude-in-elyria-elyria/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-julie-billiart-hamilton/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-julie-billiart-north-ridgeville/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-justin-martyr-eastlake/</loc></url>
@@ -552,9 +632,11 @@
   <url><loc>https://catholiceventshub.github.io/church/st-lawrence-rhine/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-leo-murray/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-leo-the-great-cincinnati/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-leo-the-great-cleveland/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-leo-the-great-oratory-columbus/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-leo-versailles/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-louis-batesville/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-louis-custar/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-louis-gallipolis/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-louis-north-star/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-louis-owensville/</loc></url>
@@ -572,6 +654,7 @@
   <url><loc>https://catholiceventshub.github.io/church/st-mark-tell-city/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-mark-the-evangelist-mission-bartow/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-martha-louisville/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-martin-de-porres-toledo/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-martin-of-tours-cheviot/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-martin-of-tours-mission-lacrosse/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-mary-alexandria-alexandria/</loc></url>
@@ -585,16 +668,23 @@
   <url><loc>https://catholiceventshub.github.io/church/st-mary-chardon/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-mary-chillicothe/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-mary-clyde/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-mary-columbus-german-village/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-mary-crown-point/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-mary-dayton/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-mary-delaware/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-mary-dunkirk/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-mary-edgerton/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-mary-franklin/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-mary-greensburg/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-mary-greenville/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-mary-griffith/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-mary-hudson/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-mary-hyde-park/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-mary-leipsic/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-mary-magdalene-columbus/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-mary-magdalene-parish-youngstown/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-mary-magdalene-sorgho/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-mary-marion/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-mary-millersville-helena/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-mary-nashport-diocese-says-mattingly-settlement/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-mary-of-the-annunciation-portsmouth/</loc></url>
@@ -613,12 +703,15 @@
   <url><loc>https://catholiceventshub.github.io/church/st-mary-oxford/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-mary-painesville/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-mary-perryville/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-mary-petersburg/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-mary-philothea/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-mary-piqua/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-mary-queen-of-heaven-madison/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-mary-richmond/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-mary-sandusky/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-mary-shadyside/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-mary-st-clairsville/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-mary-sts-mary-and-john-parish-evansville/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-mary-union-city/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-mary-urbana/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-mary-wakeman/</loc></url>
@@ -635,13 +728,17 @@
   <url><loc>https://catholiceventshub.github.io/church/st-michael-fort-loramie/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-michael-gibsonburg/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-michael-hicksville/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-michael-independence/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-michael-kalida/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-michael-mechanicsburg/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-michael-mount-orab/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-michael-paintsville/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-michael-parish-canfield/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-michael-plymouth/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-michael-ripley/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-michael-sebree/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-michael-sharonville/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-michael-st-michaels-ridge-defiance/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-michael-the-archangel-cleveland/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-michael-the-archangel-fairfield/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-michael-the-archangel-schererville/</loc></url>
@@ -650,14 +747,17 @@
   <url><loc>https://catholiceventshub.github.io/church/st-michael-worthington/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-monica-mishawaka/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-monica-st-george-cincinnati/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-nicholas-miller-city/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-nicholas-osgood/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-nicholas-zanesville/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-paschal-baylon-highland-heights/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-patrick-bellefontaine/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-patrick-bridge-avenue-cleveland/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-patrick-bryan/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-patrick-chapel-madison/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-patrick-chesterton/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-patrick-church-and-shrine-taylor-mill/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-patrick-church-of-arcola-arcola/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-patrick-columbus/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-patrick-glynwood/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-patrick-historic-toledo/</loc></url>
@@ -666,10 +766,12 @@
   <url><loc>https://catholiceventshub.github.io/church/st-patrick-ligonier/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-patrick-london/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-patrick-mission-bancroft/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-patrick-mt-sterling/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-patrick-of-heatherdowns-toledo/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-patrick-parish-hubbard/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-patrick-parish-youngstown/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-patrick-spencerville/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-patrick-st-hedwig-south-bend/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-patrick-thompson/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-patrick-troy/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-patrick-walkerton/</loc></url>
@@ -690,14 +792,18 @@
   <url><loc>https://catholiceventshub.github.io/church/st-peter-archbold/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-peter-chillicothe/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-peter-claver-lexington/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-peter-columbus/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-peter-farmington/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-peter-huber-heights/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-peter-huron/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-peter-in-chains-hamilton/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-peter-in-chains-wheelersburg/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-peter-laporte/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-peter-lexington/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-peter-lorain/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-peter-mansfield/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-peter-millersburg/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-peter-montgomery/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-peter-new-richmond/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-peter-of-alcantara-stanley/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-peter-of-antioch-waverly/</loc></url>
@@ -713,12 +819,15 @@
   <url><loc>https://catholiceventshub.github.io/church/st-pius-x-indianapolis/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-pius-x-reynoldsburg/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-pius-x-toledo/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-raphael-bay-village/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-raphael-springfield/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-remy-russia/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-richard-north-olmsted/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-rita-dayton/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-rita-louisville/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-robert-bellarmine-north-manchester/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-robert-bellarmine-parish-cortland/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-rocco-cleveland/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-romuald-hardinsburg/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-rose-cincinnati/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-rose-of-lima-cloverport/</loc></url>
@@ -726,21 +835,28 @@
   <url><loc>https://catholiceventshub.github.io/church/st-rose-of-lima-new-lexington/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-rose-st-rose/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-saviour-sycamore-township/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-sebastian-akron/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-sebastian-calhoun/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-sebastian-kingwood/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-sebastian-st-sebastian/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-simon-the-apostle-cincinnati/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-simon-the-apostle-indianapolis/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-stanislaus-kostka-michigan-city/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-stanislaus-kostka-new-carlisle/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-stephen-cadiz/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-stephen-caldwell/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-stephen-cathedral-owensboro/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-stephen-cincinnati/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-stephen-cleveland/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-stephen-ona/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-stephen-the-martyr-columbus/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-susanna-plainfield/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-sylvester-woodsfield/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-sylvester-zaleski/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-teresa-of-avila-cadiz/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-teresa-of-avila-catholic-student-center-valparaiso/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-teresa-of-avila-cincinnati/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-teresa-of-avila-sheffield/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-teresa-of-the-child-jesus-springfield/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-teresa-of-the-infant-jesus-covington/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-teresa-rockford/</loc></url>
@@ -757,11 +873,14 @@
   <url><loc>https://catholiceventshub.github.io/church/st-thomas-fort-thomas/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-thomas-gassaway/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-thomas-more-brooklyn/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-thomas-more-mooresville/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-thomas-more-munster/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-thomas-more-paducah/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-thomas-more-withamsville/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-thomas-the-apostle-columbus/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-thomas-the-apostle-elkhart/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-thomas-the-apostle-sheffield-lake/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/st-timothy-columbus/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-veronica-mt-carmel/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-victor-richfield/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/st-vincent-de-paul-berkeley-springs/</loc></url>
@@ -781,6 +900,7 @@
   <url><loc>https://catholiceventshub.github.io/church/st-zita-mission-masontown/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/sts-adalbert-and-hedwig-toledo/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/sts-augustine-and-gabriel-columbus/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/sts-joseph-and-paul-owensboro/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/sts-peter-and-paul-hopkinsville/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/sts-peter-and-paul-newport/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/sts-peter-and-paul-oak-hill/</loc></url>
@@ -788,6 +908,7 @@
   <url><loc>https://catholiceventshub.github.io/church/sts-peter-and-paul-petersburg/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/sts-peter-and-paul-sandusky/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/sts-peter-and-paul-toledo/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/church/sts-peter-and-paul-wellston/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/sts-simon-and-jude-west-jefferson/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/the-shrine-of-st-martin-of-tours-louisville/</loc></url>
   <url><loc>https://catholiceventshub.github.io/church/transfiguration-of-our-lord-mission-perry-park/</loc></url>
@@ -986,6 +1107,7 @@
   <url><loc>https://catholiceventshub.github.io/lent/fort-wayne/</loc></url>
   <url><loc>https://catholiceventshub.github.io/lent/germantown/</loc></url>
   <url><loc>https://catholiceventshub.github.io/lent/glendale/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/lent/greensburg-indiana/</loc></url>
   <url><loc>https://catholiceventshub.github.io/lent/hubbard/</loc></url>
   <url><loc>https://catholiceventshub.github.io/lent/lexington-kentucky/</loc></url>
   <url><loc>https://catholiceventshub.github.io/lent/louisville-kentucky/</loc></url>
@@ -997,6 +1119,7 @@
   <url><loc>https://catholiceventshub.github.io/lent/sandusky/</loc></url>
   <url><loc>https://catholiceventshub.github.io/lent/sharonville/</loc></url>
   <url><loc>https://catholiceventshub.github.io/lent/toledo/</loc></url>
+  <url><loc>https://catholiceventshub.github.io/lent/vienna-ohio/</loc></url>
   <url><loc>https://catholiceventshub.github.io/lent/walkerton/</loc></url>
   <url><loc>https://catholiceventshub.github.io/lent/west-chester/</loc></url>
   <url><loc>https://catholiceventshub.github.io/lent/willard/</loc></url>
