@@ -59,7 +59,7 @@ function draw(){var y=cm.getFullYear(),m=cm.getMonth(),f=new Date(y,m,1),l=new D
    '<span class="cn">'+d.getDate()+'</span>'+(fe?'<span class="cf">'+E(fe)+'</span>':'')+lines+(dots?'<span class="cdots">'+dots+'</span>':'')+(L.length?'<span class="ccount">'+L.length+'</span>':'')+'</button>'}
  var sd=pd(sel),SL=on(sd),fl=C.fl[sel],fe2=C.fe[sel];
  var items=SL.map(function(o){var w=[DAY[sd.getDay()]+', '+MON[sd.getMonth()]+' '+sd.getDate()+(o.s?', '+clock(o.s)+(o.e?' to '+clock(o.e):''):'')];
-  if(CAT[o.k]&&CAT[o.k].toLowerCase()!==o.t.toLowerCase())w.push(CAT[o.k]);if(o.w)w.push(o.w);
+  if(CAT[o.k]&&CAT[o.k].toLowerCase()!==o.t.toLowerCase())w.push(CAT[o.k]);if(o.w)w.push(o.w);if(o.k==='mass'&&C.r.indexOf(o)>=0&&fl&&fl[0]==='holy')w.push('Regular Schedule. Check the Bulletin for '+fl[1].split(':')[0]+' Times');
   return'<li style="--k:'+COL[o.k]+'"><b>'+E(o.t)+'</b><small>'+E(w.join(' · '))+'</small></li>'}).join('');
  var notes=[];if(sd>U&&sel>=C.b)notes.push(MU>U&&sd<=MU?'Events run through '+MON[U.getMonth()]+' '+U.getDate()+' for now. Later events fill in as new bulletins are read.':'Later days fill in as new bulletins are read.');
  if(C.ps&&sel<C.ps)notes.push('Past events start '+MON[pd(C.ps).getMonth()]+' '+pd(C.ps).getDate()+', when this site began reading this bulletin.');

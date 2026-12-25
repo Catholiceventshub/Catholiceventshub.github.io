@@ -621,6 +621,9 @@ const kindOf = it => (isMass(it) ? 'mass' : it.c);
 const SPECIAL = new Set();
 const massOff = (it, d) => { const k = iso(d), f = MFLAGS[k]; return (f && f[0] === 'none') || SPECIAL.has(`${it.fam}|${it.ch || ''}|${k}|${it.s || ''}`); };
 const mflag = d => { const f = MFLAGS[iso(d)]; return f ? { kind: f[0], text: T(f[1], f[2]) } : null; };
+/* On a holy day a regular Mass still showing is one the parish's own list for the day did not replace (build.py
+   holiday_days_off), often because the bulletin printed no list: say so on the Mass itself. */
+const holyTag = f => { const n = f.text.split(':')[0]; return T(`Regular Schedule. Check the Bulletin for ${n} Times`, `Horario Regular. Revise el Boletín para ${n}`); };
 /* how sure a regular Mass time is on a date: inside the week of the bulletin it came from, it is that week's
    printed schedule; after that, or from a DiscoverMass page, it is the regular schedule carried forward */
 const massBasis = (it, d) => {
@@ -1120,7 +1123,7 @@ const ready = f => load(first, () => {
 });
 const dataFiles = () => [...IN].map(k => BASE + FILES[k]);
 
-window.HUB = { rgFrom, ready, whenAll, allIn, loadAll, needKey, onData, onFail, dataFiles, waitNote, failNote, loadPast, pastIn, pastStart, PAST, state, save, T, esc, pd, iso, addDays, TODAY, UNTIL, MUNTIL, untilOf, isMass, kindOf, massBasis, mflag, PREVIEW, FAM, CH, ALL, BYID, CATS, catName, townsOf, famName, famTitle, whyText, DIR, DIOS, dioName, dioAt,
+window.HUB = { rgFrom, ready, whenAll, allIn, loadAll, needKey, onData, onFail, dataFiles, waitNote, failNote, loadPast, pastIn, pastStart, PAST, state, save, T, esc, pd, iso, addDays, TODAY, UNTIL, MUNTIL, untilOf, isMass, kindOf, massBasis, holyTag, mflag, PREVIEW, FAM, CH, ALL, BYID, CATS, catName, townsOf, famName, famTitle, whyText, DIR, DIOS, dioName, dioAt,
   title, note, dLong, dShort, dWk, time, rel, ruleText, litDay, occIn, nextOcc, agenda, groupByDay, church, pos, where, miles, miTxt, dirLink, norm,
   findPlaces, withPlaces, stName, search, bulDate, bulFull, bulletin, srcLink, feedUrl, buildICS, gLink, dialog, toast, whenText, openAdd, openSub, forms, MAP, cap, fmt };
 })();
@@ -1247,7 +1250,7 @@ function card(it, d, o) {
   return `<article class="card c-${H.kindOf(it)}${isPast(it, d) ? ' past' : ''}"${tdy ? ` data-today="1" data-s="${E(it.s || '')}" data-e="${E(it.s ? it.e || it.s : '')}"` : ''}>${arch(it)}<div><h3><button type="button" class="ttl" data-act="detail" data-id="${E(it.id)}" data-d="${d ? H.iso(d) : ''}">${E(H.title(it))}</button></h3>
     <p class="meta">${chLink(it, w.label)}${mi != null && S.rad ? ` <span>· ${E(H.miTxt(mi))}</span>` : ''}</p>
     ${o.rule ? `<p class="x">${E(H.ruleText(it))}</p>` : ''}${H.note(it) ? `<p class="x">${E(H.note(it))}</p>` : ''}</div>
-    <p class="tags"><span class="kind"><i></i>${E(H.catName(H.kindOf(it)))}</span>${mb && mb.regular ? `<span class="reg">${E(T('Regular Schedule', 'Horario Regular'))}</span>` : ''}${mb && mb.flag ? `<span class="mfl">${E(T('May Change This Day', 'Puede Cambiar Este Día'))}</span>` : ''}${it.e ? `<span>${E(T('Until', 'Hasta'))} ${E(H.time(it.e))}</span>` : ''}${o.fam && f ? `<a href="${famHref(f)}">${E(H.famName(f))}</a>` : ''}${src && !o.fam ? ext(src.url, src.text) : ''}</p>
+    <p class="tags"><span class="kind"><i></i>${E(H.catName(H.kindOf(it)))}</span>${mb && mb.flag && mb.flag.kind === 'holy' ? `<span class="mfl">${E(H.holyTag(mb.flag))}</span>` : `${mb && mb.regular ? `<span class="reg">${E(T('Regular Schedule', 'Horario Regular'))}</span>` : ''}${mb && mb.flag ? `<span class="mfl">${E(T('May Change This Day', 'Puede Cambiar Este Día'))}</span>` : ''}`}${it.e ? `<span>${E(T('Until', 'Hasta'))} ${E(H.time(it.e))}</span>` : ''}${o.fam && f ? `<a href="${famHref(f)}">${E(H.famName(f))}</a>` : ''}${src && !o.fam ? ext(src.url, src.text) : ''}</p>
     <button type="button" class="plus" data-act="add" data-id="${E(it.id)}" data-d="${d ? H.iso(d) : ''}" aria-label="${E(T('Add to calendar', 'Agregar al calendario'))}: ${E(H.title(it))}">${ICON.plus}</button></article>`;
 }
 const partOf = it => (!it.s ? 3 : it.s < '12:00' ? 0 : it.s < '17:00' ? 1 : 2);
